@@ -724,7 +724,9 @@ Each item: {"title","date":"YYYY-MM-DD","endDate":null or "YYYY-MM-DD","time":nu
 "domain" is one of: ${DOMAINS.map(d=>d.k).join(", ")}. Use "Marathon & Half" when the headline distance is 21K or 42K.
 If the page lists no qualifying events, return [].`}
 };
-const MODE_ON = !!window.Capacitor?.isNativePlatform?.();   // the switch lives in the app; the website and artifact stay Tech
+const MODE_ON = !window.claude?.use;   // the switch is in the app and on the website; the claude.ai artifact stays Tech
+const MODE_Q = new URLSearchParams(location.search).get("mode");   // ?mode=fitness or ?mode=tech opens that mode
+if(MODE_ON&&MODES[MODE_Q]) store.set("nte:mode",MODE_Q);
 const MODE = MODES[MODE_ON&&store.get("nte:mode","tech")==="fitness"?"fitness":"tech"];
 const RAW = {get:store.get,set:store.set};   // unprefixed storage, for backups that cover both modes
 if(MODE.id==="fitness"){
@@ -1361,7 +1363,7 @@ function allModeNotifIds(){
 function setMode(m){
   if(!MODES[m]||m===MODE.id) return;
   store.set("nte:mode",m); store.set("nte:modeSwitched","1");
-  try{ history.replaceState(null,"",S.view==="settings"?"#settings":location.pathname); }catch{}
+  try{ history.replaceState(null,"",location.pathname+(S.view==="settings"?"#settings":"")); }catch{}
   setTimeout(()=>location.reload(), modeFX(m,"in")?280:0);
 }
 if(MODE_ON){
@@ -1371,6 +1373,8 @@ if(MODE_ON){
 .modesw button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .modesw svg{width:15px;height:15px;flex:none}
 @media (max-width:440px){.modesw button{padding:0 7px}.modesw button span{display:none}.top-in{gap:12px}}
+@media (max-width:380px){.top-in{gap:8px;padding-left:14px;padding-right:14px}.modesw button{padding:0 5px}.theme button{width:24px}.brand{gap:8px}.brand b{font-size:15px}}
+@media (max-width:360px){.top .theme{display:none}}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .modes .mode{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
 .modes .mode svg{width:22px;height:22px;color:var(--ink-2)}

@@ -115,7 +115,7 @@ Every push to `capacitor-app` builds both apps in GitHub Actions:
 
 Putting the iOS app on a phone or in the App Store needs an Apple developer account and signing in Xcode.
 
-## Fitness mode (app, branch `fitness-mode`)
+## Fitness mode (app and website)
 
 The app has a second mode, **Namma Miles** (a working title; rename it with `FIT_NAME` in `index.html`). It switches the whole app from Bengaluru tech events to Bengaluru running and fitness events: marathons and halves, 10K/5K and fun runs, trail runs and ultras, HYROX and functional-fitness races, obstacle races (Devils Circuit, Spartan), triathlons and duathlons, cycling, walkathons, and run-club group runs. Yoga, meditation, wellness retreats, dance and gym classes are left out.
 
@@ -126,7 +126,7 @@ The app has a second mode, **Namma Miles** (a working title; rename it with `FIT
 - **Fitness categories:** Marathon & Half (42K), 5K/10K & Fun runs (10K), Trail & Ultra (TRL), Run clubs & Group runs (RUN), HYROX & Functional (HYX), Obstacle races (OCR), Tri & Duathlon (TRI), Cycling (CYC), Walks & Walkathons (WLK).
 - **Fitness flairs:** Medal, Timing chip, T-shirt, Goodie bag, Charity, Beginner-friendly, Pacers, Hydration, Free.
 - **Every feature works in both modes:** filters, calendar, Find (library match, and the AI Find, Fetch and Deep fetch with your own key, which use the mode's sources and a fitness extraction prompt), My events, reminders, the weekly digest and alerts.
-- The website and the claude.ai artifact stay in Tech mode. The switch only appears in the app (`MODE_ON`).
+- **On the website too:** the same switch is in the website's header, and https://saqlainap.github.io/namma-tech-events/?mode=fitness opens Fitness mode directly (`?mode=tech` for Tech). The claude.ai artifact stays in Tech mode (`MODE_ON`).
 
 All fitness code is in two blocks of `index.html` marked `modes:`. They hold the `MODES = {tech, fitness}` config, the per-mode storage, the header and Settings switch, and the fitness overrides. The tech code reads a few labels from `MODE`; everything else is unchanged.
 
