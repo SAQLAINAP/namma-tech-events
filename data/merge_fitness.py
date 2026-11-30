@@ -1,4 +1,4 @@
-"""Build the fitness dataset (running, races, HYROX, obstacle, tri, cycling, run clubs) for the app's Fitness mode.
+"""Build the fitness dataset (running, races, HYROX, obstacle, tri, cycling, run clubs, swims, strength comps, tournaments) for the app's Fitness mode.
 
 Reads every crawl file in data/fitness/crawl/ (JSON arrays in the event schema), drops past and out-of-window
 events, dedupes by registration URL and by title + date, applies data/fitness/corrections.json, and injects the
@@ -19,8 +19,9 @@ UNTIL = "2027-05-31"          # last start date kept
 FROM = date.today().isoformat()
 
 DOMS = ["Marathon & Half", "5K/10K & Fun runs", "Trail & Ultra", "Run clubs & Group runs", "HYROX & Functional",
-        "Obstacle races", "Tri & Duathlon", "Cycling", "Walks & Walkathons"]
-HOSTS = [("bookmyshow", "BookMyShow"), ("district.in", "District"), ("novarace", "NovaRace"), ("indiarunning", "IndiaRunning"), ("raceiq", "RaceIQ"), ("allevents", "Allevents"), ("konfhub", "Konfhub"), ("lu.ma", "Luma"), ("luma.com", "Luma"),
+        "Obstacle races", "Tri & Duathlon", "Cycling", "Walks & Walkathons", "Swim & Open water", "Strength & CrossFit",
+        "Racquet & Team tournaments"]
+HOSTS = [("playmatches", "Playmatches"), ("playo", "Playo"), ("hudle", "Hudle"), ("khelomore", "KheloMore"), ("competitioncorner", "Competition Corner"), ("bookmyshow", "BookMyShow"), ("district.in", "District"), ("novarace", "NovaRace"), ("indiarunning", "IndiaRunning"), ("raceiq", "RaceIQ"), ("allevents", "Allevents"), ("konfhub", "Konfhub"), ("lu.ma", "Luma"), ("luma.com", "Luma"),
          ("meetup.com", "Meetup"), ("myraceindia", "MyRaceIndia"), ("ifinish", "iFinish"), ("fitpage", "Fitpage"),
          ("hyrox.com", "HYROX"), ("strava.com", "Strava"), ("eventbrite", "Eventbrite")]
 KEYS = ["title", "date", "endDate", "time", "venue", "area", "organizer", "platform", "url", "domain", "tags", "price",

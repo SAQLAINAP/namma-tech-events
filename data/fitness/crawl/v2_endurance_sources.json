@@ -1,0 +1,51 @@
+[
+ {
+  "name": "HappeningNext – Bengaluru fitness",
+  "url": "https://happeningnext.com/bangalore/fitness",
+  "cadence": "weekly",
+  "group": "Race calendars",
+  "note": "Aggregator with ~30 dated Bengaluru runs Dec 2026–Mar 2027, incl. RunnersDuniya-published ones; event pages often lack organiser links, so verify elsewhere."
+ },
+ {
+  "name": "Asia Run Calendar – Bengaluru",
+  "url": "https://www.asiaruncalendar.com/events/india/bengaluru",
+  "cadence": "weekly",
+  "group": "Race calendars",
+  "note": "25 Bengaluru races; detail pages carry JSON-LD dates/venues and link out to the organiser or registration page (BibEvents, RaceIQ, IndiaRunning, official sites)."
+ },
+ {
+  "name": "BigFoot Adventures India – Bengaluru chapter",
+  "url": "https://bigfootadventuresindia.com/chapters/bengaluru/",
+  "cadence": "fortnightly",
+  "group": "Organisers",
+  "note": "Backyard ultra series; Bengaluru chapter on Kanakapura Rd (12 Dec 2026). Also listed at bigsbackyardultra.com/races/karnatka-backyard-ultra/."
+ },
+ {
+  "name": "BeAthlit",
+  "url": "https://beathlit.in/",
+  "cadence": "fortnightly",
+  "group": "Organisers",
+  "note": "Monthly Lake Run series at Bengaluru lakes plus Consistency Run Series; registrations on beathlit.bibevents.com with a new slug each month."
+ },
+ {
+  "name": "Letsrun – Oduva Bengaluru Run Fest",
+  "url": "https://letsrun.co.in/",
+  "cadence": "fortnightly",
+  "group": "Organisers",
+  "note": "Oduva community run fest at Decathlon Whitefield (13 Dec 2026); single-event site, watch for next edition."
+ },
+ {
+  "name": "RoxRadar – HYROX Bengaluru",
+  "url": "https://www.roxradar.com/events/hyrox-bengaluru-2027",
+  "cadence": "weekly",
+  "group": "Race calendars",
+  "note": "HYROX tracker; shows HYROX Bengaluru 2027 as 19–23 May 2027 at BIEC Hall 4, tickets not on sale (updated 16 Nov 2026)."
+ },
+ {
+  "name": "Finishers – Karnataka races",
+  "url": "https://www.finishers.com/en/d/asia/india/karnataka",
+  "cadence": "fortnightly",
+  "group": "Race calendars",
+  "note": "International race calendar; currently lists Bengaluru Midnight Marathon, World 10K Bengaluru (25 Apr 2027) and Wipro Bengaluru Marathon. Low volume, good for big races."
+ }
+]
