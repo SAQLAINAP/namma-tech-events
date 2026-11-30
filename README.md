@@ -69,6 +69,10 @@ What the app adds:
 - **Live data:** at launch it loads `events.json` from the website, so the app picks up every refresh without a new build. It keeps the last copy for offline use.
 - **Links:** registration, map and calendar links open in an in-app browser sheet.
 - **Native share sheet** on every event.
+- **My events tab:** save any event with ☆ Save. Saved events and reminders are kept on the phone.
+- **Reminders:** Remind me on an event offers four presets (day before at 6 pm, morning of at 8 am, 2 hours before, 30 minutes before) or a custom date and time. They arrive as local notifications, so no server or account is needed.
+- **Weekly digest:** a notification on the day and time you pick, listing the coming week's events in the domains you follow.
+- **New-event alerts:** when the app's data refresh finds new events in the domains you follow, it notifies you.
 - **Status bar** colours that follow day and night mode.
 - **Icons and splash screens**, generated from `site-assets/make-app-assets.js`.
 

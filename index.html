@@ -331,6 +331,20 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 }
 @media (max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* app only: my events, reminders, notification settings */
+.mine-sec{display:flex;flex-direction:column;gap:10px}
+.rem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rem .t{font-family:var(--f-mono);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.rem .ev{all:unset;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rem .ev b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rem .ev span{font-size:12.5px;color:var(--ink-2)}
+.rem .del{all:unset;cursor:pointer;padding:6px 10px;border-radius:var(--r-s);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.prefs{border:1px solid var(--line);border-radius:var(--r-m,10px);padding:4px 14px 14px;background:var(--sheet)}
+.prefs .sw-row:first-child{border-top:0}
+.prefs select,.prefs input[type=time],.rem-pick input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-s);padding:6px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.rem-pick{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:var(--r-s);background:var(--sunk)}
+.rem-pick .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 </style>
 
 <header class="top" id="top">
@@ -541,7 +555,180 @@ async function shareEvent(title,url,when){
   const data={title,text:`${title}${when?` · ${when}`:""}`,url};
   try{ if(PLUG.Share) await PLUG.Share.share({...data,dialogTitle:"Share event"}); else if(navigator.share) await navigator.share(data); }catch{}
 }
-const VIEWS = [["discover","Discover",I.disc],["calendar","Calendar",I.cal],["search",HOSTED?"Deep Search":"Find event",I.radar],["saved","Saved",I.star]].filter(v=>HOSTED||v[0]!=="saved");
+/* ---------- app: my events, reminders, digest, new-event alerts (stored on the phone, local notifications) ---------- */
+const LN = () => PLUG.LocalNotifications;
+const MINE = (()=>{ try{ return JSON.parse(store.get("nte:mine","{}"))||{}; }catch{ return {}; } })();
+MINE.saved ||= {}; MINE.rem ||= [];
+MINE.prefs = Object.assign({digest:{on:false,dow:1,time:"09:00"},alerts:{on:true},domains:[]}, MINE.prefs||{});
+const saveMine = () => store.set("nte:mine", JSON.stringify(MINE));
+const mk = e => e.url || `${e.title}|${e.date}`;
+const nid = s => hashStr(s) % 2000000000 + 1;
+const DIGEST_IDS = [2100000001,2100000002,2100000003,2100000004], ALERT_ID = 2100000010, TEST_ID = 2100000011;
+const pad2 = n => String(n).padStart(2,"0");
+const fmtAt = d => `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}, ${d.getHours()%12||12}:${pad2(d.getMinutes())} ${d.getHours()<12?"am":"pm"}`;
+const findEv = key => EVENTS.find(e=>mk(e)===key) || MINE.saved[key] || null;
+const follows = e => !MINE.prefs.domains.length || MINE.prefs.domains.includes(e.domain);
+function startAt(e){
+  const d=parseISO(e.date); if(!d) return null; const t=String(e.time||"");
+  let m=t.match(/(\d{1,2})(?:[:.](\d{2}))?\s*([ap])\.?m/i), h, mi;
+  if(m){ h=+m[1]%12+(m[3].toLowerCase()==="p"?12:0); mi=+(m[2]||0); }
+  else if((m=t.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/))){ h=+m[1]; mi=+m[2]; }
+  else return null;
+  const x=new Date(d); x.setHours(h,mi,0,0); return x;
+}
+function at(e,dayOffset,h,mi=0){ const d=parseISO(e.date); if(!d) return null; const x=new Date(d); x.setDate(x.getDate()+dayOffset); x.setHours(h,mi,0,0); return x; }
+function presets(e){
+  const s=startAt(e), now=Date.now();
+  return [["Day before, 6 pm",at(e,-1,18)],["Morning of, 8 am",at(e,0,8)],
+          ["2 hours before",s&&new Date(s-72e5)],["30 min before",s&&new Date(s-18e5)]]
+    .filter(([,d])=>d&&d>now);
+}
+async function notifReady(){
+  const ln=LN(); if(!ln){ toast("Notifications work in the Android app"); return false; }
+  try{
+    let p=await ln.checkPermissions(); if(p.display!=="granted") p=await ln.requestPermissions();
+    if(p.display!=="granted"){ toast("Allow notifications for Namma Tech in Android settings"); return false; }
+    return true;
+  }catch{ return false; }
+}
+const notif = (id,title,body,when,extra,channelId) => ({id,title,body,schedule:{at:when,allowWhileIdle:true},extra,channelId,smallIcon:"ic_stat_event",iconColor:"#e04a2f"});
+async function addReminder(e,when,label){
+  if(!(when>Date.now())){ toast("Pick a time in the future"); return; }
+  if(!await notifReady()) return;
+  const key=mk(e), id=nid(key+"@"+when.toISOString());
+  const where=[e.time,e.venue].filter(Boolean).join(" · ");
+  try{ await LN().schedule({notifications:[notif(id,e.title,`${label} · ${fmtDate(e)}${where?" · "+where:""}`,when,{key},"reminders")]}); }
+  catch(err){ toast("Couldn't set the reminder"); return; }
+  MINE.rem=MINE.rem.filter(r=>r.id!==id).concat({id,key,title:e.title,at:when.toISOString(),label});
+  if(!MINE.saved[key]) MINE.saved[key]=snap(e);
+  saveMine(); toast(`Reminder set · ${fmtAt(when)}`); refreshMineUI(e);
+}
+async function delReminder(id){
+  try{ await LN()?.cancel({notifications:[{id:+id}]}); }catch{}
+  MINE.rem=MINE.rem.filter(r=>r.id!==+id); saveMine();
+}
+const snap = e => ({title:e.title,date:e.date,endDate:e.endDate,time:e.time,venue:e.venue,area:e.area,organizer:e.organizer,platform:e.platform,url:e.url,domain:e.domain,tags:e.tags,perks:e.perks,price:e.price,description:e.description,confidence:e.confidence});
+function toggleSave(e){
+  const key=mk(e);
+  if(MINE.saved[key]){ delete MINE.saved[key]; for(const r of MINE.rem.filter(r=>r.key===key)) delReminder(r.id); toast("Removed from My events"); }
+  else { MINE.saved[key]=snap(e); toast("Saved to My events"); }
+  saveMine(); refreshMineUI(e);
+}
+function appActions(e){
+  const key=mk(e), saved=!!MINE.saved[key], rems=MINE.rem.filter(r=>r.key===key&&new Date(r.at)>Date.now());
+  return `<div class="actions" id="appActs"><button class="btn ${saved?"":"ghost"}" data-save-ev>${saved?"★ Saved":"☆ Save"}</button>${isPast(e)?"":`<button class="btn ghost" data-remind>Remind me${rems.length?` · ${rems.length}`:""}</button>`}</div><div id="remPick" hidden></div>`;
+}
+function remPicker(e){
+  const key=mk(e), rems=MINE.rem.filter(r=>r.key===key&&new Date(r.at)>Date.now()).sort((a,b)=>a.at.localeCompare(b.at));
+  const def=presets(e)[0]?.[1]||new Date(Date.now()+36e5), loc=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  return `<div class="rem-pick"><span class="lbl">Remind me</span>
+    <div class="chips">${presets(e).map(([l,d])=>`<button class="chip" data-rem-at="${d.toISOString()}" data-rem-label="${esc(l)}">${esc(l)}</button>`).join("")||`<span class="sub">Pick a time below.</span>`}</div>
+    <div class="row"><input type="datetime-local" id="remCustom" value="${loc(def)}" min="${loc(new Date())}" aria-label="Custom reminder time"><button class="btn ghost" data-rem-custom>Set custom</button></div>
+    ${rems.length?`<div>${rems.map(r=>`<div class="rem"><span class="t">${esc(fmtAt(new Date(r.at)))}</span><span class="sub">${esc(r.label)}</span><button class="del" data-rem-del="${r.id}" aria-label="Delete reminder">✕</button></div>`).join("")}</div>`:""}</div>`;
+}
+let drawerEv=null;
+function refreshMineUI(e){
+  if(e&&$("#appActs")&&drawerEv&&mk(drawerEv)===mk(e)){
+    const open=!$("#remPick").hidden; $("#appActs").outerHTML=appActions(e).replace(/<div id="remPick" hidden><\/div>$/,"");
+    if(open){ $("#remPick").innerHTML=remPicker(e); }
+  }
+  renderChrome(); if(S.view==="mine") render();
+}
+function viewMine(){
+  const now=Date.now(), P=MINE.prefs;
+  const rems=MINE.rem.filter(r=>new Date(r.at)>now).sort((a,b)=>a.at.localeCompare(b.at));
+  const saved=Object.entries(MINE.saved).map(([k,v])=>({...(EVENTS.find(e=>mk(e)===k)||v),_src:"mine"}));
+  const up=saved.filter(e=>!isPast(e)).sort(byDate), past=saved.filter(isPast);
+  const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  return `<div class="stage" style="padding-block:24px 96px">
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">On this phone</span><h1>My events</h1><p class="sub">Events you saved, your reminders, and what the app notifies you about.</p></div>
+    <section class="mine-sec">${secHead("Reminders",null,null,rems.length)}
+      ${rems.length?rems.map(r=>{ const e=findEv(r.key); if(e) REG.set(keyOf(e),e);
+        return `<div class="rem"><span class="t">${esc(fmtAt(new Date(r.at)))}</span><button class="ev" ${e?`data-open="${esc(keyOf(e))}"`:""}><b>${esc(r.title)}</b><span>${esc(r.label)}${e?` · ${esc(fmtDate(e))}`:""}</span></button><button class="del" data-rem-del="${r.id}" aria-label="Delete reminder">✕</button></div>`; }).join("")
+        :emptyState("No reminders yet. Open an event and tap <b>Remind me</b>.")}</section>
+    <section class="mine-sec">${secHead("Saved",null,null,up.length)}
+      ${up.length?results(up):emptyState("Nothing saved yet. Open an event and tap <b>☆ Save</b>.")}
+      ${past.length?`<button class="btn ghost" style="align-self:flex-start" data-clear-past>Clear ${past.length} past event${past.length>1?"s":""}</button>`:""}</section>
+    <section class="mine-sec">${secHead("Notifications")}
+      <div class="prefs">
+        <label class="sw-row"><span>New-event alerts<br><span class="sub" style="font-weight:400;font-size:12.5px">When the app finds new events in the domains you follow</span></span><input type="checkbox" class="toggle" data-pref="alerts" ${P.alerts.on?"checked":""}></label>
+        <label class="sw-row"><span>Weekly digest<br><span class="sub" style="font-weight:400;font-size:12.5px">What's on in the coming week</span></span><input type="checkbox" class="toggle" data-pref="digest" ${P.digest.on?"checked":""}></label>
+        <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:12px" ${P.digest.on?"":"hidden"}>
+          <select id="digDow" aria-label="Digest day">${days.map((d,i)=>`<option value="${i}" ${+P.digest.dow===i?"selected":""}>${d}</option>`).join("")}</select>
+          <input type="time" id="digTime" value="${esc(P.digest.time)}" aria-label="Digest time"></div>
+        <div class="sw-row" style="flex-direction:column;align-items:flex-start;cursor:default"><span>Domains you follow <span class="sub" style="font-weight:400;font-size:12.5px">· none picked means all</span></span>
+          <div class="chips">${DOMAINS.map(d=>`<button class="chip sm" data-follow="${esc(d.k)}" aria-pressed="${P.domains.includes(d.k)}"><span class="dot" style="--dc:${d.c}"></span>${esc(d.k)}</button>`).join("")}</div></div>
+        <div style="padding-top:10px"><button class="btn ghost" data-test-notif>Send a test notification</button></div>
+      </div></section>
+  </div>`;
+}
+async function scheduleDigests(){
+  const ln=LN(); if(!ln) return;
+  try{ await ln.cancel({notifications:DIGEST_IDS.map(id=>({id}))}); }catch{}
+  const P=MINE.prefs.digest; if(!P.on) return;
+  const [hh,mm]=(P.time||"09:00").split(":").map(Number), out=[];
+  const first=new Date(); first.setHours(hh,mm,0,0);
+  while(first.getDay()!==+P.dow || first<=Date.now()) first.setDate(first.getDate()+1);
+  for(let w=0; w<DIGEST_IDS.length; w++){
+    const when=new Date(first); when.setDate(when.getDate()+7*w);
+    const from=new Date(when); from.setHours(0,0,0,0); const to=new Date(from); to.setDate(to.getDate()+7);
+    const list=EVENTS.filter(e=>{ const d=parseISO(e.date); return d&&d>=from&&d<to&&follows(e); }).sort(byDate);
+    if(!list.length) continue;
+    out.push(notif(DIGEST_IDS[w],`${list.length} tech event${list.length>1?"s":""} this week`,
+      list.slice(0,4).map(e=>`${DOW[parseISO(e.date).getDay()]} · ${e.title}`).join("\n")+(list.length>4?`\n+${list.length-4} more`:""),
+      when,{when:"week"},"updates"));
+  }
+  if(out.length) try{ await ln.schedule({notifications:out}); }catch{}
+}
+async function checkNewEvents(){
+  const keys=EVENTS.filter(e=>!isPast(e)).map(mk);
+  if(!Array.isArray(MINE.seen)){ MINE.seen=keys; saveMine(); return; }   // first run: nothing is "new"
+  const seen=new Set(MINE.seen), fresh=EVENTS.filter(e=>!isPast(e)&&!seen.has(mk(e))&&follows(e)).sort(byDate);
+  MINE.seen=keys; saveMine();
+  if(!fresh.length||!MINE.prefs.alerts.on||!LN()) return;
+  try{ if((await LN().checkPermissions()).display!=="granted") return;
+    await LN().schedule({notifications:[notif(ALERT_ID,`${fresh.length} new event${fresh.length>1?"s":""} in Bengaluru`,
+      fresh.slice(0,4).map(e=>`${fmtDate(e).split(",").slice(0,2).join(",")} · ${e.title}`).join("\n")+(fresh.length>4?`\n+${fresh.length-4} more`:""),
+      new Date(Date.now()+1500),fresh.length===1?{key:mk(fresh[0])}:{when:"month"},"updates")]}); }catch{}
+}
+async function appSetup(){
+  const ln=LN(); if(!ln) return;
+  try{
+    await ln.createChannel?.({id:"reminders",name:"Event reminders",description:"Reminders you set for events",importance:4,visibility:1});
+    await ln.createChannel?.({id:"updates",name:"New events and weekly digest",description:"New events in domains you follow, and the weekly digest",importance:3,visibility:1});
+  }catch{}
+  ln.addListener?.("localNotificationActionPerformed",a=>{
+    const x=a?.notification?.extra||{};
+    if(x.key){ const e=findEv(x.key); if(e){ REG.set(keyOf(e),e); openDetail(keyOf(e)); } }
+    else if(x.when){ S.when=x.when; S.view="discover"; go(); }
+  });
+}
+async function afterData(){ await checkNewEvents(); await scheduleDigests(); }
+if(APP){
+  document.addEventListener("click",async ev=>{
+    const t=ev.target, e=drawerEv;
+    if(t.closest("[data-save-ev]")&&e){ toggleSave(e); return; }
+    if(t.closest("[data-remind]")&&e){ const p=$("#remPick"); p.hidden=!p.hidden; if(!p.hidden) p.innerHTML=remPicker(e); return; }
+    const ra=t.closest("[data-rem-at]"); if(ra&&e){ addReminder(e,new Date(ra.dataset.remAt),ra.dataset.remLabel); return; }
+    if(t.closest("[data-rem-custom]")&&e){ const v=$("#remCustom")?.value; if(v) addReminder(e,new Date(v),"Your reminder"); return; }
+    const rd=t.closest("[data-rem-del]"); if(rd){ await delReminder(rd.dataset.remDel); toast("Reminder deleted"); refreshMineUI(drawerEv); return; }
+    if(t.closest("[data-clear-past]")){ for(const [k,v] of Object.entries(MINE.saved)) if(isPast(EVENTS.find(x=>mk(x)===k)||v)) delete MINE.saved[k]; saveMine(); render(); return; }
+    const fo=t.closest("[data-follow]"); if(fo){ const d=fo.dataset.follow, L=MINE.prefs.domains; L.includes(d)?L.splice(L.indexOf(d),1):L.push(d); saveMine(); fo.setAttribute("aria-pressed",L.includes(d)); scheduleDigests(); return; }
+    if(t.closest("[data-test-notif]")){ if(await notifReady()){ await LN().schedule({notifications:[notif(TEST_ID,"Notifications are on","You'll get reminders and updates from Namma Tech here.",new Date(Date.now()+2000),{},"updates")]}).catch(()=>{}); toast("Test notification in 2 seconds"); } return; }
+  });
+  document.addEventListener("change",async ev=>{
+    const t=ev.target, P=MINE.prefs;
+    if(t.dataset?.pref==="alerts"){ P.alerts.on=t.checked; if(t.checked) await notifReady(); }
+    else if(t.dataset?.pref==="digest"){ P.digest.on=t.checked; if(t.checked&&!await notifReady()){ P.digest.on=false; } saveMine(); render(); }
+    else if(t.id==="digDow") P.digest.dow=+t.value;
+    else if(t.id==="digTime") P.digest.time=t.value||"09:00";
+    else return;
+    saveMine(); scheduleDigests();
+    if(t.id==="digDow"||t.id==="digTime"||t.dataset?.pref==="digest") P.digest.on&&toast(`Digest every ${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][P.digest.dow]} at ${P.digest.time}`);
+  });
+}
+const VIEWS = [["discover","Discover",I.disc],["calendar","Calendar",I.cal],["search",HOSTED?"Deep Search":"Find event",I.radar],["saved","Saved",I.star],["mine","My events",I.star]]
+  .filter(v=>v[0]==="saved"?HOSTED:v[0]==="mine"?APP:true);
 
 /* ---------- chrome ---------- */
 function setTh(){document.documentElement.style.setProperty("--th",$("#top").offsetHeight+"px")}
@@ -591,7 +778,7 @@ function render(){
   const app=$("#app"); REG.clear();
   if(S.view==="search"){ if(!app.querySelector("#dsRoot")){ app.innerHTML=viewSearch(); wireSearch(); } return; }
   if(S.view==="discover"){ if(!app.querySelector("#disc")){ app.innerHTML=discShell(); $("#q").value=S.q; } renderPanel(); renderStage(); return; }
-  app.innerHTML = S.view==="calendar"?viewCalendar():viewSaved();
+  app.innerHTML = S.view==="calendar"?viewCalendar():S.view==="mine"?viewMine():viewSaved();
 }
 
 /* Discover */
@@ -769,7 +956,7 @@ function refreshDisc(){ if(S.view!=="discover"){S.view="discover";go();return;} 
 
 /* ---------- detail drawer ---------- */
 function openDetail(k){
-  const e=REG.get(k)||window.__dsReg?.get(k); if(!e) return;
+  const e=REG.get(k)||window.__dsReg?.get(k); if(!e) return; drawerEv=e;
   const u=safeUrl(e.url), cal=gcal(e), dom=domOf(e.domain), d=parseISO(e.date);
   const maps=e.venue?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+", Bengaluru")}`:null;
   $("#overlay").innerHTML=`<div class="scrim" data-dclose></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(e.title)}" style="${dv(e)}">
@@ -789,6 +976,7 @@ function openDetail(k){
         ${e.perks?.length?`<dt>Includes</dt><dd>${esc(e.perks.join(", "))}</dd>`:""}
         ${e.seenOn?`<dt>Seen on</dt><dd>${esc(e.seenOn)}</dd>`:""}</dl>
       ${e.tags?.length?`<div class="tags">${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
+      ${APP?appActions(e):""}
       ${u?`<div class="reg"><span class="lbl">Registration link</span><span class="url">${esc(u)}</span>
         <div class="actions"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Register on ${esc(e.platform||"site")} ↗</a><button class="btn ghost" data-copy="${esc(u)}">Copy link</button>${APP||navigator.share?`<button class="btn ghost" data-share="${esc(u)}" data-share-title="${esc(e.title)}" data-share-when="${esc(e.date)}">Share</button>`:""}${cal?`<a class="btn ghost" href="${esc(cal)}" target="_blank" rel="noopener">Add to calendar</a>`:""}</div></div>`:`<div class="note">No registration link recorded.</div>`}
       ${e._src==="saved"&&S.db?`<div><button class="btn ghost" data-unsave="${esc(e._id)}">Remove from library</button></div>`:""}
@@ -1012,7 +1200,7 @@ document.addEventListener("click",async ev=>{
 });
 
 /* ---------- boot ---------- */
-const h0=location.hash.slice(1); if(["search","saved","calendar"].includes(h0)) S.view=h0;
+const h0=location.hash.slice(1); if(["search","saved","calendar"].concat(APP?["mine"]:[]).includes(h0)) S.view=h0;
 go(false);
 if(APP){
   document.addEventListener("click",ev=>{
@@ -1020,9 +1208,10 @@ if(APP){
     ev.preventDefault(); PLUG.Browser.open({url:a.href,presentationStyle:"popover"}).catch(()=>window.open(a.href,"_blank"));
   },true);
   try{ const c=store.get("nte:live",null); if(c) applyLive(JSON.parse(c),false); }catch{}
+  appSetup();
   fetch(LIVE_FEED+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
     if(!d) return; store.set("nte:live",JSON.stringify(d)); applyLive(d,true);
-  }).catch(()=>{});
+  }).catch(()=>{}).finally(afterData);
   syncStatusBar();
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",syncStatusBar);
   PLUG.SplashScreen?.hide().catch(()=>{});
