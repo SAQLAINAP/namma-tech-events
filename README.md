@@ -73,7 +73,8 @@ What the app adds:
 - **Reminders:** Remind me on an event offers four presets (day before at 6 pm, morning of at 8 am, 2 hours before, 30 minutes before) or a custom date and time. They arrive as local notifications, so no server or account is needed.
 - **Weekly digest:** a notification on the day and time you pick, listing the coming week's events in the domains you follow.
 - **New-event alerts:** when the app's data refresh finds new events in the domains you follow, it notifies you.
-- **Settings (gear icon):**
+- **Settings tab (next to Find):**
+  - **Profile:** kept only on the phone, with no account. It has a photo or initials, name, role, company, a short bio and links, greets you on Discover and signs your share cards. "Your data" lets you export a backup (without AI keys), import it on a new phone, or reset.
   - **Look:** three styles (Classic, a Library style with big poster rows, and Minimal), an accent colour (presets or any colour), background tone (neutral, warm, cool, pure black at night), font and day/night.
   - **Bring your own AI key:** Gemini, Groq, OpenRouter, NVIDIA NIM, Cerebras, Mistral, OpenAI, Anthropic, DeepSeek or any OpenAI-compatible endpoint. There are primary, backup and last-resort slots; a key that hits its quota or is rejected is set aside for a few minutes and the next one takes over.
   - **Fetch** re-reads only the sources due for their daily or weekly update. **Deep fetch** re-reads every source. The app downloads each event page itself and asks your model to pull out the events. A link the model gives that isn't on the page is replaced by the page's own link. New events are kept on the phone and merged with every data refresh.
