@@ -345,6 +345,62 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .rem-pick{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:var(--r-s);background:var(--sunk)}
 .rem-pick .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gear{all:unset;cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:999px;color:var(--ink-2);flex:none}
+.gear:hover,.gear[aria-current="page"]{color:var(--ink);background:var(--sunk)}
+.set-row{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.prefs>.set-row:first-child{border-top:0}
+.skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.skin{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg)}
+.skin[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.skin b{font-size:13.5px}.skin span:not(.sk-prev){font-size:11.5px;color:var(--ink-2);line-height:1.3}
+.sk-prev{display:grid;gap:3px;height:46px;border-radius:6px;padding:5px;background:var(--sunk)}
+.sk-prev i{display:block;border-radius:3px;background:color-mix(in srgb,var(--accent) 35%,var(--sheet))}
+.sk-classic{grid-template-columns:1fr 2fr;grid-template-rows:1fr 1fr}.sk-classic i:first-child{grid-row:span 2;background:var(--line-2)}
+.sk-library{grid-template-columns:1fr 1fr 1fr}.sk-library i{background:var(--accent)}.sk-library i:nth-child(2){opacity:.7}.sk-library i:nth-child(3){opacity:.45}
+.sk-minimal{grid-template-rows:repeat(3,1fr)}.sk-minimal i{background:var(--line-2);height:4px;align-self:center}
+.swatch{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 2px color-mix(in srgb,#000 12%,transparent);position:relative}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sw)}
+.swatch.custom{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}.swatch.custom input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.privacy{border-left:3px solid var(--ok)}
+.slot{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.prefs>.slot:first-child{border-top:0}
+.slot-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.slot-h .sub{font-size:12.5px}
+.slot-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.slot-g .wide{grid-column:1/-1}
+.slot-g label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.slot-g input,.slot-g select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-s);padding:8px 10px;min-width:0;width:100%;box-sizing:border-box}
+.keyrow{display:flex;gap:6px}.keyrow .btn{padding:6px 12px}
+.pill{margin-left:auto;font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:99px;background:var(--sunk);color:var(--ink-2)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 18%,var(--sheet));color:var(--ok)}.pill.bad{background:color-mix(in srgb,#c2414b 18%,var(--sheet));color:#c2414b}
+.fetch-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.big{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;text-align:left}.btn.big span{font-size:12px;font-weight:400;opacity:.85}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.run{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r);background:var(--sunk)}
+.run .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.run .bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.run .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px}
+.run .found{display:flex;flex-direction:column}.run .ev{all:unset;cursor:pointer;display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--line)}.run .ev span{font-size:12.5px;color:var(--ink-2)}
+@media (max-width:520px){html[data-skin] .top .theme{display:none}}
+@media (max-width:560px){.skins{grid-template-columns:1fr 1fr 1fr}.fetch-btns{grid-template-columns:1fr}.slot-g{grid-template-columns:1fr}}
+/* Library style: big posters in rows */
+[data-skin="library"] .hero{grid-template-columns:1fr;border:0;border-radius:18px;box-shadow:var(--shadow)}
+[data-skin="library"] .hero-l{min-height:210px;background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 55%,var(--sheet)),color-mix(in srgb,var(--dc) 18%,var(--sheet)))}
+[data-skin="library"] .hero-l .wm{font-size:220px;opacity:.22}
+[data-skin="library"] .shelf{grid-auto-columns:min(66vw,250px);gap:12px}
+[data-skin="library"] .card{border:0;border-radius:14px;box-shadow:var(--shadow)}
+[data-skin="library"] .c-art{min-height:150px;justify-content:space-between;background:linear-gradient(170deg,color-mix(in srgb,var(--dc) 42%,var(--sheet)),color-mix(in srgb,var(--dc) 12%,var(--sheet)))}
+[data-skin="library"] .c-art .wm{font-size:110px;opacity:.25}
+[data-skin="library"] .sec-head h2{font-size:21px}
+[data-skin="library"] .stage{gap:28px}
+[data-skin="library"] #layoutSeg,[data-skin="minimal"] #layoutSeg{display:none}
+/* Minimal style: a quiet list */
+[data-skin="minimal"]{--tint:0%}
+[data-skin="minimal"] .li .bar{width:3px}
+[data-skin="minimal"] .li .flairs,[data-skin="minimal"] .li-side .ver{display:none}
+[data-skin="minimal"] .list{border:0;background:transparent}
+[data-skin="minimal"] .li{border-top:1px solid var(--line);padding-block:14px}
+[data-skin="minimal"] .min-head h1{font-weight:600}
+[data-skin="minimal"] .min-day{display:flex;flex-direction:column;gap:4px}
+[data-skin="minimal"] .min-day h2{font-size:13px;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:500}
+[data-skin="minimal"] .card,[data-skin="minimal"] .hero{box-shadow:none}
+[data-skin="minimal"] .c-art .wm,[data-skin="minimal"] .hero-l .wm,[data-skin="minimal"] .banner .wm{display:none}
 </style>
 
 <header class="top" id="top">
@@ -544,11 +600,12 @@ function syncStatusBar(){
   const sb=window.Capacitor?.isNativePlatform?.()&&window.Capacitor.Plugins?.StatusBar; if(!sb) return;
   const r=document.documentElement, dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
   sb.setStyle({style:dark?"DARK":"LIGHT"}).catch(()=>{});
-  sb.setBackgroundColor?.({color:dark?"#111111":"#f5f5f2"}).catch(()=>{});
+  const bg=getComputedStyle(r).getPropertyValue("--bg").trim();
+  sb.setBackgroundColor?.({color:/^#[0-9a-f]{6}$/i.test(bg)?bg:dark?"#111111":"#f5f5f2"}).catch(()=>{});
 }
 function applyLive(d,announce){
   if(!Array.isArray(d?.events)||!d.events.length||!(d.updated>dataAsOf)) return;
-  EVENTS=d.events; if(Array.isArray(d.sources)) SOURCES=d.sources; dataAsOf=d.updated;
+  EVENTS=APP?withFound(d.events):d.events; if(Array.isArray(d.sources)) SOURCES=d.sources; dataAsOf=d.updated;
   go(false); if(announce) toast(`Updated · ${d.events.length} events`);
 }
 async function shareEvent(title,url,when){
@@ -727,6 +784,335 @@ if(APP){
     if(t.id==="digDow"||t.id==="digTime"||t.dataset?.pref==="digest") P.digest.on&&toast(`Digest every ${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][P.digest.dow]} at ${P.digest.time}`);
   });
 }
+/* ---------- app: bring your own AI key, in-app refresh, AI find (all on the phone; keys never leave it except to the chosen provider) ---------- */
+const PROVIDERS = {
+  gemini:{name:"Google Gemini",free:true,kind:"gemini",models:["gemini-2.5-flash","gemini-2.5-flash-lite","gemini-2.5-pro"],keys:"aistudio.google.com/apikey"},
+  groq:{name:"Groq",free:true,kind:"openai",base:"https://api.groq.com/openai/v1",models:["llama-3.3-70b-versatile","openai/gpt-oss-120b","qwen/qwen3-32b"],keys:"console.groq.com/keys"},
+  openrouter:{name:"OpenRouter",free:true,kind:"openai",base:"https://openrouter.ai/api/v1",models:["meta-llama/llama-3.3-70b-instruct:free","deepseek/deepseek-chat-v3-0324:free","openai/gpt-oss-120b:free"],keys:"openrouter.ai/keys"},
+  nvidia:{name:"NVIDIA NIM",free:true,kind:"openai",base:"https://integrate.api.nvidia.com/v1",models:["meta/llama-3.3-70b-instruct","nvidia/llama-3.3-nemotron-super-49b-v1","deepseek-ai/deepseek-v3.1"],keys:"build.nvidia.com"},
+  cerebras:{name:"Cerebras",free:true,kind:"openai",base:"https://api.cerebras.ai/v1",models:["llama-3.3-70b","gpt-oss-120b","qwen-3-32b"],keys:"cloud.cerebras.ai"},
+  mistral:{name:"Mistral",free:true,kind:"openai",base:"https://api.mistral.ai/v1",models:["mistral-small-latest","mistral-medium-latest","mistral-large-latest"],keys:"console.mistral.ai/api-keys"},
+  openai:{name:"OpenAI",kind:"openai",base:"https://api.openai.com/v1",models:["gpt-4.1-mini","gpt-4.1","gpt-4o-mini"],keys:"platform.openai.com/api-keys"},
+  anthropic:{name:"Anthropic Claude",kind:"anthropic",models:["claude-opus-5-5","claude-sonnet-5-5","claude-haiku-5-5"],keys:"platform.claude.com/settings/keys"},
+  deepseek:{name:"DeepSeek",kind:"openai",base:"https://api.deepseek.com/v1",models:["deepseek-chat"],keys:"platform.deepseek.com/api_keys"},
+  custom:{name:"Other (OpenAI-compatible)",kind:"openai",models:[],keys:""}
+};
+const SLOT_NAMES = ["Primary","Backup","Last resort"];
+MINE.keys = Array.isArray(MINE.keys) ? MINE.keys : [];
+MINE.fetched ||= {};
+const slots = () => [0,1,2].map(i=>Object.assign({prov:i?"groq":"gemini",model:"",key:"",base:""},MINE.keys[i]||{}));
+const liveSlots = () => slots().filter(s=>s.key.trim());
+const hasKeys = () => liveSlots().length>0;
+const withTimeout = (p,ms) => Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timed out")),ms))]);
+const SLOT_REST = {};
+class AIError extends Error{ constructor(msg,status){ super(msg); this.status=status; } }
+async function readErr(r){ let t=""; try{ t=await r.text(); }catch{} let m=t; try{ const j=JSON.parse(t); m=j.error?.message||j.message||j.error||t; }catch{} return new AIError(`${r.status} ${String(m).slice(0,160)}`,r.status); }
+/* one request to one provider; returns the model's text */
+async function askOne(s,system,user){
+  const P=PROVIDERS[s.prov]||PROVIDERS.custom, model=s.model.trim()||P.models[0], key=s.key.trim();
+  if(!model) throw new AIError("No model set");
+  if(P.kind==="anthropic"){
+    const current=/^claude-(fable|mythos|opus|sonnet|haiku)-5|^claude-opus-4-[678]|^claude-sonnet-4-6/.test(model);
+    const fallback=/^claude-(fable-5-[12]|opus-5-5|opus-5$|sonnet-5-5)/.test(model);
+    const body={model,max_tokens:16000,system,messages:[{role:"user",content:user}]};
+    if(current) body.output_config={effort:"low"};
+    if(fallback) body.fallbacks="default";
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2026-10-21",...(fallback?{"anthropic-beta":"server-side-fallback-2026-07-01"}:{})},body:JSON.stringify(body)});
+    if(!r.ok) throw await readErr(r);
+    const j=await r.json(); if(j.stop_reason==="refusal") throw new AIError("The model declined this request");
+    return (j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("");
+  }
+  if(P.kind==="gemini"){
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},
+      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:"user",parts:[{text:user}]}],generationConfig:{responseMimeType:"application/json"}})});
+    if(!r.ok) throw await readErr(r);
+    const j=await r.json(); return (j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");
+  }
+  const base=(s.prov==="custom"?s.base:P.base||"").trim().replace(/\/+$/,""); if(!base) throw new AIError("No base URL set");
+  const r=await fetch(base+"/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key,...(s.prov==="openrouter"?{"HTTP-Referer":"https://saqlainap.github.io/namma-tech-events/","X-Title":"Namma Tech Events"}:{})},
+    body:JSON.stringify({model,messages:[{role:"system",content:system},{role:"user",content:user}]})});
+  if(!r.ok) throw await readErr(r);
+  const j=await r.json(); return j.choices?.[0]?.message?.content||"";
+}
+/* try the primary key, then the backup, then the last resort */
+async function askAI(system,user,{signal}={}){
+  const list=liveSlots(); if(!list.length) throw new AIError("Add an AI key in Settings first");
+  const errs=[], now=Date.now();
+  // a key that just hit its quota or was rejected sits out for a few minutes, unless every key is resting
+  const order=list.map((s,i)=>({s,i})).sort((x,y)=>((SLOT_REST[x.s.key]||0)>now)-((SLOT_REST[y.s.key]||0)>now));
+  for(const {s,i} of order){
+    if(signal?.aborted) throw new AIError("Stopped");
+    try{ const text=await withTimeout(askOne(s,system,user),90000); if(!text.trim()) throw new AIError("Empty answer"); delete SLOT_REST[s.key]; return {text,slot:i}; }
+    catch(e){ errs.push(`${PROVIDERS[s.prov]?.name||"Key"}: ${e.message}`); if([401,403,429].includes(e.status)) SLOT_REST[s.key]=Date.now()+(e.status===429?3:30)*6e4; }
+  }
+  const err=new AIError(errs.join(" · ")); err.all429=errs.every(x=>/\b429\b|rate|quota/i.test(x)); throw err;
+}
+function parseJSON(text){
+  const t=String(text).replace(/```(?:json)?/gi,"").trim();
+  try{ return JSON.parse(t); }catch{}
+  const a=t.indexOf("["), o=t.indexOf("{"), start=a<0?o:o<0?a:Math.min(a,o);
+  if(start<0) return null;
+  const end=Math.max(t.lastIndexOf("]"),t.lastIndexOf("}"));
+  try{ return JSON.parse(t.slice(start,end+1)); }catch{ return null; }
+}
+/* ---------- reading pages ---------- */
+async function getPage(url){
+  const r=await withTimeout(fetch(url,{headers:{"accept":"text/html,application/xhtml+xml,application/json,text/calendar;q=0.9,*/*;q=0.8"}}),30000);
+  if(!r.ok) throw new Error(`HTTP ${r.status}`);
+  return (await r.text()).slice(0,1500000);
+}
+const JUNK_LINK=/^(mailto:|tel:|javascript:|#)|\/(login|signin|signup|register-account|privacy|terms|cookie|careers|jobs|about|contact|help|faq)(\/|$|\?)/i;
+function digest(html,url,budget=26000){
+  if(!/<html|<body|<div/i.test(html)) return {text:html.slice(0,budget),links:[]};
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const ld=[...doc.querySelectorAll('script[type="application/ld+json"]')].map(s=>s.textContent.trim()).join("\n").slice(0,6000);
+  const nd=(doc.querySelector("#__NEXT_DATA__")?.textContent||"").slice(0,budget/4);
+  const links=[], seen=new Set();
+  for(const a of doc.querySelectorAll("a[href]")){
+    const raw=a.getAttribute("href"); if(!raw||JUNK_LINK.test(raw)) continue;
+    let u; try{ u=new URL(raw,url); }catch{ continue; } if(!/^https?:$/.test(u.protocol)) continue;
+    u.hash=""; const s=u.href; if(seen.has(s)) continue; seen.add(s);
+    const t=(a.textContent||a.getAttribute("aria-label")||"").replace(/\s+/g," ").trim().slice(0,90);
+    links.push([t,s]); if(links.length>=160) break;
+  }
+  doc.querySelectorAll("script,style,noscript,svg,template,iframe").forEach(n=>n.remove());
+  const title=(doc.title||"").trim();
+  const text=(doc.body?.textContent||"").replace(/\s+/g," ").trim();
+  const room=Math.max(4000,budget-ld.length-nd.length-Math.min(links.length*70,7000));
+  return {title,text:text.slice(0,room),links,ld,nd};
+}
+const digestBlock = d => `${d.title?`TITLE: ${d.title}\n`:""}TEXT:\n${d.text}\n${d.links.length?`\nLINKS (text → url):\n${d.links.map(([t,u])=>`- ${t||"(no text)"} → ${u}`).join("\n").slice(0,7000)}\n`:""}${d.ld?`\nSTRUCTURED DATA:\n${d.ld}\n`:""}${d.nd?`\nPAGE DATA:\n${d.nd}\n`:""}`;
+/* ---------- turning AI answers into library events ---------- */
+const PLAT_HOSTS=[["lu.ma","Luma"],["luma.com","Luma"],["meetup.com","Meetup"],["eventbrite","Eventbrite"],["konfhub","Konfhub"],["allevents","Allevents"],["devfolio","Devfolio"],["unstop","Unstop"],["hasgeek","HasGeek"],["commudle","Commudle"],["gdg.community.dev","GDG Community"],["techsnap","Techsnap"],["jamao","Jamao"],["kure-cal","Kure-Cal"],["bengaluru2go","Bengaluru2Go"]];
+const platOf = u => { let h=""; try{ h=new URL(u).hostname.toLowerCase(); }catch{} return (PLAT_HOSTS.find(([k])=>h.includes(k))||[0,"Official site"])[1]; };
+const normTitle = t => String(t||"").toLowerCase().replace(/20\d\d/g,"").replace(/[^a-z0-9]/g,"").slice(0,18);
+const urlKey = u => { try{ const x=new URL(u); return x.hostname.replace(/^www\./,"")+decodeURIComponent(x.pathname).replace(/\/+$/,"").toLowerCase(); }catch{ return ""; } };
+function knownKeys(){ const k=new Set(); for(const e of EVENTS){ if(e.url) k.add(urlKey(e.url)); k.add(normTitle(e.title)+e.date); } return k; }
+const WINDOW_DAYS = 120;
+function cleanFound(x,src,allowed,pageUrl){
+  if(!x||!x.title||!/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")) return null;
+  const d=parseISO(x.date), end=new Date(today); end.setDate(end.getDate()+WINDOW_DAYS);
+  if(!d||parseISO(x.endDate||x.date)<today||d>end) return null;
+  let url=safeUrl(x.url); const ok=url&&(allowed.has(url)||allowed.has(url.replace(/\/$/,""))||urlKey(url)===urlKey(pageUrl));
+  if(!ok) url=pageUrl;
+  return {title:String(x.title).slice(0,160),date:x.date,endDate:/^\d{4}-\d{2}-\d{2}$/.test(x.endDate||"")?x.endDate:null,time:x.time?String(x.time).slice(0,40):null,
+    venue:x.venue||null,area:x.area||null,organizer:x.organizer||null,platform:platOf(url),url,
+    domain:DOMAINS.some(dd=>dd.k===x.domain)?x.domain:"Dev & Web",tags:(Array.isArray(x.tags)?x.tags:[]).slice(0,6).map(String),price:x.price||null,
+    perks:(Array.isArray(x.perks)?x.perks:[]).slice(0,5).map(String),description:x.description?String(x.description).slice(0,300):null,
+    confidence:ok&&x.venue?"high":"medium",seenOn:[src],foundAt:new Date().toISOString()};
+}
+const EXTRACT_SYS = () => `You extract upcoming tech events from one web page for an events app about Bengaluru (Bangalore), India. Today is ${iso(today)}.
+Return ONLY a JSON array, no prose. Include an event only if all three hold: it happens in person in Bengaluru; it is about technology (AI and ML, cloud and DevOps, data, software development, security, web3, product and design, tech startups and investing, hardware and IoT, enterprise IT); and it starts between ${iso(today)} and ${iso(new Date(Date.now()+WINDOW_DAYS*864e5))}.
+Each item: {"title","date":"YYYY-MM-DD","endDate":null or "YYYY-MM-DD","time":null or the start-end time as shown,"venue","area","organizer","url","domain","tags":[up to 5],"price","perks":[only if the page states them],"description":"one sentence"}.
+"url" must be the event's own registration or detail page, copied exactly from the LINKS list. Never invent a URL; use null if there is none.
+"domain" is one of: ${DOMAINS.map(d=>d.k).join(", ")}.
+If the page lists no qualifying events, return [].`;
+let FOUND = (()=>{ try{ return JSON.parse(store.get("nte:found","[]"))||[]; }catch{ return []; } })().filter(e=>!isPast(e));
+const saveFound = () => store.set("nte:found",JSON.stringify(FOUND.filter(e=>!isPast(e))));
+function withFound(list){ const k=new Set(); for(const e of list){ if(e.url) k.add(urlKey(e.url)); k.add(normTitle(e.title)+e.date); }
+  return list.concat(FOUND.filter(e=>!(k.has(urlKey(e.url))||k.has(normTitle(e.title)+e.date)))); }
+/* ---------- Fetch / Deep fetch ---------- */
+const CAD = {daily:1,weekly:7,fortnightly:14};
+const lastSeen = s => [s.lastFetched,MINE.fetched[s.url]].filter(Boolean).sort().pop()||"2000-01-01";
+const isDue = s => dayDiff(today,parseISO(lastSeen(s).slice(0,10)))>=(CAD[s.cadence]||7);
+const fetchList = deep => deep ? SOURCES.slice() : SOURCES.filter(s=>(s.cadence==="daily"||s.cadence==="weekly")&&isDue(s));
+const RUN = {on:false,stop:false,done:0,total:0,added:[],failed:0,msg:"",deep:false};
+async function runFetch(deep){
+  if(RUN.on) return; if(!hasKeys()){ toast("Add an AI key first"); return; }
+  const list=fetchList(deep);
+  if(!list.length){ toast("Everything is up to date"); return; }
+  Object.assign(RUN,{on:true,stop:false,done:0,total:list.length,added:[],failed:0,deep,msg:""}); paintRun();
+  const known=knownKeys(); let i=0, cooldown=0;
+  async function worker(){
+    while(!RUN.stop&&i<list.length){
+      const s=list[i++];
+      try{
+        const html=await getPage(s.url), d=digest(html,s.url);
+        const allowed=new Set(d.links.map(([,u])=>u));
+        let ans;
+        for(let attempt=0;;attempt++){
+          try{ ans=await askAI(EXTRACT_SYS(),`Source: ${s.name}\nPage: ${s.url}\n\n${digestBlock(d)}`); break; }
+          catch(e){ if(e.all429&&attempt<2&&!RUN.stop){ cooldown++; await new Promise(r=>setTimeout(r,20000)); continue; } throw e; }
+        }
+        const arr=parseJSON(ans.text);
+        for(const x of Array.isArray(arr)?arr:[]){
+          const e=cleanFound(x,s.name,allowed,s.url); if(!e) continue;
+          const k1=urlKey(e.url), k2=normTitle(e.title)+e.date;
+          if(known.has(k2)||(k1&&known.has(k1)&&e.url!==s.url)) continue;
+          known.add(k2); if(e.url!==s.url) known.add(k1);
+          FOUND.push(e); RUN.added.push(e);
+        }
+        MINE.fetched[s.url]=new Date().toISOString();
+      }catch(e){ RUN.failed++; RUN.msg=e.message; }
+      RUN.done++; paintRun();
+    }
+  }
+  await Promise.all([worker(),worker()]);
+  saveFound(); saveMine();
+  EVENTS=withFound(EVENTS.filter(e=>!e.foundAt)); 
+  RUN.on=false; paintRun();
+  toast(RUN.added.length?`Added ${RUN.added.length} new event${RUN.added.length>1?"s":""}`:"No new events this time");
+  afterData(); if(S.view!=="settings") go(false);
+}
+function runPanel(){
+  if(RUN.on) return `<div class="run"><div class="bar"><i style="width:${RUN.total?Math.round(RUN.done/RUN.total*100):0}%"></i></div>
+    <div class="row"><span>${RUN.deep?"Deep fetch":"Fetch"} · reading sources ${RUN.done} of ${RUN.total}${RUN.added.length?` · ${RUN.added.length} new so far`:""}</span><button class="btn ghost" data-run-stop>Stop</button></div></div>`;
+  if(!RUN.total) return "";
+  const k=RUN.added.slice(0,8).map(e=>{ REG.set(keyOf(e),e); return `<button class="ev" data-open="${esc(keyOf(e))}"><b>${esc(e.title)}</b><span>${esc(fmtDate(e))}</span></button>`; }).join("");
+  return `<div class="run done"><b>${RUN.added.length?`Added ${RUN.added.length} new event${RUN.added.length>1?"s":""}`:"No new events found"}</b>
+    <span class="sub">${RUN.done} of ${RUN.total} sources read${RUN.failed?` · ${RUN.failed} couldn't be read${RUN.failed===RUN.total&&RUN.msg?` (${esc(RUN.msg.slice(0,140))})`:""}`:""}${RUN.stop?" · stopped":""}</span>
+    ${k?`<div class="found">${k}</div>`:""}</div>`;
+}
+function paintRun(){ const p=$("#runBox"); if(p) p.innerHTML=runPanel(); const b=$("#fetchBtns"); if(b) b.querySelectorAll("button").forEach(x=>x.disabled=RUN.on||!hasKeys()); }
+/* ---------- AI find (Find tab) ---------- */
+async function webSearch(q){
+  const out=[];
+  try{
+    const h=await getPage("https://html.duckduckgo.com/html/?q="+encodeURIComponent(q)), doc=new DOMParser().parseFromString(h,"text/html");
+    for(const a of doc.querySelectorAll("a.result__a")){ let u=a.getAttribute("href")||""; const m=u.match(/[?&]uddg=([^&]+)/); if(m) u=decodeURIComponent(m[1]); if(/^https?:/.test(u)) out.push([a.textContent.trim(),u]); }
+  }catch{}
+  if(!out.length) try{
+    const h=await getPage("https://www.bing.com/search?q="+encodeURIComponent(q)), doc=new DOMParser().parseFromString(h,"text/html");
+    for(const a of doc.querySelectorAll("li.b_algo h2 a")){ const u=a.getAttribute("href")||""; if(/^https?:/.test(u)) out.push([a.textContent.trim(),u]); }
+  }catch{}
+  return out.slice(0,8);
+}
+async function runAppFind(raw,p){
+  const ctl={aborted:false}; DS.ctl={abort:()=>{ctl.aborted=true;}};
+  $("#dsGo").disabled=true; $("#dsStop").hidden=false; $("#dsLog").innerHTML="";
+  $("#dsRes").innerHTML=`<div class="empty">Looking for this event…</div>`;
+  const step=(m)=>{ setStatus("var(--accent)",m); logLine(m,true); };
+  try{
+    step("Reading your text");
+    const q1=parseJSON((await askAI(`Extract the event described in the user's text. Return ONLY JSON: {"title","organizer","date":"YYYY-MM-DD or null","time","venue","keywords":[up to 6]}. Today is ${iso(today)}; resolve relative dates. The city is Bengaluru unless stated.`,raw)).text)||{};
+    const pp={...p,date:p.date||q1.date||null,time:p.time||q1.time||null,venue:p.venue||q1.venue||null,keywords:[...new Set([...(p.keywords||[]),...(q1.keywords||[])])]};
+    DS.parsed=pp;
+    const lib=localMatches(pp).slice(0,6).map(x=>x.e);
+    if(ctl.aborted) throw new AIError("Stopped");
+    const query=[q1.title||pp.keywords.slice(0,4).join(" "),q1.organizer,"Bengaluru",pp.date?MONTHS_FULL[parseISO(pp.date).getMonth()]+" "+parseISO(pp.date).getFullYear():""].filter(Boolean).join(" ");
+    step("Searching the web");
+    const hits=await webSearch(query);
+    const pages=[];
+    for(const [t,u] of hits.slice(0,3)){ if(ctl.aborted) break; step("Reading "+(new URL(u).hostname.replace(/^www\./,"")));
+      try{ const d=digest(await getPage(u),u,9000); pages.push({u,t,d}); }catch{} }
+    if(ctl.aborted) throw new AIError("Stopped");
+    step("Picking the best match");
+    const allowed=new Set([...pages.flatMap(x=>[x.u,...x.d.links.map(l=>l[1])]),...lib.map(e=>e.url).filter(Boolean)]);
+    const prompt=`EVENT TEXT FROM THE USER:\n${raw}\n\nLIBRARY CANDIDATES:\n${lib.map((e,i)=>`[L${i}] ${e.title} | ${e.date} | ${e.time||""} | ${e.venue||""} | ${e.url}`).join("\n")||"(none)"}\n\nWEB RESULTS:\n${hits.map(([t,u])=>`- ${t} → ${u}`).join("\n")||"(none)"}\n\n${pages.map((x,i)=>`PAGE ${i+1}: ${x.u}\n${digestBlock(x.d)}`).join("\n\n")}`;
+    const r=parseJSON((await askAI(`You match an event description to a real event listing in Bengaluru. Today is ${iso(today)}.
+Return ONLY JSON: {"verdict":"exact"|"close"|"none","best":EVENT or null,"alternatives":[EVENT...up to 3],"note":"one short sentence"}.
+EVENT = {"title","date":"YYYY-MM-DD","endDate","time","venue","organizer","platform","url","domain","tags":[],"description","confidence":0-100,"why":"one sentence on why it matches"}.
+"url" must be copied exactly from the candidates, web results or page links given. Never invent a URL. "exact" only when title, date and venue all agree.`,prompt)).text);
+    if(!r) throw new AIError("The answer wasn't readable");
+    for(const k of ["best"]) if(r[k]&&r[k].url&&!allowed.has(r[k].url)) r[k].url=null;
+    r.alternatives=(r.alternatives||[]).map(x=>(x&&x.url&&!allowed.has(x.url)?{...x,url:null}:x));
+    r.searched=[query];
+    renderResult(r,pp,raw);
+    setStatus("var(--ok)","Done. Check the registration page before you sign up.");
+  }catch(e){
+    setStatus(e.message==="Stopped"?"var(--ink-3)":"var(--warn)",e.message==="Stopped"?"Stopped.":`AI search didn't finish: ${e.message.slice(0,180)}. Showing library matches.`);
+    renderLocalOnly();
+  }finally{ $("#dsGo").disabled=false; $("#dsStop").hidden=true; }
+}
+/* ---------- look: style, accent, tone, font ---------- */
+MINE.ui = Object.assign({skin:"classic",accent:"#e04a2f",tone:"neutral",font:"archivo"},MINE.ui||{});
+const SKINS = [["classic","Classic","Cards, shelves and a filter panel"],["library","Library","Big posters in rows, like a streaming app"],["minimal","Minimal","A quiet day-by-day list"]];
+const ACCENTS = [["#e04a2f","Tomato"],["#4f5bd5","Indigo"],["#1c7ed6","Sky"],["#138a8a","Teal"],["#2f9e44","Green"],["#d48806","Amber"],["#d6336c","Pink"],["#7c4dff","Violet"]];
+const TONES = {neutral:["Neutral"],warm:["Warm paper",{bg:"#f6f2ea",sheet:"#fffdf8",sunk:"#efe9df",line:"#e6dfd3",line2:"#d5ccbd"},{bg:"#14110e",sheet:"#1c1814",sunk:"#171310",line:"#2e2822",line2:"#3d362e"}],
+  cool:["Cool slate",{bg:"#f1f4f8",sheet:"#ffffff",sunk:"#e9eef4",line:"#dde3ea",line2:"#c9d1db"},{bg:"#0e1116",sheet:"#161b22",sunk:"#12161c",line:"#262d36",line2:"#343c47"}],
+  black:["Pure black (night)",null,{bg:"#000000",sheet:"#0c0c0c",sunk:"#060606",line:"#1f1f1f",line2:"#2c2c2c"}]};
+const FONTS = {archivo:["Archivo",null],inter:["Inter","Inter:wght@400..800"],grotesk:["Space Grotesk","Space+Grotesk:wght@400..700"],jakarta:["Plus Jakarta Sans","Plus+Jakarta+Sans:wght@400..800"],plex:["IBM Plex Sans","IBM+Plex+Sans:wght@400..700"],serif:["Source Serif 4","Source+Serif+4:opsz,wght@8..60,400..800"],system:["System",null]};
+const SKIN = () => APP?MINE.ui.skin:"classic";
+function inkFor(hex){ const n=parseInt(hex.slice(1),16), r=n>>16&255, g=n>>8&255, b=n&255; return (0.299*r+0.587*g+0.114*b)>150?"#111111":"#ffffff"; }
+function applyLook(){
+  const U=MINE.ui, r=document.documentElement; r.dataset.skin=U.skin;
+  const a=/^#[0-9a-f]{6}$/i.test(U.accent)?U.accent:"#e04a2f", T=TONES[U.tone]||TONES.neutral;
+  const vars=t=>t?`--bg:${t.bg};--sheet:${t.sheet};--sunk:${t.sunk};--line:${t.line};--line-2:${t.line2};`:"";
+  const dark=`--accent:color-mix(in srgb,${a} 80%,#fff);--accent-ink:#111;--accent-soft:color-mix(in srgb,${a} 24%,var(--sheet));${vars(T[2])}`;
+  const f=FONTS[U.font]||FONTS.archivo;
+  let css=`:root{--accent:${a};--accent-ink:${inkFor(a)};--accent-soft:color-mix(in srgb,${a} 14%,var(--sheet));${vars(T[1])}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${dark}}}
+:root[data-theme="dark"]{${dark}}`;
+  if(U.font!=="archivo") css+=`:root{--f-sans:${U.font==="system"?'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif':`"${f[0]}",system-ui,sans-serif`}}`;
+  let st=$("#lookCss"); if(!st){ st=document.createElement("style"); st.id="lookCss"; document.head.append(st); } st.textContent=css;
+  let ln=$("#fontLink");
+  if(f[1]){ if(!ln){ ln=document.createElement("link"); ln.id="fontLink"; ln.rel="stylesheet"; document.head.append(ln); } ln.href=`https://fonts.googleapis.com/css2?family=${f[1]}&display=swap`; }
+  syncStatusBar();
+}
+function viewSettings(){
+  const U=MINE.ui, S3=slots();
+  const opt=(v,cur,l)=>`<option value="${esc(v)}" ${v===cur?"selected":""}>${esc(l)}</option>`;
+  const due=fetchList(false).length;
+  return `<div class="stage settings" style="padding-block:24px 96px">
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">On this phone</span><h1>Settings</h1></div>
+    <section class="mine-sec">${secHead("Look")}
+      <div class="prefs">
+        <div class="set-row"><span class="lbl">Style</span><div class="skins">${SKINS.map(([k,l,d])=>`<button class="skin" data-skin="${k}" aria-pressed="${U.skin===k}"><span class="sk-prev sk-${k}"><i></i><i></i><i></i></span><b>${l}</b><span>${d}</span></button>`).join("")}</div></div>
+        <div class="set-row"><span class="lbl">Accent</span><div class="chips">${ACCENTS.map(([c,l])=>`<button class="swatch" data-accent="${c}" style="--sw:${c}" aria-label="${l}" aria-pressed="${U.accent===c}"></button>`).join("")}<label class="swatch custom" style="--sw:${esc(U.accent)}" aria-label="Custom colour"><input type="color" id="accentPick" value="${esc(U.accent)}"></label></div></div>
+        <div class="set-row"><span class="lbl">Background</span><div class="chips">${Object.entries(TONES).map(([k,[l]])=>`<button class="chip" data-tone="${k}" aria-pressed="${U.tone===k}">${esc(l)}</button>`).join("")}</div></div>
+        <div class="set-row"><span class="lbl">Font</span><div class="chips">${Object.entries(FONTS).map(([k,[l]])=>`<button class="chip" data-font="${k}" aria-pressed="${U.font===k}" style="font-family:${k==="system"?"system-ui":`'${l}',system-ui,sans-serif`}">${esc(l)}</button>`).join("")}</div></div>
+        <div class="set-row"><span class="lbl">Day and night</span><div class="chips">${[["light","Day"],["auto","Match phone"],["dark","Night"]].map(([k,l])=>`<button class="chip" data-theme-set="${k}" aria-pressed="${store.get("nte:theme","auto")===k}">${l}</button>`).join("")}</div></div>
+      </div></section>
+    <section class="mine-sec">${secHead("Refresh with your own AI key")}
+      <div class="note privacy"><b>Private by design.</b> This app runs entirely on your phone. Your keys are saved only on this device and sent only to the AI provider you pick, never to us or anyone else. Event pages are read straight from the event sites.</div>
+      <div class="prefs">
+        ${S3.map((s,i)=>{ const P=PROVIDERS[s.prov]||PROVIDERS.custom; return `<div class="slot" data-slot="${i}">
+          <div class="slot-h"><b>${SLOT_NAMES[i]} key</b>${i?`<span class="sub">used if the one above fails</span>`:`<span class="sub">tried first</span>`}<span class="pill" id="slotStat${i}">${s.key?"Saved":"Empty"}</span></div>
+          <div class="slot-g">
+            <label><span class="lbl">Provider</span><select data-k="prov">${Object.entries(PROVIDERS).map(([k,p])=>opt(k,s.prov,p.name+(p.free?" · free tier":""))).join("")}</select></label>
+            <label><span class="lbl">Model</span><input data-k="model" list="models${i}" placeholder="${esc(P.models[0]||"model name")}" value="${esc(s.model)}" autocapitalize="off" spellcheck="false"><datalist id="models${i}">${P.models.map(m=>`<option value="${esc(m)}">`).join("")}</datalist></label>
+            ${s.prov==="custom"?`<label class="wide"><span class="lbl">Base URL</span><input data-k="base" placeholder="https://…/v1" value="${esc(s.base)}" autocapitalize="off" spellcheck="false"></label>`:""}
+            <label class="wide"><span class="lbl">API key${P.keys?` · get one at ${esc(P.keys)}`:""}</span><span class="keyrow"><input data-k="key" type="password" value="${esc(s.key)}" placeholder="Paste your key" autocapitalize="off" spellcheck="false" autocomplete="off"><button class="btn ghost" data-reveal aria-label="Show key">Show</button></span></label>
+          </div>
+          <div class="actions"><button class="btn ghost" data-test-slot="${i}">Test</button>${s.key?`<button class="btn ghost" data-clear-slot="${i}">Remove</button>`:""}</div></div>`; }).join("")}
+      </div>
+      <div class="fetch-btns" id="fetchBtns">
+        <button class="btn big" data-run="fetch" ${hasKeys()?"":"disabled"}><b>Fetch</b><span>Sources due for their daily or weekly update · ${due} now</span></button>
+        <button class="btn ghost big" data-run="deep" ${hasKeys()?"":"disabled"}><b>Deep fetch</b><span>Every source, ${SOURCES.length} in all · slower and uses more of your quota</span></button>
+      </div>
+      ${hasKeys()?"":`<p class="sub">Add a key above to turn on Fetch, Deep fetch and AI search in Find.</p>`}
+      <div id="runBox">${runPanel()}</div>
+    </section>
+  </div>`;
+}
+function readSlot(i){ const el=document.querySelector(`[data-slot="${i}"]`); if(!el) return; const s=slots()[i];
+  for(const inp of el.querySelectorAll("[data-k]")) s[inp.dataset.k]=inp.value.trim();
+  MINE.keys[i]=s; saveMine(); }
+if(APP){
+  applyLook();
+  document.addEventListener("click",async ev=>{
+    const t=ev.target;
+    const sk=t.closest("button[data-skin]"); if(sk){ MINE.ui.skin=sk.dataset.skin; saveMine(); applyLook(); render(); return; }
+    const ac=t.closest("[data-accent]"); if(ac){ MINE.ui.accent=ac.dataset.accent; saveMine(); applyLook(); render(); return; }
+    const tn=t.closest("[data-tone]"); if(tn){ MINE.ui.tone=tn.dataset.tone; saveMine(); applyLook(); render(); return; }
+    const fo=t.closest("[data-font]"); if(fo){ MINE.ui.font=fo.dataset.font; saveMine(); applyLook(); render(); return; }
+    if(t.closest("[data-theme-set]")&&S.view==="settings"){ setTimeout(render,0); return; }
+    const rv=t.closest("[data-reveal]"); if(rv){ const i=rv.parentElement.querySelector("input"); i.type=i.type==="password"?"text":"password"; rv.textContent=i.type==="password"?"Show":"Hide"; return; }
+    const ts=t.closest("[data-test-slot]"); if(ts){ const i=+ts.dataset.testSlot; readSlot(i); const s=slots()[i], st=$("#slotStat"+i);
+      if(!s.key){ toast("Paste a key first"); return; } st.textContent="Testing…"; st.className="pill";
+      try{ const out=await withTimeout(askOne(s,'Reply with the JSON {"ok":true} and nothing else.',"ping"),30000); st.textContent=/ok/i.test(out)?"Works":"Answered"; st.className="pill ok"; }
+      catch(e){ st.textContent="Failed"; st.className="pill bad"; toast(e.message.slice(0,140)); } return; }
+    const cs=t.closest("[data-clear-slot]"); if(cs){ MINE.keys[+cs.dataset.clearSlot]={prov:"gemini",model:"",key:"",base:""}; saveMine(); render(); toast("Key removed from this phone"); return; }
+    const rn=t.closest("[data-run]"); if(rn){ runFetch(rn.dataset.run==="deep"); return; }
+    if(t.closest("[data-run-stop]")){ RUN.stop=true; return; }
+    if(t.closest("#gearBtn")){ S.view="settings"; go(); return; }
+  });
+  document.addEventListener("change",ev=>{
+    const t=ev.target, sl=t.closest?.("[data-slot]");
+    if(sl){ readSlot(+sl.dataset.slot); if(t.dataset.k==="prov"){ MINE.keys[+sl.dataset.slot].model=""; saveMine(); render(); } else { paintRun(); $("#fetchBtns")&&$("#fetchBtns").querySelectorAll("button").forEach(b=>b.disabled=RUN.on||!hasKeys()); } return; }
+    if(t.id==="accentPick"){ MINE.ui.accent=t.value; saveMine(); applyLook(); render(); }
+  });
+}
+/* ---------- the three styles ---------- */
+const effLayout = () => SKIN()==="minimal"?"list":SKIN()==="library"?"grid":S.layout;
+const dayLabel = d => { const n=dayDiff(d,today); return n===0?"Today":n===1?"Tomorrow":`${DOW[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`; };
+function minimalStage(){
+  const list=filtered().filter(e=>!isPast(e)).sort(byDate); if(!list.length) return emptyState("No upcoming events.");
+  const groups=new Map(); for(const e of list){ const d=parseISO(e.date); const k=d?iso(d):"TBC"; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(e); }
+  let h=`<div class="min-head"><h1>What's on</h1><p class="sub">${list.length} upcoming tech events in Bengaluru</p></div>`;
+  for(const [k,L] of [...groups].slice(0,40)) h+=`<section class="min-day"><h2>${k==="TBC"?"Date to be confirmed":esc(dayLabel(parseISO(k)))}</h2><div class="list">${L.map(li).join("")}</div></section>`;
+  return h;
+}
 const VIEWS = [["discover","Discover",I.disc],["calendar","Calendar",I.cal],["search",HOSTED?"Deep Search":"Find event",I.radar],["saved","Saved",I.star],["mine","My events",I.star]]
   .filter(v=>v[0]==="saved"?HOSTED:v[0]==="mine"?APP:true);
 
@@ -736,6 +1122,8 @@ new ResizeObserver(setTh).observe($("#top"));
 function renderChrome(){
   const cur = k => (S.view===k ? 'aria-current="page"' : "");
   $("#nav").innerHTML = VIEWS.map(([k,l])=>`<button data-view="${k}" ${cur(k)}>${l}${k==="saved"&&S.saved.length?` <span class="n">${S.saved.length}</span>`:""}</button>`).join("");
+  if(APP&&!$("#gearBtn")) $("#theme").insertAdjacentHTML("afterend",`<button class="gear" id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`);
+  $("#gearBtn")?.setAttribute("aria-current",S.view==="settings"?"page":"false");
   $("#tabbar").innerHTML = VIEWS.map(([k,l,ic])=>`<button data-view="${k}" ${cur(k)}>${ic}${k==="search"?(HOSTED?"Search":"Find"):l}</button>`).join("");
 }
 function go(scroll=true){
@@ -767,10 +1155,10 @@ function li(e){
     <div class="li-side"><span class="plat"><i style="background:${platColor(e.platform)}"></i>${esc(e.platform||"Other")}</span><span class="ver ${e.confidence==="high"?"hi":"md"}">${e.confidence==="high"?"✓ Verified":"To confirm"}</span></div></button>`;
 }
 const secHead = (title,color,more,count) => `<div class="sec-head"><div class="left">${color?`<span class="dot" style="--dc:${color};width:10px;height:10px"></span>`:""}<h2>${esc(title)}</h2>${count!=null?`<span class="n">${count}</span>`:""}</div>${more?`<button ${more}>See all</button>`:""}</div>`;
-const shelf = (title,list,more,color) => !list.length ? "" : S.layout==="list"
+const shelf = (title,list,more,color) => !list.length ? "" : effLayout()==="list"
   ? `<section>${secHead(title,color,more,list.length)}<div class="list">${list.slice(0,6).map(li).join("")}</div></section>`
   : `<section>${secHead(title,color,more,list.length)}<div class="shelf">${list.slice(0,14).map(card).join("")}</div></section>`;
-const results = list => S.layout==="list" ? `<div class="list">${list.map(li).join("")}</div>` : `<div class="grid">${list.map(card).join("")}</div>`;
+const results = list => effLayout()==="list" ? `<div class="list">${list.map(li).join("")}</div>` : `<div class="grid">${list.map(card).join("")}</div>`;
 const emptyState = msg => `<div class="empty">${msg}</div>`;
 
 /* ---------- views ---------- */
@@ -778,7 +1166,7 @@ function render(){
   const app=$("#app"); REG.clear();
   if(S.view==="search"){ if(!app.querySelector("#dsRoot")){ app.innerHTML=viewSearch(); wireSearch(); } return; }
   if(S.view==="discover"){ if(!app.querySelector("#disc")){ app.innerHTML=discShell(); $("#q").value=S.q; } renderPanel(); renderStage(); return; }
-  app.innerHTML = S.view==="calendar"?viewCalendar():S.view==="mine"?viewMine():viewSaved();
+  app.innerHTML = S.view==="calendar"?viewCalendar():S.view==="mine"?viewMine():S.view==="settings"?viewSettings():viewSaved();
 }
 
 /* Discover */
@@ -835,7 +1223,7 @@ function activeChips(){
 }
 function renderStage(){
   const st=$("#stage");
-  if(!isFiltering()){ st.innerHTML=homeStage(); return; }
+  if(!isFiltering()){ st.innerHTML=SKIN()==="minimal"?minimalStage():homeStage(); return; }
   const list=filtered();
   let h="";
   if(S.domains.size===1){
@@ -862,9 +1250,11 @@ function homeStage(){
       ${flairsOf(next).length?`<div class="flairs">${flairHTML(next,6)}</div>`:""}
       <div class="actions">${safeUrl(next.url)?`<a class="btn" href="${esc(next.url)}" target="_blank" rel="noopener">Register ↗</a>`:""}<button class="btn ghost" data-open="${esc(k)}">Details</button></div></div></article>`;
   h+=`<section>${secHead("Browse by domain")}<div class="chips">${DOMAINS.map(d=>{const n=list.filter(e=>e.domain===d.k).length;return n?`<button class="chip" data-pick-domain="${esc(d.k)}"><span class="dot" style="--dc:${d.c}"></span>${esc(d.k)} <span class="mono" style="opacity:.55;font-size:11px">${n}</span></button>`:""}).join("")}</div></section>`;
+  if(APP){ const sv=Object.entries(MINE.saved).map(([k,v])=>EVENTS.find(e=>mk(e)===k)||v).filter(e=>!isPast(e)).sort(byDate); if(sv.length) h+=shelf("Your saved events",sv,`data-view="mine"`); }
   h+=shelf("This week",week,`data-pick-when="week"`);
   h+=shelf("Hands-on & hackathons",hands,`data-pick-flair="Hands-on"`);
-  for(const d of DOMAINS) h+=shelf(d.k,list.filter(e=>e.domain===d.k),`data-pick-domain="${esc(d.k)}"`,d.c);
+  const doms=APP&&MINE.prefs.domains.length?[...DOMAINS].sort((a,b)=>MINE.prefs.domains.includes(b.k)-MINE.prefs.domains.includes(a.k)):DOMAINS;
+  for(const d of doms) h+=shelf(d.k,list.filter(e=>e.domain===d.k),`data-pick-domain="${esc(d.k)}"`,d.c);
   return h;
 }
 
@@ -1051,7 +1441,7 @@ function viewSearch(){
         <label for="dsText" class="lbl">Event details</label>
         <textarea id="dsText" spellcheck="false">${esc(draft)}</textarea>
         <div class="tags" id="dsParsed"></div>
-        <div class="actions"><button class="btn" id="dsGo">${HOSTED?"Run deep search":"Find matches"}</button><button class="btn ghost" id="dsStop" hidden>Stop</button><button class="btn ghost" id="dsClear">Clear</button></div>
+        <div class="actions"><button class="btn" id="dsGo">${HOSTED?"Run deep search":APP&&hasKeys()?"Find with AI":"Find matches"}</button><button class="btn ghost" id="dsStop" hidden>Stop</button><button class="btn ghost" id="dsClear">Clear</button></div>
         <div class="status" id="dsStatus"><i style="background:var(--ink-3)"></i><span>${HOSTED?"Live search runs in the Claude desktop app, which lends its built-in browser. Elsewhere you get library matches and search links.":"Matches update as you type. Live web search is available in the Claude version of this app."}</span></div>
         <div class="log" id="dsLog" hidden></div>
       </div>
@@ -1144,7 +1534,8 @@ async function runDeepSearch(){
   const raw=$("#dsText").value.trim(); if(!raw){setStatus("var(--warn)","Paste some event details first.");return;}
   const p=parseQuery(raw); DS.parsed=p;
   $("#dsLog").innerHTML=""; $("#dsLog").hidden=true;
-  if(!HOSTED){ setStatus("var(--ok)","Showing the closest library matches and same-day events."); renderLocalOnly(); return; }
+  if(!HOSTED&&APP&&hasKeys()) return runAppFind(raw,p);
+  if(!HOSTED){ setStatus("var(--ok)",APP?"Showing library matches. Add an AI key in Settings to search the web too.":"Showing the closest library matches and same-day events."); renderLocalOnly(); return; }
   if(!SAMPLE){ setStatus("var(--warn)","Claude isn't reachable in this view, so this is a library-only match. Open the artifact in the Claude desktop app for a live search."); renderLocalOnly(); return; }
   DS.ctl=new AbortController(); $("#dsGo").disabled=true; $("#dsStop").hidden=false;
   setStatus("var(--accent)","Thinking… a full deep search usually takes 30–120 seconds.");
@@ -1186,7 +1577,7 @@ function renderResult(r,p,raw){
   if(r?.note) h+=`<div class="note">${esc(r.note)}</div>`;
   if(alts.length) h+=`<section>${secHead("Other candidates",null,null,alts.length)}<div style="display:flex;flex-direction:column;gap:14px">${alts.map(e=>resultCard(e)).join("")}</div></section>`;
   if(same.length||libSame.length) h+=`<section>${secHead("Also on "+(p.date?fmtDate({date:p.date}):"that day"),null,null,same.length+libSame.length)}<div style="display:flex;flex-direction:column;gap:14px">${same.map(e=>resultCard(e)).join("")}${libSame.length?`<div class="list">${libSame.map(li).join("")}</div>`:""}</div></section>`;
-  if(r?.searched?.length) h+=`<details><summary>Searches Claude ran (${r.searched.length})</summary><div class="log" style="margin-top:8px">${r.searched.map(s=>`<div>${esc(s)}</div>`).join("")}</div></details>`;
+  if(r?.searched?.length) h+=`<details><summary>${HOSTED?"Searches Claude ran":"Web searches"} (${r.searched.length})</summary><div class="log" style="margin-top:8px">${r.searched.map(s=>`<div>${esc(s)}</div>`).join("")}</div></details>`;
   h+=selfSearch(p,raw);
   $("#dsRes").innerHTML=h;
 }
@@ -1200,7 +1591,8 @@ document.addEventListener("click",async ev=>{
 });
 
 /* ---------- boot ---------- */
-const h0=location.hash.slice(1); if(["search","saved","calendar"].concat(APP?["mine"]:[]).includes(h0)) S.view=h0;
+const h0=location.hash.slice(1); if(["search","saved","calendar"].concat(APP?["mine","settings"]:[]).includes(h0)) S.view=h0;
+if(APP) EVENTS=withFound(EVENTS);
 go(false);
 if(APP){
   document.addEventListener("click",ev=>{

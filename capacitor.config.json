@@ -22,6 +22,9 @@
     "LocalNotifications": {
       "smallIcon": "ic_stat_event",
       "iconColor": "#e04a2f"
+    },
+    "CapacitorHttp": {
+      "enabled": true
     }
   }
 }
