@@ -8,6 +8,36 @@ X-WR-TIMEZONE:Asia/Kolkata
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:aa1867cc26dfcccc-2026-12-05@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261205T013000Z
+DTEND:20261205T033000Z
+SUMMARY:Chennam Sports Adult Open Cash Prize Badminton Tournament - 4
+LOCATION:Chennam Sports\, Seegehalli\, Aavalahalli\, Bengaluru\, Seegehalli
+  / Avalahalli\, Bengaluru
+DESCRIPTION:Adult badminton tournament (round robin + knockout) with cash p
+ rizes\, trophies and medals\; registration closes 4 Dec 2026.\nRegister: h
+ ttps://www.playmatches.com/bengaluru/tournaments/chennam-sports-adult-open
+ -cash-prize-badminton-tournament-4/5ef343bd-d5f6-4e35-bb3e-02b1f5df53a9
+URL:https://www.playmatches.com/bengaluru/tournaments/chennam-sports-adult-
+ open-cash-prize-badminton-tournament-4/5ef343bd-d5f6-4e35-bb3e-02b1f5df53a
+ 9
+END:VEVENT
+BEGIN:VEVENT
+UID:08c8663989809925-2026-12-05@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261205T043000Z
+DTEND:20261205T063000Z
+SUMMARY:Densparq Smashdown
+LOCATION:Densparq\, Kannuru\, North Bengaluru 560077\, Kannuru\, Bengaluru
+DESCRIPTION:Two-day league + knockout badminton tournament with cash prizes
+  and trophies\, limited to 16 entries per category.\nRegister: https://pla
+ yo.co/experience-details/densparq-smashdown-bengaluru-5th-6th-december-202
+ 6
+URL:https://playo.co/experience-details/densparq-smashdown-bengaluru-5th-6t
+ h-december-2026
+END:VEVENT
+BEGIN:VEVENT
 UID:2d01de5d01527b9f-2026-12-05@nammatechevents
 DTSTAMP:20261130T000000Z
 DTSTART:20261205T013000Z
@@ -48,6 +78,21 @@ DESCRIPTION:Coached group sessions run at Cubbon Park at 5:30 AM on Tuesday
 URL:https://mytribe.in/roadtotrailclub
 END:VEVENT
 BEGIN:VEVENT
+UID:9c8e3c22eccea0bd-2026-12-05@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261205T033000Z
+DTEND:20261205T053000Z
+SUMMARY:ShuttleAxis Badminton Showdown Season 1
+LOCATION:Bluewings Arena\, Haralur Main Rd\, Haralur\, Bengaluru 560102\, H
+ aralur\, Bengaluru
+DESCRIPTION:One-day badminton tournament with men's singles\, women's\, mix
+ ed and men's doubles categories and a ₹50\,000+ prize pool of cash and v
+ ouchers.\nRegister: https://www.playmatches.com/bengaluru/tournaments/shut
+ tleaxis-badminton-showdown-season-1/703e0d7c-4467-4616-b539-1a9a79f7beff
+URL:https://www.playmatches.com/bengaluru/tournaments/shuttleaxis-badminton
+ -showdown-season-1/703e0d7c-4467-4616-b539-1a9a79f7beff
+END:VEVENT
+BEGIN:VEVENT
 UID:f4fe25f47f7db10e-2026-12-05@nammatechevents
 DTSTAMP:20261130T000000Z
 DTSTART:20261205T130000Z
@@ -61,6 +106,21 @@ DESCRIPTION:Night race with marathon\, 31.6K\, half\, 10K and 5K starting f
 URL:https://bharatmidnightmarathon.run/bengaluru/
 END:VEVENT
 BEGIN:VEVENT
+UID:89d7a7239dfd9922-2026-12-05@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261205T040000Z
+DTEND:20261205T060000Z
+SUMMARY:United Badminton League (UBL) 2026
+LOCATION:The Sports School\, 92\, Kanakapura Main Rd\, Vadarahalli\, Bengal
+ uru 562112\, Kanakapura Road\, Bengaluru
+DESCRIPTION:Knockout badminton event with men's\, women's and mixed doubles
+  for 35+/40+/50+ age groups and ₹5\,000/₹3\,000 cash awards for adult 
+ winners/runners-up.\nRegister: https://www.playmatches.com/bengaluru/tourn
+ aments/united-badminton-league-ubl/10446f31-e346-4977-869c-04b7fa103eaa
+URL:https://www.playmatches.com/bengaluru/tournaments/united-badminton-leag
+ ue-ubl/10446f31-e346-4977-869c-04b7fa103eaa
+END:VEVENT
+BEGIN:VEVENT
 UID:11621b197482476b-2026-12-06@nammatechevents
 DTSTAMP:20261130T000000Z
 DTSTART:20261206T000000Z
@@ -72,6 +132,35 @@ DESCRIPTION:Annual fundraiser run for APR Charitable Trust with 10K and 5K
  timed runs plus 3K fun\, saree\, pet and senior-citizen categories.\nRegis
  ter: https://www.aprcharitabletrust.org/apr-run-2026/
 URL:https://www.aprcharitabletrust.org/apr-run-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:6bd6f6f4a5093742-2026-12-06@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261206T003000Z
+DTEND:20261206T023000Z
+SUMMARY:BeAthlit Lake Run – December Edition 2026
+LOCATION:Choice of Jakkur Lake\, Sarakki Lake\, Sankey Tank or Agara Lake\,
+  Multiple lakes (Jakkur\, JP Nagar\, Malleshwaram\, HSR/Agara)\, Bengaluru
+DESCRIPTION:Non-timed 1.6K/3K/5K/10K walk-run at one of four Bengaluru lake
+ s (6–9:30 AM)\, with medals given on showing a Strava activity\; no bibs
+  or on-route hydration\; registration closes 5 Dec.\nRegister: https://bea
+ thlit.bibevents.com/beathlitlakerun-dec2026
+URL:https://beathlit.bibevents.com/beathlitlakerun-dec2026
+END:VEVENT
+BEGIN:VEVENT
+UID:286c62f2f6f3e136-2026-12-06@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261206T040000Z
+DTEND:20261206T060000Z
+SUMMARY:Birdie Bashers Badminton Tournament
+LOCATION:Ashoka Sports Arena\, Papareddipalya\, Nagarbhavi\, Bengaluru\, Na
+ garbhavi\, Bengaluru
+DESCRIPTION:Badminton tournament with intermediate singles and several doub
+ les categories\, offering cash prizes up to ₹6\,000 plus trophies.\nRegi
+ ster: https://www.playmatches.com/bengaluru/tournaments/birdie-bashers-bad
+ minton-tournament/82800e4c-5ee2-4c7c-9b09-d0161f808995
+URL:https://www.playmatches.com/bengaluru/tournaments/birdie-bashers-badmin
+ ton-tournament/82800e4c-5ee2-4c7c-9b09-d0161f808995
 END:VEVENT
 BEGIN:VEVENT
 UID:ca59a73d9a394f32-2026-12-06@nammatechevents
@@ -98,6 +187,51 @@ DESCRIPTION:Second edition of the DHASH half marathon with timed 21.1K and
 URL:https://raceiq.in/dbhm2026
 END:VEVENT
 BEGIN:VEVENT
+UID:a077ed07dcffca3f-2026-12-06@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261206T023000Z
+DTEND:20261206T043000Z
+SUMMARY:Densparq Sixer Sunday
+LOCATION:Densparq\, Kannuru\, North Bengaluru 560077\, Kannuru\, Bengaluru
+DESCRIPTION:Box cricket tournament with 6-over matches in a league + knocko
+ ut format and a ₹30\,000 total cash prize.\nRegister: https://playo.co/e
+ xperience-details/densparq-sixer-sunday-bengaluru-2026-12-06
+URL:https://playo.co/experience-details/densparq-sixer-sunday-bengaluru-202
+ 6-12-06
+END:VEVENT
+BEGIN:VEVENT
+UID:0eceed69f9f932f5-2026-12-06@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261206T033000Z
+DTEND:20261206T053000Z
+SUMMARY:Krida Station Open Intermediate Doubles Tournament
+LOCATION:RAMS Sports Arena\, 2nd Cross Marathahalli\, Munnekolala\, Bengalu
+ ru 560037\, Marathahalli / Munnekolala\, Bengaluru
+DESCRIPTION:Men's and women's intermediate doubles badminton tournament in 
+ round-robin + knockout format with trophies for winners and runners-up.\nR
+ egister: https://www.playmatches.com/bengaluru/tournaments/krida-station-p
+ resents-open-intermediate-doubles-tournament/a110ffcd-4edc-4f41-82a7-1b6df
+ 8f65444
+URL:https://www.playmatches.com/bengaluru/tournaments/krida-station-present
+ s-open-intermediate-doubles-tournament/a110ffcd-4edc-4f41-82a7-1b6df8f6544
+ 4
+END:VEVENT
+BEGIN:VEVENT
+UID:011af76ee327d7e2-2026-12-06@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261206T043000Z
+DTEND:20261206T063000Z
+SUMMARY:LOOP Doubles Open
+LOCATION:Ananth Kumar Badminton Academy\, 95th Cross Rd\, 1st Stage\, Kumar
+ aswamy Layout\, Bengaluru\, Kumaraswamy Layout\, Bengaluru
+DESCRIPTION:Badminton doubles tournament (men's\, gender-neutral and mixed)
+  with a ₹40\,000 prize pool and food/refreshments for players.\nRegister
+ : https://www.playmatches.com/bengaluru/tournaments/loop-doubles-open/1145
+ 28fe-6d07-4dcd-b185-f3b6377b557d
+URL:https://www.playmatches.com/bengaluru/tournaments/loop-doubles-open/114
+ 528fe-6d07-4dcd-b185-f3b6377b557d
+END:VEVENT
+BEGIN:VEVENT
 UID:f44205733fd7962e-2026-12-06@nammatechevents
 DTSTAMP:20261130T000000Z
 DTSTART:20261206T013000Z
@@ -111,6 +245,20 @@ DESCRIPTION:Relaxed\, non-competitive ~5 km group run through Cubbon Park f
 URL:https://www.meetup.com/dazflo/events/317371528/
 END:VEVENT
 BEGIN:VEVENT
+UID:8f6b85f59cb39fda-2026-12-12@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261212T043000Z
+DTEND:20261212T063000Z
+SUMMARY:Aurora Shuttle Fest 4.0
+LOCATION:Golden Fins Sports Club\, Bengaluru\, Bengaluru\, Bengaluru
+DESCRIPTION:Skill-based badminton doubles tournament (amateur\, intermediat
+ e\, advanced\, jumbled 70+) with cash prizes and trophies.\nRegister: http
+ s://playo.co/experience-details/aurora-shuttle-fest-40-bengaluru-2026-12-1
+ 2
+URL:https://playo.co/experience-details/aurora-shuttle-fest-40-bengaluru-20
+ 26-12-12
+END:VEVENT
+BEGIN:VEVENT
 UID:7f2b247d5c6d35f7-2026-12-12@nammatechevents
 DTSTAMP:20261130T000000Z
 DTSTART:20261211T233000Z
@@ -121,6 +269,21 @@ DESCRIPTION:Environment-themed run around Ulsoor Lake with a 10K timed run
  plus 7K and 3K runs.\nRegister: https://in.bookmyshow.com/sports/bengaluru
  -greenathon/
 URL:https://in.bookmyshow.com/sports/bengaluru-greenathon/
+END:VEVENT
+BEGIN:VEVENT
+UID:964648397d535f06-2026-12-12@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261212T013000Z
+DTEND:20261212T033000Z
+SUMMARY:BigFoot Backyard Ultra Series – Bengaluru Chapter (The Green Dead
+ line)
+LOCATION:AgniTeja Farm Stay\, 232 Kanakapura Rd\, Managanahalli\, Bengaluru
+  562112\, Kanakapura Road\, Bengaluru
+DESCRIPTION:Backyard-format ultra with a 6.706 km loop every hour from 7:00
+  AM (reporting 5:30 AM)\, offering Backyard 4\, Backyard 8 and uncapped ca
+ tegories\; the page said registration was closing on 30 Nov 2026.\nRegiste
+ r: https://bigfootadventuresindia.com/chapters/bengaluru/
+URL:https://bigfootadventuresindia.com/chapters/bengaluru/
 END:VEVENT
 BEGIN:VEVENT
 UID:e862c94512b12741-2026-12-12@nammatechevents
@@ -136,6 +299,54 @@ DESCRIPTION:Weekly Saturday easy run (choose your pace or follow a pacer) f
  e/events/316521620/
 URL:https://www.meetup.com/founders-running-club-bangalore/events/316521620
  /
+END:VEVENT
+BEGIN:VEVENT
+UID:15e3d4cabf704690-2026-12-12@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261212T023000Z
+DTEND:20261212T043000Z
+SUMMARY:Golden Masters Badminton Tournament 2026
+LOCATION:Spark7 Sports Arena\, Bagalur Main Road\, Kattigenahalli\, Bengalu
+ ru\, Kattigenahalli / Yelahanka\, Bengaluru
+DESCRIPTION:Masters badminton tournament with singles\, doubles and mixed d
+ oubles in age groups from 35+ upward.\nRegister: https://www.playmatches.c
+ om/bengaluru/tournaments/golden-masters-badminton-tournament/97d31f0b-b9db
+ -4f65-83a7-436ed79a7217
+URL:https://www.playmatches.com/bengaluru/tournaments/golden-masters-badmin
+ ton-tournament/97d31f0b-b9db-4f65-83a7-436ed79a7217
+END:VEVENT
+BEGIN:VEVENT
+UID:5683422d34d41114-2026-12-12@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261212T023000Z
+DTEND:20261212T043000Z
+SUMMARY:Kempapura Indoor Stadium Badminton Championship 2026
+LOCATION:Kempapura Indoor Stadium\, Coffee Board Layout\, Hebbal Kempapura\
+ , Bengaluru\, Hebbal / Kempapura\, Bengaluru
+DESCRIPTION:Knockout badminton championship with open men's/women's and jun
+ ior categories\; cash prizes apply only if an event has more than 16 playe
+ rs\; registration closes 10 Dec 2026.\nRegister: https://www.playmatches.c
+ om/bengaluru/tournaments/kempapura-indoor-stadium-badminton-championship-2
+ 026/b647bb2f-ecb8-4ffa-990d-7fc722913647
+URL:https://www.playmatches.com/bengaluru/tournaments/kempapura-indoor-stad
+ ium-badminton-championship-2026/b647bb2f-ecb8-4ffa-990d-7fc722913647
+END:VEVENT
+BEGIN:VEVENT
+UID:e07a07fa51771c4f-2026-12-12@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261212T040000Z
+DTEND:20261212T060000Z
+SUMMARY:Krida Station Mixed Corporate Table Tennis Tournament 2026
+LOCATION:PaanchaJanya Table Tennis Academy (PYTTA)\, Ranka Colony Rd\, BTM 
+ Layout 2nd Stage\, Bengaluru 560076\, BTM Layout\, Bengaluru
+DESCRIPTION:Two-day corporate table tennis event with team events on 12 Dec
+  and singles/doubles on 13 Dec\, with prize money up to ₹10\,000.\nRegis
+ ter: https://www.playmatches.com/bengaluru/tournaments/krida-station-in-as
+ sociation-with-paanchajanya-table-tennis-academy-pytta-presents-mixed-corp
+ orate-table-tennis-tournament/a1b49a5e-214b-4260-8dd0-80cdf43dbc0a
+URL:https://www.playmatches.com/bengaluru/tournaments/krida-station-in-asso
+ ciation-with-paanchajanya-table-tennis-academy-pytta-presents-mixed-corpor
+ ate-table-tennis-tournament/a1b49a5e-214b-4260-8dd0-80cdf43dbc0a
 END:VEVENT
 BEGIN:VEVENT
 UID:f559a82e090a8095-2026-12-12@nammatechevents
@@ -178,6 +389,38 @@ DESCRIPTION:Coached group sessions run at Cubbon Park at 5:30 AM on Tuesday
 URL:https://mytribe.in/roadtotrailclub
 END:VEVENT
 BEGIN:VEVENT
+UID:724412bcf76480b2-2026-12-12@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261212T043000Z
+DTEND:20261212T063000Z
+SUMMARY:The Fifty Championship - Bengaluru's Ultimate Turf Battle
+LOCATION:7 zones across Bengaluru (Zone 1: Skippers 7 Club\, RR Nagar)\; gr
+ and final venue TBA\, Multiple zones\, Bengaluru
+DESCRIPTION:Zonal turf cricket league + knockout across 7 Bengaluru zones (
+ Dec 2026 - Jan 2027) leading to a grand final on 6 Feb 2027\, with cash pr
+ izes and Playo vouchers.\nRegister: https://playo.co/experience-details/th
+ e-fifty-championship-bengalurus-ultimate-turf-battle-bengaluru-12th-decemb
+ er-2026-6th-february-2027
+URL:https://playo.co/experience-details/the-fifty-championship-bengalurus-u
+ ltimate-turf-battle-bengaluru-12th-december-2026-6th-february-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:ebcfd7315e0a23e3-2026-12-13@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261213T033000Z
+DTEND:20261213T053000Z
+SUMMARY:Aspirepro Foundation Open Doubles Badminton Tournament 2026
+LOCATION:AspirePro Badminton Center\, Begur-Hulimavu Road\, Hulimavu\, Beng
+ aluru\, Hulimavu\, Bengaluru
+DESCRIPTION:Open doubles badminton tournament with cash prizes (full prize 
+ needs 8+ entries per event)\; entries close 12 Dec 2026\, 5 PM.\nRegister:
+  https://www.playmatches.com/bengaluru/tournaments/aspirepro-foundation-op
+ en-doubles-badminton-tournament-2026/5525ddf6-7af3-4348-93d7-cc4b1f99de3e
+URL:https://www.playmatches.com/bengaluru/tournaments/aspirepro-foundation-
+ open-doubles-badminton-tournament-2026/5525ddf6-7af3-4348-93d7-cc4b1f99de3
+ e
+END:VEVENT
+BEGIN:VEVENT
 UID:ca59a73d9a394f32-2026-12-13@nammatechevents
 DTSTAMP:20261130T000000Z
 DTSTART:20261213T023000Z
@@ -188,6 +431,18 @@ LOCATION:Cubbon Park (exact start point not stated)\, Cubbon Park\, Bengalu
 DESCRIPTION:Free volunteer-run 5K held every Sunday at 8:00 AM in Cubbon Pa
  rk\, per the schedule on cubbon.run.\nRegister: https://cubbon.run/
 URL:https://cubbon.run/
+END:VEVENT
+BEGIN:VEVENT
+UID:4842e216a72186ab-2026-12-13@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Oduva Bengaluru Run Fest 2026
+LOCATION:Decathlon Whitefield\, Whitefield\, Bengaluru
+DESCRIPTION:Community run festival with a 3K Community Run\, 5K City Challe
+ nge and 10K Bengaluru Run starting from Decathlon Whitefield.\nRegister: h
+ ttps://letsrun.co.in/
+URL:https://letsrun.co.in/
 END:VEVENT
 BEGIN:VEVENT
 UID:e7d947aeb598f872-2026-12-13@nammatechevents
@@ -282,6 +537,34 @@ DESCRIPTION:Coached group sessions run at Cubbon Park at 5:30 AM on Tuesday
 URL:https://mytribe.in/roadtotrailclub
 END:VEVENT
 BEGIN:VEVENT
+UID:6c63e2a139809574-2026-12-19@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:The Impact Cup - Box Cricket Tournament
+LOCATION:Sky Arena\, Yelenahalli Main Road\, Begur Koppa Road\, Akshaya Nag
+ ar\, Bengaluru\, Akshaya Nagar / Begur\, Bengaluru
+DESCRIPTION:24-team box cricket tournament (6 overs\, league + knockout) wi
+ th ₹50\,000 for winners plus individual awards\; registration by phone.\
+ nRegister: https://allevents.in/bangalore/the-impact-cup/200030816545845
+URL:https://allevents.in/bangalore/the-impact-cup/200030816545845
+END:VEVENT
+BEGIN:VEVENT
+UID:6919862b50a5c881-2026-12-20@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261220T033000Z
+DTEND:20261220T053000Z
+SUMMARY:Battle Of Shuttles - Badminton Tournament
+LOCATION:Streamline Sports India\, 5th Main Road\, Raghavendra Nagar\, Rama
+ murthy Nagar\, Bengaluru\, Ramamurthy Nagar\, Bengaluru
+DESCRIPTION:One-day badminton tournament with 11 skill-based singles and do
+ ubles categories\; cash prize for advanced-open doubles if 12 teams enter.
+ \nRegister: https://www.playmatches.com/bengaluru/tournaments/battle-of-sh
+ uttles-badminton-tournament/ea81649f-f728-4b2a-a634-c0611fa71a06
+URL:https://www.playmatches.com/bengaluru/tournaments/battle-of-shuttles-ba
+ dminton-tournament/ea81649f-f728-4b2a-a634-c0611fa71a06
+END:VEVENT
+BEGIN:VEVENT
 UID:ca59a73d9a394f32-2026-12-20@nammatechevents
 DTSTAMP:20261130T000000Z
 DTSTART:20261220T023000Z
@@ -292,6 +575,21 @@ LOCATION:Cubbon Park (exact start point not stated)\, Cubbon Park\, Bengalu
 DESCRIPTION:Free volunteer-run 5K held every Sunday at 8:00 AM in Cubbon Pa
  rk\, per the schedule on cubbon.run.\nRegister: https://cubbon.run/
 URL:https://cubbon.run/
+END:VEVENT
+BEGIN:VEVENT
+UID:470bf4b24dc0d2ea-2026-12-20@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20261220T020000Z
+DTEND:20261220T040000Z
+SUMMARY:Maverick's Badminton Tournament
+LOCATION:Aakash Sports Center\, Ideal Homes Layout\, Kenchenhalli\, Rajaraj
+ eshwari Nagar\, Bengaluru\, RR Nagar\, Bengaluru
+DESCRIPTION:Knockout badminton tournament with men's open singles/doubles\,
+  mixed and women's doubles\; prize money requires at least 16 teams.\nRegi
+ ster: https://www.playmatches.com/bengaluru/tournaments/maverick-s-badmint
+ on-tournament/a84fbfe1-4424-44c8-8b2b-69c1e1d4d341
+URL:https://www.playmatches.com/bengaluru/tournaments/maverick-s-badminton-
+ tournament/a84fbfe1-4424-44c8-8b2b-69c1e1d4d341
 END:VEVENT
 BEGIN:VEVENT
 UID:f44205733fd7962e-2026-12-20@nammatechevents
@@ -452,6 +750,20 @@ DESCRIPTION:Free volunteer-run 5K held every Sunday at 8:00 AM in Cubbon Pa
 URL:https://cubbon.run/
 END:VEVENT
 BEGIN:VEVENT
+UID:9649ca64688d634f-2027-01-03@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20270103T003000Z
+DTEND:20270103T023000Z
+SUMMARY:Namma Sankey Ota
+LOCATION:Sankey Lake (Sankey Tank)\, Malleshwaram / Sadashivanagar\, Bengal
+ uru
+DESCRIPTION:New Year Sunday-morning community run around Sankey Lake with m
+ ultiple run categories (distances not stated)\; registration is via the or
+ ganiser's social media.\nRegister: https://happeningnext.com/event/namma-s
+ ankey-ota-eid3a0e7qhlx5
+URL:https://happeningnext.com/event/namma-sankey-ota-eid3a0e7qhlx5
+END:VEVENT
+BEGIN:VEVENT
 UID:c4cccd933efd80ad-2027-01-09@nammatechevents
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270109
@@ -462,6 +774,20 @@ DESCRIPTION:ACP-sanctioned 200 km brevet (BRM) run by Bangalore Randonneurs
  \; route and start point not yet published on the AIR event page.\nRegiste
  r: https://www.audaxindia.in/event-e-10782
 URL:https://www.audaxindia.in/event-e-10782
+END:VEVENT
+BEGIN:VEVENT
+UID:49191a1a795419ec-2027-01-10@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20270110T003000Z
+DTEND:20270110T023000Z
+SUMMARY:BeAthlit Lake Run – January Edition 2027
+LOCATION:Choice of Doddabommasandra Lake\, Ulsoor Lake\, Madiwala Lake or U
+ llal Lake (also Tumakuru and Mysuru lake options)\, Multiple lakes (Vidyar
+ anyapura\, Ulsoor\, Madiwala\, Ullal)\, Bengaluru
+DESCRIPTION:Non-timed 1.6K/3K/5K/10K lake walk-run (report 6–9 AM) at a c
+ hosen lake\, medal on showing a Strava activity\; registration closes 8 Ja
+ n 2027.\nRegister: https://beathlit.bibevents.com/beathlitlakerun-jan-2027
+URL:https://beathlit.bibevents.com/beathlitlakerun-jan-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:23a91dda65299683-2027-01-10@nammatechevents
@@ -475,6 +801,32 @@ DESCRIPTION:Corporate wellness run from Sree Kanteerava Stadium with 10K an
  e/bengaluru-corporate-wellness-run-2027-tickets/80001337443417
 URL:https://allevents.in/bangalore/bengaluru-corporate-wellness-run-2027-ti
  ckets/80001337443417
+END:VEVENT
+BEGIN:VEVENT
+UID:68e383637382a6ef-2027-01-10@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T020000Z
+SUMMARY:Bengaluru Run for Empowerment by KAR IES 2027
+LOCATION:Bengaluru (exact venue not published)\, Bengaluru\, Bengaluru
+DESCRIPTION:5K and 10K run with cash prizes for toppers\, breakfast for all
+  participants and water\, jaggery\, oranges and lemons on route\; venue no
+ t yet announced.\nRegister: https://www.indiarunning.com/events/bengaluru_
+ run_by_kar_ies_34754
+URL:https://www.indiarunning.com/events/bengaluru_run_by_kar_ies_34754
+END:VEVENT
+BEGIN:VEVENT
+UID:4bde42966ab8b773-2027-01-10@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20270110T003000Z
+DTEND:20270110T023000Z
+SUMMARY:Burn X Fit Marathon 2027
+LOCATION:Cubbon Park\, Cubbon Park\, Bengaluru
+DESCRIPTION:Morning run at Cubbon Park (6–11 AM) listing medal\, T-shirt\
+ , hydration and a leaderboard\; distances and organiser page not found.\nR
+ egister: https://happeningnext.com/event/burn-x-fit-marathon-2027-eid1u7v9
+ hhoxjf
+URL:https://happeningnext.com/event/burn-x-fit-marathon-2027-eid1u7v9hhoxjf
 END:VEVENT
 BEGIN:VEVENT
 UID:411a3036daad0786-2027-01-17@nammatechevents
@@ -530,6 +882,19 @@ DESCRIPTION:Second edition of MAHE Bengaluru's run with a half marathon\, 1
 URL:https://mahethon.in/
 END:VEVENT
 BEGIN:VEVENT
+UID:a54969eb57649e0d-2027-01-26@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20270125T233000Z
+DTEND:20270126T013000Z
+SUMMARY:BTM Layout Marathon 2027 – Run For a Brighter Tomorrow
+LOCATION:BTM Layout Ground\, BTM Layout\, Bengaluru
+DESCRIPTION:Republic Day 5K and 10K run starting and finishing at BTM Layou
+ t Ground (reporting 5:00 AM)\, themed on cancer awareness\, with bibs\, to
+ p-finisher medals and e-certificates.\nRegister: https://btmlayoutmarathon
+ .com/
+URL:https://btmlayoutmarathon.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:6450fc40efdb9571-2027-01-31@nammatechevents
 DTSTAMP:20261130T000000Z
 DTSTART:20270131T003000Z
@@ -577,6 +942,18 @@ DESCRIPTION:Season 7 Bengaluru leg of SBI's sustainability-themed run with
  AIMS-certified timed 21K and 10K and a non-timed 5K.\nRegister: https://gr
  eenmarathon.in/cities/bengaluru.html
 URL:https://greenmarathon.in/cities/bengaluru.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c1fe348f6d386e92-2027-01-31@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T020000Z
+SUMMARY:Skinathon 2027 – 2nd Edition
+LOCATION:Chandraguptha Maurya Ground\, Jayanagar\, Jayanagar\, Bengaluru
+DESCRIPTION:Timed 5K and 10K road race (reporting 5:30 AM) by dermatologist
+ s' bodies to raise awareness of skin health\, with age-category awards and
+  on-route photos.\nRegister: https://raceiq.in/skinathon
+URL:https://raceiq.in/skinathon
 END:VEVENT
 BEGIN:VEVENT
 UID:ea614ef94ace6fa5-2027-01-31@nammatechevents
@@ -664,6 +1041,34 @@ DESCRIPTION:ACP-sanctioned 600 km brevet (BRM) run by Bangalore Randonneurs
  \; route and start point not yet published on the AIR event page.\nRegiste
  r: https://www.audaxindia.in/event-e-10785
 URL:https://www.audaxindia.in/event-e-10785
+END:VEVENT
+BEGIN:VEVENT
+UID:921b9c14f7da111b-2027-02-27@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270301
+SUMMARY:Indian Corporate Olympics 2027 - Men's Football
+LOCATION:Bangalore City University Sports Complex\, Bengaluru\, Central Ben
+ galuru\, Bengaluru
+DESCRIPTION:Corporate men's football event within a multi-sport corporate g
+ ames (20-21 and 27-28 Feb 2027) with a ₹1\,60\,000 prize\, per search-in
+ dexed text of the organiser site.\nRegister: https://indiancorporateolympi
+ cs.com/
+URL:https://indiancorporateolympics.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:a6dccbbaf61a7a4d-2027-02-28@nammatechevents
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Indian Corporate Olympics 2027 – Swimming
+LOCATION:Bangalore City University Sports Complex\, Central Bengaluru\, Ben
+ galuru
+DESCRIPTION:Swimming competition on 28 Feb 2027 within the 14-sport Indian 
+ Corporate Olympics (20–21 & 27–28 Feb 2027)\, listed with 300 slots an
+ d a ₹66\,000 prize\; entry and fees are confirmed after a company expres
+ sion of interest.\nRegister: https://indiancorporateolympics.com/
+URL:https://indiancorporateolympics.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:80986932dd5975ef-2027-03-13@nammatechevents

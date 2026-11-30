@@ -1,0 +1,9 @@
+[
+  {"name": "PowerLifting India – calendar", "url": "https://www.powerliftingindia.net/calendar", "cadence": "fortnightly", "group": "Clubs & associations", "note": "Federation calendar; held a Bengaluru South India zonal in Mar 2026; no Karnataka meet listed for Dec 2026–May 2027 (2027 entries mostly TBA)"},
+  {"name": "Swimming Federation of India – national calendar", "url": "https://www.swimming.org.in/national-calendar/", "cadence": "fortnightly", "group": "Race calendars", "note": "Lists national open-water and masters events; currently only covers Jan–Oct 2026"},
+  {"name": "Indian Aquatics", "url": "https://indianaquatics.in/", "cadence": "weekly", "group": "Race calendars", "note": "Bengaluru portal posting KSA meets (state masters, Gunjur Lake open-water swim); nothing dated in window"},
+  {"name": "SwimBangalore – meets", "url": "https://swimbangalore.com/meets/", "cadence": "weekly", "group": "Race calendars", "note": "Sanctioned pool meets in Bengaluru (mostly inter-school); open-water circuits mentioned without dates"},
+  {"name": "Allevents – Bangalore fitness", "url": "https://allevents.in/bangalore/fitness", "cadence": "weekly", "group": "Registration platforms", "note": "Mostly runs/OCR; check for strength or swim comps; 'swimming' category page is junk"},
+  {"name": "District – sports events in Bengaluru", "url": "https://www.district.in/events/sports-events-in-bengaluru-book-tickets", "cadence": "weekly", "group": "Registration platforms", "note": "Mostly spectator sports; occasional fitness competitions (e.g. HyFit 'Perform')"},
+  {"name": "Bengaluru Strength Social", "url": "https://strengthsocial.in/", "cadence": "fortnightly", "group": "Organisers", "note": "Strongman/streetlifting open (Ayurjaya Sports Assn); 2026 edition 21–22 Nov already past, watch for 2027"}
+]

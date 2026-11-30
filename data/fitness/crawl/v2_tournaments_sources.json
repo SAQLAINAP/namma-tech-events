@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Playmatches - Bengaluru tournaments",
+    "url": "https://www.playmatches.com/bengaluru/tournaments",
+    "cadence": "weekly",
+    "group": "Registration platforms",
+    "note": "Best source: SSR listing + detail pages with fees/categories; times stored in UTC (+5:30). Mostly badminton."
+  },
+  {
+    "name": "Playo Experiences - Bangalore",
+    "url": "https://playo.co/experiences/bangalore",
+    "cadence": "weekly",
+    "group": "Registration platforms",
+    "note": "Tournament cards in __NEXT_DATA__; detail pages at /experience-details/<key>. Not blocked."
+  },
+  {
+    "name": "District - Sports events in Bengaluru",
+    "url": "https://www.district.in/events/sports-events-in-bengaluru-book-tickets",
+    "cadence": "weekly",
+    "group": "Registration platforms",
+    "note": "Few sports items now; mostly spectator/social events. JSON-LD on event pages."
+  },
+  {
+    "name": "Allevents - Bangalore sports & tournaments",
+    "url": "https://allevents.in/bangalore/tournaments",
+    "cadence": "weekly",
+    "group": "Registration platforms",
+    "note": "JSON-LD listings; mostly runs, occasional box cricket. Listing-only -> medium."
+  },
+  {
+    "name": "Hudle event pages",
+    "url": "https://hudle.in/events/dinkster/559391",
+    "cadence": "fortnightly",
+    "group": "Registration platforms",
+    "note": "Individual pages readable but /events listing redirect-loops (app-only); discovery only via search."
+  },
+  {
+    "name": "KSLTA AITA calendar",
+    "url": "https://www.kslta.com/calendar?year=2026&month=December",
+    "cadence": "fortnightly",
+    "group": "Clubs & associations",
+    "note": "Dec 2026 adult events are in Belagavi/Chikkaballapura; Bengaluru events are juniors only."
+  },
+  {
+    "name": "Karnataka Badminton Association - tournaments",
+    "url": "https://kba.org.in/en/category/tournaments/",
+    "cadence": "fortnightly",
+    "group": "Clubs & associations",
+    "note": "Junior/ranking events only in window; no open adult events posted."
+  },
+  {
+    "name": "Game Theory - Contender Tour (pickleball)",
+    "url": "https://www.gametheory.in/contender",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "Pickleball circuit; Dec 2026 playoffs and next stops lack dates/venues."
+  }
+]
