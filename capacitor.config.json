@@ -1,0 +1,30 @@
+{
+  "appId": "io.github.saqlainap.nammatechevents",
+  "appName": "Namma Tech Events",
+  "webDir": "docs",
+  "backgroundColor": "#111111",
+  "ios": {
+    "contentInset": "never"
+  },
+  "android": {
+    "backgroundColor": "#111111"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 3000,
+      "backgroundColor": "#111111",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "overlaysWebView": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_event",
+      "iconColor": "#e04a2f"
+    },
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
