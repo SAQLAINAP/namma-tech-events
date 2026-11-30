@@ -115,7 +115,7 @@ def _fold(line):  # RFC 5545: 75-octet lines
         while (b[cut] & 0xC0) == 0x80: cut -= 1
         out.append(b[:cut].decode("utf-8")); b = b" " + b[cut:]
     out.append(b.decode("utf-8")); return "\r\n".join(out)
-stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+stamp = date.today().strftime("%Y%m%dT000000Z")  # one stamp per day, so rebuilds do not churn the files
 def write_ics(events, fname, calname):
   cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Namma Tech Events//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
        f"X-WR-CALNAME:{calname}", "X-WR-TIMEZONE:Asia/Kolkata", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
