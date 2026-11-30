@@ -449,7 +449,7 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 .bdg.on{border:1px solid var(--accent);background:var(--accent-soft);opacity:1}
 .bdg .medal{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}.bdg.on .medal{color:var(--accent);font-size:16px}
 .bdg b{font-size:13.5px}.bdg span:last-child{font-size:11.5px;color:var(--ink-2);line-height:1.3}
-.iconbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ib-note{font-size:12.5px;color:var(--ink-2);margin-left:auto}
+.iconbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.iconbar .ibtn{width:100%;height:42px}
 .d-note{all:unset;cursor:pointer;position:absolute;right:56px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--sheet);display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);z-index:1}
 .d-note svg{width:17px;height:17px}.d-note .cnt{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:10px;font-weight:700;display:grid;place-items:center}
 .avatar{border-radius:50%;object-fit:cover;flex:none;display:inline-grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700;letter-spacing:-.02em}
@@ -458,6 +458,22 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 .pf-top .btn{padding:7px 14px}
 .profile-edit{display:flex;flex-direction:column;gap:14px;padding-block:14px}.pe-photo{display:flex;align-items:center;gap:12px}
 .btn.danger{color:#c2414b;box-shadow:inset 0 0 0 1px color-mix(in srgb,#c2414b 45%,transparent)}
+.look{padding-block:12px;display:flex;flex-direction:column;gap:12px}
+.tpls{display:grid;grid-auto-flow:column;grid-auto-columns:76px;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding:2px 14px 4px}.tpls::-webkit-scrollbar{display:none}
+.tpl{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:5px;align-items:center}
+.tpl-prev{position:relative;width:76px;height:58px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;display:block}
+.tpl-prev b{position:absolute;left:8px;top:6px;font-size:18px;font-weight:700}
+.tpl-prev i{position:absolute;right:8px;top:9px;width:14px;height:14px;border-radius:50%}
+.tpl-prev .sk{position:absolute;left:8px;right:8px;bottom:8px;height:12px;border-radius:3px;background:currentColor;opacity:.16}
+.tpl-prev .sk-library{height:16px;opacity:.28}.tpl-prev .sk-minimal{height:3px;bottom:12px;box-shadow:0 -6px 0 currentColor}
+.tpl[aria-pressed="true"] .tpl-prev{box-shadow:0 0 0 2px var(--accent)}
+.tpl-n{font-size:12px;font-weight:600;color:var(--ink-2)}.tpl[aria-pressed="true"] .tpl-n{color:var(--ink)}
+.look-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.seg.mini button{padding:5px 12px}
+details.custom{border-top:1px solid var(--line);padding-top:10px}details.custom summary{cursor:pointer;font-size:13.5px;font-weight:650;color:var(--ink-2);list-style:none}
+details.custom summary::-webkit-details-marker{display:none}details.custom summary::after{content:" ›";display:inline-block;transition:transform .15s}details.custom[open] summary::after{transform:rotate(90deg)}
+details.custom .set-row{padding:10px 0}.swatches{gap:8px}.swatches .swatch{width:26px;height:26px}
+#homeSel,#travelSel,#fontSel{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-s);padding:7px 9px;align-self:flex-start}
 /* Library style: big posters in rows */
 [data-skin="library"] .hero{grid-template-columns:1fr;border:0;border-radius:18px;box-shadow:var(--shadow)}
 [data-skin="library"] .hero-l{min-height:210px;background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 55%,var(--sheet)),color-mix(in srgb,var(--dc) 18%,var(--sheet)))}
@@ -921,7 +937,7 @@ function appActions(e){
   const went=!!MINE.went[key], started=parseISO(e.date)&&dayDiff(parseISO(e.date),today)<=0, cl=saved?clashWith(e):[], off=MINE.offline[key], dist=distLabel(e);
   const nn=MINE.notes[key], nCount=nn?(nn.text.trim()?1:0)+nn.people.length+nn.links.length:0;
   return `<div id="appBox"><div class="actions" id="appActs"><button class="btn ${saved?"":"ghost"}" data-save-ev>${saved?"★ Saved":"☆ Save"}</button>${isPast(e)?"":`<button class="btn ghost" data-remind>Remind me${rems.length?` · ${rems.length}`:""}</button>`}</div>
-    <div class="iconbar">${e.venue?`<button class="ibtn" data-dir aria-label="Directions${dist?`, ${dist} away`:""}" title="Directions">${I.nav}</button>`:""}<button class="ibtn" data-ics-one aria-label="Save to calendar" title="Save to calendar">${I.calAdd}</button><button class="ibtn" data-share-card aria-label="Share as image" title="Share as image">${I.image}</button>${started?`<button class="ibtn" data-went aria-pressed="${went}" aria-label="${went?"You went":"Mark as attended"}" title="${went?"You went":"I went"}">${I.check}</button>`:""}${dist?`<span class="ib-note">${esc(dist)} away</span>`:""}</div>
+    <div class="iconbar">${e.venue?`<button class="ibtn" data-dir aria-label="Directions${dist?`, ${dist} away`:""}" title="Directions">${I.nav}</button>`:""}<button class="ibtn" data-ics-one aria-label="Save to calendar" title="Save to calendar">${I.calAdd}</button><button class="ibtn" data-share-card aria-label="Share as image" title="Share as image">${I.image}</button>${started?`<button class="ibtn" data-went aria-pressed="${went}" aria-label="${went?"You went":"Mark as attended"}" title="${went?"You went":"I went"}">${I.check}</button>`:""}</div>
     ${cl.length?`<div class="note clash">Clashes with ${cl.map(x=>`<b>${esc(x.title)}</b>${startAt(x)?` (${timeLabel(startAt(x))})`:""}`).join(", ")}</div>`:""}
     ${off?`<details class="offpage"><summary>Saved page text · works offline</summary><p>${esc(off.text)}</p></details>`:""}<div id="remPick" hidden></div><div id="notesWrap" hidden></div></div>`;
 }
@@ -1465,6 +1481,17 @@ const TONES = {neutral:["Neutral"],warm:["Warm paper",{bg:"#f6f2ea",sheet:"#fffd
   black:["Pure black (night)",null,{bg:"#000000",sheet:"#0c0c0c",sunk:"#060606",line:"#1f1f1f",line2:"#2c2c2c"}]};
 const FONTS = {archivo:["Archivo",null],inter:["Inter","Inter:wght@400..800"],grotesk:["Space Grotesk","Space+Grotesk:wght@400..700"],jakarta:["Plus Jakarta Sans","Plus+Jakarta+Sans:wght@400..800"],plex:["IBM Plex Sans","IBM+Plex+Sans:wght@400..700"],serif:["Source Serif 4","Source+Serif+4:opsz,wght@8..60,400..800"],system:["System",null]};
 const SKIN = () => APP?MINE.ui.skin:"classic";
+const TEMPLATES = [
+  ["namma","Namma",{skin:"classic",accent:"#e04a2f",tone:"neutral",font:"archivo"},null],
+  ["midnight","Midnight",{skin:"library",accent:"#7c4dff",tone:"black",font:"inter"},"dark"],
+  ["paper","Paper",{skin:"minimal",accent:"#d48806",tone:"warm",font:"serif"},"light"],
+  ["ocean","Ocean",{skin:"classic",accent:"#1c7ed6",tone:"cool",font:"jakarta"},null],
+  ["forest","Forest",{skin:"classic",accent:"#2f9e44",tone:"warm",font:"plex"},null],
+  ["neon","Neon",{skin:"library",accent:"#d6336c",tone:"black",font:"grotesk"},"dark"],
+  ["mono","Mono",{skin:"minimal",accent:"#3a3a3a",tone:"neutral",font:"inter"},null]
+];
+const TONE_BG = {neutral:["#f5f5f2","#111111"],warm:["#f6f2ea","#14110e"],cool:["#f1f4f8","#0e1116"],black:["#f5f5f2","#000000"]};
+const activeTemplate = () => TEMPLATES.find(([,,u])=>Object.entries(u).every(([k,v])=>MINE.ui[k]===v))?.[0]||null;
 function inkFor(hex){ const n=parseInt(hex.slice(1),16), r=n>>16&255, g=n>>8&255, b=n&255; return (0.299*r+0.587*g+0.114*b)>150?"#111111":"#ffffff"; }
 function applyLook(){
   const U=MINE.ui, r=document.documentElement; r.dataset.skin=U.skin;
@@ -1489,18 +1516,23 @@ function viewSettings(){
     <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">On this phone</span><h1>Settings</h1></div>
     <section class="mine-sec">${secHead("Profile")}${profileCard()}</section>
     <section class="mine-sec">${secHead("Look")}
-      <div class="prefs">
-        <div class="set-row"><span class="lbl">Style</span><div class="skins">${SKINS.map(([k,l,d])=>`<button class="skin" data-skin="${k}" aria-pressed="${U.skin===k}"><span class="sk-prev sk-${k}"><i></i><i></i><i></i></span><b>${l}</b><span>${d}</span></button>`).join("")}</div></div>
-        <div class="set-row"><span class="lbl">Accent</span><div class="chips">${ACCENTS.map(([c,l])=>`<button class="swatch" data-accent="${c}" style="--sw:${c}" aria-label="${l}" aria-pressed="${U.accent===c}"></button>`).join("")}<label class="swatch custom" style="--sw:${esc(U.accent)}" aria-label="Custom colour"><input type="color" id="accentPick" value="${esc(U.accent)}"></label></div></div>
-        <div class="set-row"><span class="lbl">Background</span><div class="chips">${Object.entries(TONES).map(([k,[l]])=>`<button class="chip" data-tone="${k}" aria-pressed="${U.tone===k}">${esc(l)}</button>`).join("")}</div></div>
-        <div class="set-row"><span class="lbl">Font</span><div class="chips">${Object.entries(FONTS).map(([k,[l]])=>`<button class="chip" data-font="${k}" aria-pressed="${U.font===k}" style="font-family:${k==="system"?"system-ui":`'${l}',system-ui,sans-serif`}">${esc(l)}</button>`).join("")}</div></div>
-        <div class="set-row"><span class="lbl">Day and night</span><div class="chips">${[["light","Day"],["auto","Match phone"],["dark","Night"]].map(([k,l])=>`<button class="chip" data-theme-set="${k}" aria-pressed="${store.get("nte:theme","auto")===k}">${l}</button>`).join("")}</div></div>
+      <div class="prefs look">
+        <div class="tpls" role="group" aria-label="Themes">${TEMPLATES.map(([id,name,u,th])=>{ const dark=th==="dark", bg=TONE_BG[u.tone][dark?1:0], ink=dark?"#ececE8":"#171717";
+          return `<button class="tpl" data-tpl="${id}" aria-pressed="${activeTemplate()===id}"><span class="tpl-prev" style="background:${bg};color:${ink};font-family:${u.font==="system"?"system-ui":`'${FONTS[u.font][0]}',system-ui,sans-serif`}"><b>Aa</b><i style="background:${u.accent}"></i><span class="sk sk-${u.skin}"></span></span><span class="tpl-n">${name}</span></button>`; }).join("")}</div>
+        <div class="look-row"><span class="lbl">Day and night</span><div class="seg mini">${[["light","Day"],["auto","Auto"],["dark","Night"]].map(([k,l])=>`<button data-theme-set="${k}" aria-pressed="${store.get("nte:theme","auto")===k}">${l}</button>`).join("")}</div></div>
+        <details class="custom"${activeTemplate()?"":" open"}><summary>Customise${activeTemplate()?"":" · custom look"}</summary>
+          <div class="set-row"><span class="lbl">Style</span><div class="chips">${SKINS.map(([k,l])=>`<button class="chip sm" data-skin="${k}" aria-pressed="${U.skin===k}">${l}</button>`).join("")}</div></div>
+          <div class="set-row"><span class="lbl">Accent</span><div class="chips swatches">${ACCENTS.map(([c,l])=>`<button class="swatch" data-accent="${c}" style="--sw:${c}" aria-label="${l}" aria-pressed="${U.accent===c}"></button>`).join("")}<label class="swatch custom" style="--sw:${esc(U.accent)}" aria-label="Custom colour"><input type="color" id="accentPick" value="${esc(U.accent)}"></label></div></div>
+          <div class="set-row"><span class="lbl">Background</span><div class="chips">${Object.entries(TONES).map(([k,[l]])=>`<button class="chip sm" data-tone="${k}" aria-pressed="${U.tone===k}">${esc(l.replace(" (night)",""))}</button>`).join("")}</div></div>
+          <div class="set-row"><span class="lbl">Font</span><select id="fontSel">${Object.entries(FONTS).map(([k,[l]])=>opt(k,U.font,l)).join("")}</select></div>
+        </details>
       </div></section>
     <section class="mine-sec">${secHead("Where you are")}
-      <div class="prefs"><div class="set-row"><span class="lbl">Home area</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <select id="homeSel"><option value="">Not set</option>${Object.keys(PLACES).sort().map(k=>opt(k,MINE.prefs.home?.name,k)).join("")}</select><button class="btn ghost" data-locate>Use my location</button></div>
-        <span class="sub" style="font-size:12.5px">Used for distances, the Nearest sort, Near me and leave-by alerts. Your location stays on this phone.</span></div>
-        <div class="set-row"><span class="lbl">Usual travel time</span><select id="travelSel">${[15,30,45,60,90].map(m=>opt(String(m),String(MINE.prefs.travel),m+" min")).join("")}</select><span class="sub" style="font-size:12.5px">Used for leave-by alerts when the event's area isn't known.</span></div></div></section>
+      <div class="prefs look">
+        <div class="look-row" style="border-top:0;padding-top:0"><span class="lbl">Home area</span><span style="display:flex;gap:6px;align-items:center"><select id="homeSel"><option value="">Not set</option>${Object.keys(PLACES).sort().map(k=>opt(k,MINE.prefs.home?.name,k)).join("")}</select><button class="ibtn" data-locate aria-label="Use my location" title="Use my location">${I.nav}</button></span></div>
+        <div class="look-row"><span class="lbl">Usual travel time</span><select id="travelSel">${[15,30,45,60,90].map(m=>opt(String(m),String(MINE.prefs.travel),m+" min")).join("")}</select></div>
+        <span class="sub" style="font-size:12px">Used for distances, the Nearest sort, Near me and leave-by alerts. Your location stays on this phone.</span>
+      </div></section>
     <section class="mine-sec">${secHead("Refresh with your own AI key")}
       <div class="note privacy"><b>Private by design.</b> This app runs entirely on your phone. Your keys are saved only on this device and sent only to the AI provider you pick, never to us or anyone else. Event pages are read straight from the event sites.</div>
       <div class="prefs">
@@ -1534,6 +1566,7 @@ if(APP){
   applyLook();
   document.addEventListener("click",async ev=>{
     const t=ev.target;
+    const tp=t.closest("[data-tpl]"); if(tp){ const T=TEMPLATES.find(x=>x[0]===tp.dataset.tpl); Object.assign(MINE.ui,T[2]); if(T[3]) applyTheme(T[3]); saveMine(); applyLook(); render(); toast(`${T[1]} theme`); return; }
     const sk=t.closest("button[data-skin]"); if(sk){ MINE.ui.skin=sk.dataset.skin; saveMine(); applyLook(); render(); return; }
     const ac=t.closest("[data-accent]"); if(ac){ MINE.ui.accent=ac.dataset.accent; saveMine(); applyLook(); render(); return; }
     const tn=t.closest("[data-tone]"); if(tn){ MINE.ui.tone=tn.dataset.tone; saveMine(); applyLook(); render(); return; }
@@ -1552,6 +1585,7 @@ if(APP){
     const t=ev.target, sl=t.closest?.("[data-slot]");
     if(sl){ readSlot(+sl.dataset.slot); if(t.dataset.k==="prov"){ MINE.keys[+sl.dataset.slot].model=""; saveMine(); render(); } else { paintRun(); $("#fetchBtns")&&$("#fetchBtns").querySelectorAll("button").forEach(b=>b.disabled=RUN.on||!hasKeys()); } return; }
     if(t.id==="accentPick"){ MINE.ui.accent=t.value; saveMine(); applyLook(); render(); }
+    if(t.id==="fontSel"){ MINE.ui.font=t.value; saveMine(); applyLook(); render(); }
   });
 }
 /* ---------- the three styles ---------- */
