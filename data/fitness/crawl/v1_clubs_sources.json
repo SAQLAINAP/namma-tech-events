@@ -1,0 +1,121 @@
+[
+  {
+    "name": "Luma – Bengaluru city page",
+    "url": "https://luma.com/bengaluru",
+    "cadence": "daily",
+    "group": "Registration platforms",
+    "note": "No run events listed on fetch; most Luma run pages found via search were past events."
+  },
+  {
+    "name": "Meetup – Bengaluru running search",
+    "url": "https://www.meetup.com/find/in--bengaluru/?keywords=running&source=EVENTS",
+    "cadence": "daily",
+    "group": "Registration platforms",
+    "note": "Surfaced Founders Running Club and Dazflo runs."
+  },
+  {
+    "name": "Meetup – Bangalore fitness",
+    "url": "https://www.meetup.com/find/in--bangalore/fitness/",
+    "cadence": "daily",
+    "group": "Registration platforms",
+    "note": ""
+  },
+  {
+    "name": "Allevents – Bangalore running",
+    "url": "https://allevents.in/bangalore/running",
+    "cadence": "daily",
+    "group": "Registration platforms",
+    "note": "Mostly ticketed community races (skipped)."
+  },
+  {
+    "name": "District – Fitness in Bengaluru",
+    "url": "https://www.district.in/activities/fitness-in-bengaluru",
+    "cadence": "daily",
+    "group": "Registration platforms",
+    "note": "Mostly ticketed races."
+  },
+  {
+    "name": "Konfhub – events search",
+    "url": "https://konfhub.com/events?search=run",
+    "cadence": "daily",
+    "group": "Registration platforms",
+    "note": "No Bengaluru runs found."
+  },
+  {
+    "name": "Endorfin – Bengaluru run clubs",
+    "url": "https://www.endorfin.run/run-clubs/bengaluru",
+    "cadence": "daily",
+    "group": "Registration platforms",
+    "note": "Directory of 25 Bengaluru clubs; few dated upcoming runs, most schedules not stated."
+  },
+  {
+    "name": "Founders Running Club :: Bangalore (Meetup)",
+    "url": "https://www.meetup.com/founders-running-club-bangalore/",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "Weekly Saturday 7 AM series; venue TBA."
+  },
+  {
+    "name": "Dazflo (Meetup)",
+    "url": "https://www.meetup.com/dazflo/",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "Run For Change, Sundays 7 AM."
+  },
+  {
+    "name": "Cubbon Run",
+    "url": "https://cubbon.run/",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "Free 5K every Sunday 8 AM, Cubbon Park."
+  },
+  {
+    "name": "HSR Run & Sports Club (Endorfin)",
+    "url": "https://www.endorfin.run/clubs/hsrrunsportsclub",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "Saturdays 6:30 AM."
+  },
+  {
+    "name": "Road To Trail Club",
+    "url": "https://mytribe.in/roadtotrailclub",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "Tue/Thu/Sat 5:30 AM Cubbon Park, paid coaching."
+  },
+  {
+    "name": "Sarakki Lake Community Run (Luma)",
+    "url": "https://luma.com/ithtlq3u",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "Mon/Tue/Wed/Fri/Sat 6:30 AM; page labelled past."
+  },
+  {
+    "name": "RunRadar – clubs directory",
+    "url": "https://www.runradar.in/clubs",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "Lists Stride, ASICS RC, adidas Runners, Jayanagar Jaguars schedules (third-party, unverified)."
+  },
+  {
+    "name": "Jayanagar Jaguars",
+    "url": "https://jayanagarjaguars.com/",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "Paid training programs; no schedule on site."
+  },
+  {
+    "name": "BEL Bullets Run Club (Endorfin)",
+    "url": "https://www.endorfin.run/clubs/belbulletsrunclub",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "Weekly Saturday runs, no time stated."
+  },
+  {
+    "name": "Main Mission / Indiranagar Run Club (Endorfin)",
+    "url": "https://www.endorfin.run/clubs/indiranagarrunclub",
+    "cadence": "weekly",
+    "group": "Run clubs",
+    "note": "No schedule stated; registrations open Wednesdays per hangout.in."
+  }
+]

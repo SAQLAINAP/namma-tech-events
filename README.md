@@ -99,3 +99,32 @@ Every push to `capacitor-app` builds both apps in GitHub Actions:
 - **iOS:** an unsigned simulator build, which proves the project compiles.
 
 Putting the iOS app on a phone or in the App Store needs an Apple developer account and signing in Xcode.
+
+## Fitness mode (app, branch `fitness-mode`)
+
+The app has a second mode, **Namma Miles** (a working title; rename it with `FIT_NAME` in `index.html`). It switches the whole app from Bengaluru tech events to Bengaluru running and fitness events: marathons and halves, 10K/5K and fun runs, trail runs and ultras, HYROX and functional-fitness races, obstacle races (Devils Circuit, Spartan), triathlons and duathlons, cycling, walkathons, and run-club group runs. Yoga, meditation, wellness retreats, dance and gym classes are left out.
+
+- **Switch** with the Tech / Fitness toggle in the header, or under **Settings → Mode**. The app reloads into the other mode.
+- **Each mode has its own** events, categories (with colours and codes), perk flairs, sources, hero copy, accent colour, live feed, saved events, reminders, digest and new-event alerts. AI keys and the look (style, font, background) are shared.
+- **Fitness categories:** Marathon & Half (42K), 5K/10K & Fun runs (10K), Trail & Ultra (TRL), Run clubs & Group runs (RUN), HYROX & Functional (HYX), Obstacle races (OCR), Tri & Duathlon (TRI), Cycling (CYC), Walks & Walkathons (WLK).
+- **Fitness flairs:** Medal, Timing chip, T-shirt, Goodie bag, Charity, Beginner-friendly, Pacers, Hydration, Free.
+- **Every feature works in both modes:** filters, calendar, Find (library match, and the AI Find, Fetch and Deep fetch with your own key, which use the mode's sources and a fitness extraction prompt), My events, reminders, the weekly digest and alerts.
+- The website and the claude.ai artifact stay in Tech mode. The switch only appears in the app (`MODE_ON`).
+
+All fitness code is in two blocks of `index.html` marked `modes:`. They hold the `MODES = {tech, fitness}` config, the per-mode storage, the header and Settings switch, and the fitness overrides. The tech code reads a few labels from `MODE`; everything else is unchanged.
+
+### Fitness data
+
+```
+data/fitness/crawl/       raw research results (JSON, same event schema as the tech crawl)
+data/fitness/sources.json fitness sources with a daily / weekly / fortnightly cadence
+data/merge_fitness.py     dedupes the crawl and injects events + sources into index.html (/*FEVENTS*/, /*FSOURCES*/)
+docs/events-fitness.json  the fitness live feed, written by data/build_site.py
+```
+
+```bash
+python3 -I data/merge_fitness.py   # after adding files to data/fitness/crawl/
+python3 -I data/build_site.py      # writes docs/, including events-fitness.json
+```
+
+The app loads `events-fitness.json` from the website at launch in Fitness mode, the same way it loads `events.json` in Tech mode. Until `main` publishes that file, the app uses the events built into it.

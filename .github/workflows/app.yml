@@ -5,7 +5,7 @@ name: Mobile app builds
 #   iOS     -> unsigned simulator build, to prove the project compiles (no Apple account needed)
 on:
   push:
-    branches: [capacitor-app]
+    branches: [capacitor-app, fitness-mode]
   workflow_dispatch:
 
 jobs:

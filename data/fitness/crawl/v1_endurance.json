@@ -1,0 +1,366 @@
+[
+  {
+    "title": "Maruti Suzuki Swift Devils Circuit – Bengaluru",
+    "date": "2026-12-12",
+    "endDate": "2026-12-13",
+    "time": "06:00",
+    "venue": "Bengaluru (exact venue not published on official site; Allevents pins Devanahalli, RunnersDuniya lists Century Whitefield)",
+    "area": "Bengaluru",
+    "organizer": "Devils Circuit",
+    "platform": "Official site",
+    "url": "https://devilscircuit.com/city/Bengaluru/",
+    "domain": "Obstacle races",
+    "tags": [
+      "obstacle race",
+      "OCR",
+      "5 km",
+      "15 obstacles",
+      "two-day"
+    ],
+    "price": null,
+    "perks": [
+      "Medal",
+      "T-shirt",
+      "Goodie bag",
+      "Hydration"
+    ],
+    "audience": null,
+    "description": "Two-day Bengaluru edition of Devils Circuit (5 km course with 15 military-style obstacles), listed as Sold Out on the official 2026-27 race calendar.",
+    "confidence": "medium",
+    "seenOn": [
+      "Devils Circuit official site (find-your-race)",
+      "Allevents",
+      "RunnersDuniya"
+    ]
+  },
+  {
+    "title": "Bangalore Randonneurs 200 BRM (9 Jan 2027)",
+    "date": "2027-01-09",
+    "endDate": null,
+    "time": null,
+    "venue": "Bangalore (start point not yet published)",
+    "area": "Bengaluru",
+    "organizer": "Bangalore Randonneurs (Audax India Randonneurs)",
+    "platform": "Official site",
+    "url": "https://www.audaxindia.in/event-e-10782",
+    "domain": "Cycling",
+    "tags": [
+      "brevet",
+      "BRM",
+      "200 km",
+      "randonneuring",
+      "audax"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": null,
+    "description": "ACP-sanctioned 200 km brevet (BRM) run by Bangalore Randonneurs; route and start point not yet published on the AIR event page.",
+    "confidence": "medium",
+    "seenOn": [
+      "Audax India Randonneurs"
+    ]
+  },
+  {
+    "title": "BGB 1200 – Bangalore Randonneurs 1200 BRM",
+    "date": "2027-01-22",
+    "endDate": null,
+    "time": "06:00",
+    "venue": "FKCCI Complex, KG Road",
+    "area": "Gandhinagar / KG Road",
+    "organizer": "Bangalore Randonneurs (Audax India Randonneurs)",
+    "platform": "Official site",
+    "url": "https://www.audaxindia.in/event-e-10783",
+    "domain": "Cycling",
+    "tags": [
+      "brevet",
+      "BRM",
+      "1200 km",
+      "randonneuring",
+      "audax",
+      "ultra-distance"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": "Experienced randonneurs",
+    "description": "ACP-sanctioned 1200 km brevet (BGB 1200) starting 06:00 from FKCCI Complex, KG Road; registration closed on 25 Nov 2026.",
+    "confidence": "high",
+    "seenOn": [
+      "Audax India Randonneurs"
+    ]
+  },
+  {
+    "title": "Bengaluru Mountain Festival 2027 (Trail Run)",
+    "date": "2027-01-31",
+    "endDate": null,
+    "time": null,
+    "venue": "Avathi (Avati) hills, near Devanahalli",
+    "area": "Devanahalli",
+    "organizer": "Mountain Festival Adventures",
+    "platform": "Other",
+    "url": "https://www.racesindia.com/races/bengaluru-mountain-festival",
+    "domain": "Trail & Ultra",
+    "tags": [
+      "trail run",
+      "5K",
+      "10K",
+      "21K",
+      "Avathi"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": null,
+    "description": "Annual trail-running festival at Avathi near Devanahalli with 5K, 10K and 21K races; RacesIndia lists 31 Jan 2027 while trailrunning.in lists 25 Jan 2027, and no official page was found.",
+    "confidence": "medium",
+    "seenOn": [
+      "RacesIndia (search listing)",
+      "trailrunning.in calendar",
+      "NextLap (search snippet)"
+    ]
+  },
+  {
+    "title": "Bangalore Randonneurs 300 BRM (6 Feb 2027)",
+    "date": "2027-02-06",
+    "endDate": null,
+    "time": null,
+    "venue": "Bangalore (start point not yet published)",
+    "area": "Bengaluru",
+    "organizer": "Bangalore Randonneurs (Audax India Randonneurs)",
+    "platform": "Official site",
+    "url": "https://www.audaxindia.in/event-e-10784",
+    "domain": "Cycling",
+    "tags": [
+      "brevet",
+      "BRM",
+      "300 km",
+      "randonneuring",
+      "audax"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": null,
+    "description": "ACP-sanctioned 300 km brevet (BRM) run by Bangalore Randonneurs; route and start point not yet published on the AIR event page.",
+    "confidence": "medium",
+    "seenOn": [
+      "Audax India Randonneurs"
+    ]
+  },
+  {
+    "title": "HCL Cyclothon – Bengaluru Edition 2027",
+    "date": "2027-02-07",
+    "endDate": null,
+    "time": null,
+    "venue": "To be announced, Bengaluru",
+    "area": "Bengaluru",
+    "organizer": "HCL Cyclothon (HCL Group)",
+    "platform": "Official site",
+    "url": "https://hclcyclothon.com/bengaluru-race-info/",
+    "domain": "Cycling",
+    "tags": [
+      "cyclothon",
+      "road race",
+      "MTB",
+      "amateur",
+      "criterium"
+    ],
+    "price": "₹1,699 (50 km Amateur / 32 km MTB); ₹699 (16 km Green Ride)",
+    "perks": [],
+    "audience": null,
+    "description": "Bengaluru edition of HCL Cyclothon with race day 7 Feb 2027 (registration 5 Dec 2026–26 Jan 2027, bib expo 5–6 Feb), offering a pro 50 km criterium plus amateur road, MTB and Green Ride categories; venue and route still to be announced.",
+    "confidence": "medium",
+    "seenOn": [
+      "HCL Cyclothon official site"
+    ]
+  },
+  {
+    "title": "Bangalore Randonneurs Flèche (13 Feb 2027)",
+    "date": "2027-02-13",
+    "endDate": null,
+    "time": null,
+    "venue": "Bangalore (start point not yet published)",
+    "area": "Bengaluru",
+    "organizer": "Bangalore Randonneurs (Audax India Randonneurs)",
+    "platform": "Official site",
+    "url": "https://www.audaxindia.in/event-e-10835",
+    "domain": "Cycling",
+    "tags": [
+      "fleche",
+      "team ride",
+      "24-hour",
+      "randonneuring",
+      "audax"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": "Teams of randonneurs",
+    "description": "AIR-approved Flèche team randonneuring event run by Bangalore Randonneurs; route and start details not yet published on the AIR event page.",
+    "confidence": "medium",
+    "seenOn": [
+      "Audax India Randonneurs"
+    ]
+  },
+  {
+    "title": "Bangalore Randonneurs 600 BRM (26 Feb 2027)",
+    "date": "2027-02-26",
+    "endDate": null,
+    "time": null,
+    "venue": "Bangalore (start point not yet published)",
+    "area": "Bengaluru",
+    "organizer": "Bangalore Randonneurs (Audax India Randonneurs)",
+    "platform": "Official site",
+    "url": "https://www.audaxindia.in/event-e-10785",
+    "domain": "Cycling",
+    "tags": [
+      "brevet",
+      "BRM",
+      "600 km",
+      "randonneuring",
+      "audax"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": null,
+    "description": "ACP-sanctioned 600 km brevet (BRM) run by Bangalore Randonneurs; route and start point not yet published on the AIR event page.",
+    "confidence": "medium",
+    "seenOn": [
+      "Audax India Randonneurs"
+    ]
+  },
+  {
+    "title": "Bangalore Randonneurs 400 BRM (13 Mar 2027)",
+    "date": "2027-03-13",
+    "endDate": null,
+    "time": null,
+    "venue": "Bangalore (start point not yet published)",
+    "area": "Bengaluru",
+    "organizer": "Bangalore Randonneurs (Audax India Randonneurs)",
+    "platform": "Official site",
+    "url": "https://www.audaxindia.in/event-e-10786",
+    "domain": "Cycling",
+    "tags": [
+      "brevet",
+      "BRM",
+      "400 km",
+      "randonneuring",
+      "audax"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": null,
+    "description": "ACP-sanctioned 400 km brevet (BRM) run by Bangalore Randonneurs; route and start point not yet published on the AIR event page.",
+    "confidence": "medium",
+    "seenOn": [
+      "Audax India Randonneurs"
+    ]
+  },
+  {
+    "title": "Rugged Rush Bengaluru",
+    "date": "2027-03-14",
+    "endDate": null,
+    "time": "07:00",
+    "venue": "Venue to be announced, Bengaluru",
+    "area": "Bengaluru",
+    "organizer": "Paper Mache Private Limited (Rugged Rush)",
+    "platform": "Other",
+    "url": "https://www.district.in/events/rugged-rush-bengaluru-buy-tickets",
+    "domain": "Obstacle races",
+    "tags": [
+      "obstacle race",
+      "OCR",
+      "beginner-friendly"
+    ],
+    "price": "From ₹2,212",
+    "perks": [
+      "Medal"
+    ],
+    "audience": "Ages 16+",
+    "description": "Obstacle course race in Bengaluru listed for Sunday 14 March (year not printed; 14 March falls on a Sunday in 2027 and the series runs a 2026-27 season) with the venue yet to be announced.",
+    "confidence": "medium",
+    "seenOn": [
+      "District"
+    ]
+  },
+  {
+    "title": "Bangalore Randonneurs 1000 BRM (3 Apr 2027)",
+    "date": "2027-04-03",
+    "endDate": null,
+    "time": null,
+    "venue": "Bangalore (start point not yet published)",
+    "area": "Bengaluru",
+    "organizer": "Bangalore Randonneurs (Audax India Randonneurs)",
+    "platform": "Official site",
+    "url": "https://www.audaxindia.in/event-e-10787",
+    "domain": "Cycling",
+    "tags": [
+      "brevet",
+      "BRM",
+      "1000 km",
+      "randonneuring",
+      "audax"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": null,
+    "description": "ACP-sanctioned 1000 km brevet (BRM) run by Bangalore Randonneurs; route and start point not yet published on the AIR event page.",
+    "confidence": "medium",
+    "seenOn": [
+      "Audax India Randonneurs"
+    ]
+  },
+  {
+    "title": "Bangalore Randonneurs 200 BRM (8 May 2027)",
+    "date": "2027-05-08",
+    "endDate": null,
+    "time": null,
+    "venue": "Bangalore (start point not yet published)",
+    "area": "Bengaluru",
+    "organizer": "Bangalore Randonneurs (Audax India Randonneurs)",
+    "platform": "Official site",
+    "url": "https://www.audaxindia.in/event-e-10788",
+    "domain": "Cycling",
+    "tags": [
+      "brevet",
+      "BRM",
+      "200 km",
+      "randonneuring",
+      "audax"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": null,
+    "description": "ACP-sanctioned 200 km brevet (BRM) run by Bangalore Randonneurs; route and start point not yet published on the AIR event page.",
+    "confidence": "medium",
+    "seenOn": [
+      "Audax India Randonneurs"
+    ]
+  },
+  {
+    "title": "HYROX Bengaluru 2027",
+    "date": "2027-05-19",
+    "endDate": "2027-05-23",
+    "time": null,
+    "venue": "Bangalore International Exhibition Centre (BIEC), Hall 4, 10th Mile, Tumkur Road",
+    "area": "Tumakuru Road (Madavara)",
+    "organizer": "HYROX India",
+    "platform": "HYROX",
+    "url": "https://hyrox.com/event/hyrox-bengaluru/",
+    "domain": "HYROX & Functional",
+    "tags": [
+      "HYROX",
+      "fitness racing",
+      "Open",
+      "Pro",
+      "Doubles",
+      "Relay"
+    ],
+    "price": null,
+    "perks": [],
+    "audience": null,
+    "description": "Five-day HYROX fitness race at BIEC with Open, Pro, Doubles and Relay divisions; the official page header shows 19–23 May 2027 while its body text says 12–16 May 2027, and tickets were not yet on sale.",
+    "confidence": "high",
+    "seenOn": [
+      "HYROX (hyrox.com)",
+      "HYROX India (hyrox.co.in)",
+      "RacesIndia"
+    ]
+  }
+]

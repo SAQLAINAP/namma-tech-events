@@ -1,0 +1,86 @@
+[
+  {
+    "name": "RunnersDuniya",
+    "url": "https://runnersduniya.com/events/?city=bangalore",
+    "cadence": "weekly",
+    "group": "Race calendars",
+    "note": "Best Bengaluru road-race calendar; WP JSON at /wp-json/wp/v2/event_listing?search=bengaluru lists all"
+  },
+  {
+    "name": "Allevents – Bangalore running",
+    "url": "https://allevents.in/bangalore/running",
+    "cadence": "weekly",
+    "group": "Registration platforms",
+    "note": "Aggregates many local runs; dates sometimes wrong, verify"
+  },
+  {
+    "name": "District (Zomato) – events",
+    "url": "https://www.district.in/events/",
+    "cadence": "weekly",
+    "group": "Registration platforms",
+    "note": "Ticketing for Thump, Feed India, Empire, Times Internet, SBI Green"
+  },
+  {
+    "name": "NovaRace",
+    "url": "https://www.novarace.in/events",
+    "cadence": "weekly",
+    "group": "Registration platforms",
+    "note": "Small local runs (Sarjapura, Unity, Kannadotsava)"
+  },
+  {
+    "name": "IndiaRunning",
+    "url": "https://www.indiarunning.com/",
+    "cadence": "weekly",
+    "group": "Registration platforms",
+    "note": "Event pages at /events/<slug> render; registrations.* subdomain is JS-only"
+  },
+  {
+    "name": "fatmarathoner – Karnataka list",
+    "url": "https://fatmarathoner.com/upcoming-marathons-karnataka-bengaluru/",
+    "cadence": "fortnightly",
+    "group": "Race calendars",
+    "note": "Leads only; several dates stale/rolled over"
+  },
+  {
+    "name": "TCS World 10K Bengaluru",
+    "url": "https://tcsworld10k.procam.in/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "25 Apr 2027; registration usually opens Feb"
+  },
+  {
+    "name": "Bharat Midnight Marathon Bengaluru",
+    "url": "https://bharatmidnightmarathon.run/bengaluru/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "Rotary BIC, early Dec"
+  },
+  {
+    "name": "Tuffman India",
+    "url": "https://tuffmanindia.com/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "Bengaluru Half Marathon, Feb"
+  },
+  {
+    "name": "SBI Green Marathon",
+    "url": "https://greenmarathon.in/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "City pages per season"
+  },
+  {
+    "name": "Life Is Calling Sports (Thump/HRX/DHASH)",
+    "url": "https://raceiq.in/dbhm2026",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "NICE Road races; registration via RaceIQ/Eventzalley"
+  },
+  {
+    "name": "MAHETHON",
+    "url": "https://mahethon.in/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "4th Sunday of January"
+  }
+]

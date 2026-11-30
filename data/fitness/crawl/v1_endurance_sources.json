@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Audax India Randonneurs – event pages",
+    "url": "https://www.audaxindia.in/",
+    "cadence": "weekly",
+    "group": "Race calendars",
+    "note": "Bangalore Randonneurs BRMs live at audaxindia.in/event-e-<id>; 2027 BR events are IDs 10782-10796 plus Fleche at 10835. eventsv2.php filter is JS-driven and returned 0 events to plain fetch; fetching event pages directly works. Start points get added closer to ride date."
+  },
+  {
+    "name": "AIR proposed calendar 2027",
+    "url": "https://www.audaxindia.in/events-ec-2027",
+    "cadence": "fortnightly",
+    "group": "Race calendars",
+    "note": "Season grid of all clubs' 2027 brevets (day numbers only); use to spot new Bangalore Randonneurs dates, incl. a Fleche not yet given an event page."
+  },
+  {
+    "name": "HYROX Bengaluru event page",
+    "url": "https://hyrox.com/event/hyrox-bengaluru/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "Official HYROX page; watch for ticket launch and the 12-16 vs 19-23 May 2027 date conflict being resolved."
+  },
+  {
+    "name": "HYROX India",
+    "url": "https://hyrox.co.in/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "India-run HYROX site mirroring event pages (Bengaluru at ?p=25080)."
+  },
+  {
+    "name": "Devils Circuit – Find your race",
+    "url": "https://devilscircuit.com/find-your-race",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "Season calendar with per-city status (Bengaluru Dec 12-13 2026 sold out); city pages lack venue."
+  },
+  {
+    "name": "HCL Cyclothon – Bengaluru race info",
+    "url": "https://hclcyclothon.com/bengaluru-race-info/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "Race day 7 Feb 2027; venue/route TBA. Note /bengaluru-edition/ shows stale 2025 Chennai data."
+  },
+  {
+    "name": "Bangalore Bicycle Championships (BBCh)",
+    "url": "https://bbch.in/season-calendar",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "Monthly road/MTB/ITT race series (Avathi, STRR, Nandi Hills); 2026 season ended 20 Nov; 2027 calendar not yet published (2026 season started 25 Jan)."
+  },
+  {
+    "name": "District – Rugged Rush Bengaluru",
+    "url": "https://www.district.in/events/rugged-rush-bengaluru-buy-tickets",
+    "cadence": "weekly",
+    "group": "Registration platforms",
+    "note": "OCR series ticketing; also hosts HYFIT Games and HYROX-simulation listings."
+  },
+  {
+    "name": "Allevents – Bangalore fitness",
+    "url": "https://allevents.in/bangalore/fitness",
+    "cadence": "daily",
+    "group": "Registration platforms",
+    "note": "ld+json event data parses cleanly; mostly road runs, but carried Devils Circuit with time/geo. Cycling category was empty."
+  },
+  {
+    "name": "RunnersDuniya – Bangalore",
+    "url": "https://runnersduniya.com/bangalore/",
+    "cadence": "weekly",
+    "group": "Race calendars",
+    "note": "Server-rendered list, mostly road runs; occasionally lists OCR (Devils Circuit)."
+  },
+  {
+    "name": "trailrunning.in events calendar",
+    "url": "https://trailrunning.in/events-2/",
+    "cadence": "fortnightly",
+    "group": "Race calendars",
+    "note": "Pan-India trail/ultra calendar with approximate (ca.) dates; good for discovering Karnataka trail events (Bengaluru Mountain Festival, Jarakabande Eco Ultra)."
+  },
+  {
+    "name": "Bangalore Ultra (NEB Sports)",
+    "url": "https://bangaloreultra.com/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "Trail ultra usually held in July (2026 edition 26 Jul); outside current window."
+  },
+  {
+    "name": "NEB Sports",
+    "url": "https://nebsports.in/",
+    "cadence": "fortnightly",
+    "group": "Organisers",
+    "note": "Runs Bangalore Ultra and Bengaluru Stadium Run (24h/12h); no in-window Bengaluru endurance events listed."
+  },
+  {
+    "name": "fatmarathoner Karnataka calendar",
+    "url": "https://fatmarathoner.com/upcoming-marathons-karnataka-bengaluru/",
+    "cadence": "weekly",
+    "group": "Race calendars",
+    "note": "Aggregator; some entries stale or misdated (e.g., Bangalore Ultra 21 Dec 2026) - corroborate before use."
+  }
+]

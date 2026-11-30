@@ -80,6 +80,15 @@ sources = json.loads(re.search(r"/\*SOURCES\*/(.*?)/\*ENDSOURCES\*/", src, re.S)
 json.dump({"updated": date.today().isoformat(), "events": events, "sources": sources},
           open(os.path.join(OUT, "events.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
+# fitness mode's live feed (the app's Tech / Fitness switch); built by data/merge_fitness.py into /*FEVENTS*/ and /*FSOURCES*/
+fit = re.search(r"/\*FEVENTS\*/(.*?)/\*FEND\*/", src, re.S)
+if fit:
+    fsources = json.loads(re.search(r"/\*FSOURCES\*/(.*?)/\*FENDSOURCES\*/", src, re.S).group(1).replace("<\\/", "</"))
+    fevents = json.loads(fit.group(1).replace("<\\/", "</"))
+    json.dump({"updated": date.today().isoformat(), "events": fevents, "sources": fsources},
+              open(os.path.join(OUT, "events-fitness.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"fitness feed: {len(fevents)} events")
+
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 open(os.path.join(OUT, "sitemap.xml"), "w").write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
