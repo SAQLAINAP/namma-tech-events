@@ -53,6 +53,7 @@ img{max-width:100%}
   --tint:22%; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 a{color:inherit}
@@ -198,6 +199,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .flairs{display:flex;flex-wrap:wrap;gap:5px}
 .fl{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px 2px 6px;border-radius:999px;background:color-mix(in srgb,var(--fb) 18%,transparent);color:var(--ink);white-space:nowrap}
 .fl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--fb)}
+.fl.emo::before{display:none}.fl.emo{padding-left:7px}.emo{font-size:1.05em;line-height:1}
 .fl.inf{background:transparent;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink-2)}
 
 /* list rows */
@@ -433,7 +435,7 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 .pill{margin-left:auto;font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:99px;background:var(--sunk);color:var(--ink-2)}
 .pill.ok{background:color-mix(in srgb,var(--ok) 18%,var(--sheet));color:var(--ok)}.pill.bad{background:color-mix(in srgb,#c2414b 18%,var(--sheet));color:#c2414b}
 .fetch-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn.big{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;text-align:left}.btn.big span{font-size:12px;font-weight:400;opacity:.85}
+.btn.big{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;text-align:left;white-space:normal;min-width:0}.btn.big span{font-size:12px;font-weight:400;opacity:.85;white-space:normal}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .run{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r);background:var(--sunk)}
 .run .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.run .bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
@@ -450,7 +452,7 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 .set-row select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-s);padding:7px 9px;align-self:flex-start}
 #appBox{display:flex;flex-direction:column;gap:12px}
 @media (max-width:560px){
-  #appActs,.mine-sec>.actions,.fetch-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #appActs,.mine-sec>.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   #appActs>.btn,.mine-sec>.actions>.btn{justify-content:center;text-align:center;padding-inline:10px}
 }
 .plan{border:1px solid var(--line);border-radius:var(--r);background:var(--sheet);padding:12px 14px;display:flex;flex-direction:column}
@@ -653,6 +655,7 @@ const logoForPlatform = p => { const b=BRANDS.find(([,name])=>name.toLowerCase()
 const platLabel = e => { const b=brandOf(e); return b.logo?b.name:(e.platform||"Other"); };
 const platIcon = e => { const b=brandOf(e); return b.logo?`<img class="pl-logo" src="${b.logo}" alt="">`:`<i style="background:${platColor(e.platform)}"></i>`; };
 const regBtn = (e,label) => { const b=brandOf(e); return `<a class="btn regbtn" ${b.bg?`style="--rb:${b.bg};--ri:${b.ink}"`:""} href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(label)}">${b.logo?`<img class="pl-logo" src="${b.logo}" alt="">`:""}<span class="rl">${esc(label)}</span><span class="ra" aria-hidden="true">↗</span></a>`; };
+function dMark(d){ return d?.e?`<span class="emo" aria-hidden="true">${d.e}</span>`:`<span class="dot" style="--dc:${d?.c||"var(--dc)"}"></span>`; }
 const dv = e => `--dc:${domOf(e.domain).c}`;
 
 /* ---------- helpers ---------- */
@@ -687,7 +690,7 @@ function flairsOf(e){
     return null;
   }).filter(Boolean);
 }
-const flairHTML = (e,max=4) => flairsOf(e).slice(0,max).map(f=>`<span class="fl ${f.special||(f.listed?"":"inf")}" style="--fb:${f.b}" title="${f.listed?"Stated in the listing":"Mentioned in the description"}">${esc(f.k)}</span>`).join("");
+const flairHTML = (e,max=4) => flairsOf(e).slice(0,max).map(f=>`<span class="fl ${f.special||(f.listed?"":"inf")}${f.e?" emo":""}" style="--fb:${f.b}" title="${f.listed?"Stated in the listing":"Mentioned in the description"}">${f.e?`<span aria-hidden="true">${f.e}</span>`:""}${esc(f.k)}</span>`).join("");
 function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2400)}
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast("Link copied")}catch{const el=btn?.closest(".reg,.m-body")?.querySelector(".url");if(el){const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);toast("Selected. Press Ctrl/Cmd+C")}}}
 function gcal(e){
@@ -707,7 +710,7 @@ const MODES = {
     spot:["Hands-on & hackathons",["Hands-on","Hackathon"],"Hands-on"],findSites:"Luma, Meetup, Konfhub and the Bengaluru listing sites",
     links:["Bengaluru listing sites","Communities &amp; meetup groups","Company &amp; industry event pages"],
     blurb:"Meetups, conferences and hackathons",widget:"Bengaluru tech",ics:"https://saqlainap.github.io/namma-tech-events/events.ics"},
-  fitness:{id:"fitness",name:FIT_NAME,short:"Fitness",noun:"fitness event",hero:"Runs and races",dom:"Category",doms:"categories",
+  fitness:{id:"fitness",name:FIT_NAME,short:"Fitness",noun:"fitness event",hero:"Runs & races 🏃",dom:"Category",doms:"categories",
     feed:"https://saqlainap.github.io/namma-tech-events/events-fitness.json",accent:"#2b4bff",fallback:"5K/10K & Fun runs",
     spot:["Beginner-friendly",["Beginner-friendly"],"Beginner-friendly"],findSites:"BookMyShow, District, the race calendars and run clubs",
     links:["Race calendars &amp; listings","Run clubs","Race organisers &amp; series"],
@@ -727,25 +730,25 @@ const MODES = {
       ["early","Dawn patrol","Start 3 events before 7 am",()=>[wentList().filter(e=>{const s=startAt(e);return s&&s.getHours()<7;}).length,3]],
       ["streak","On a roll","Do an event 4 weeks in a row",()=>[weekStreak(),4]]]; },
     domains:[
-      {k:"Marathon & Half",code:"42K",c:"#ff6b2c",blurb:"Full and half marathons on Bengaluru's roads."},
-      {k:"5K/10K & Fun runs",code:"10K",c:"#4d7cff",blurb:"10Ks, 5Ks, night runs, charity and corporate runs."},
-      {k:"Trail & Ultra",code:"TRL",c:"#1fcb7a",blurb:"Trail races, hill runs and ultras in and around the city."},
-      {k:"Run clubs & Group runs",code:"RUN",c:"#ff5fb2",blurb:"Club runs, social runs and training meets. Mostly free."},
-      {k:"HYROX & Functional",code:"HYX",c:"#ffc72c",blurb:"HYROX, DEKA and functional fitness racing."},
-      {k:"Obstacle races",code:"OCR",c:"#ff4545",blurb:"Devils Circuit, Spartan and other obstacle and hurdle races."},
-      {k:"Tri & Duathlon",code:"TRI",c:"#19c8e6",blurb:"Triathlons, duathlons and aquathlons."},
-      {k:"Cycling",code:"CYC",c:"#b8e62e",blurb:"Cycling races, brevets and organised rides."},
-      {k:"Walks & Walkathons",code:"WLK",c:"#a68bff",blurb:"Walkathons and walks for a cause."}
+      {k:"Marathon & Half",e:"🏅",code:"42K",c:"#ff6b2c",blurb:"Full and half marathons on Bengaluru's roads."},
+      {k:"5K/10K & Fun runs",e:"🏃",code:"10K",c:"#4d7cff",blurb:"10Ks, 5Ks, night runs, charity and corporate runs."},
+      {k:"Trail & Ultra",e:"⛰️",code:"TRL",c:"#1fcb7a",blurb:"Trail races, hill runs and ultras in and around the city."},
+      {k:"Run clubs & Group runs",e:"👟",code:"RUN",c:"#ff5fb2",blurb:"Club runs, social runs and training meets. Mostly free."},
+      {k:"HYROX & Functional",e:"🏋️",code:"HYX",c:"#ffc72c",blurb:"HYROX, DEKA and functional fitness racing."},
+      {k:"Obstacle races",e:"🧗",code:"OCR",c:"#ff4545",blurb:"Devils Circuit, Spartan and other obstacle and hurdle races."},
+      {k:"Tri & Duathlon",e:"🏊",code:"TRI",c:"#19c8e6",blurb:"Triathlons, duathlons and aquathlons."},
+      {k:"Cycling",e:"🚴",code:"CYC",c:"#b8e62e",blurb:"Cycling races, brevets and organised rides."},
+      {k:"Walks & Walkathons",e:"🚶",code:"WLK",c:"#a68bff",blurb:"Walkathons and walks for a cause."}
     ],
     flairs:[
-      {k:"Medal",re:/\bmedals?\b/i,b:"#e0b021"},
-      {k:"Timing chip",re:/timing chip|chip[- ]?tim|\brfid\b|timed (run|race)|\btiming\b/i,b:"#3d6be0"},
-      {k:"T-shirt",re:/t-?shirts?|\btees?\b|jersey|dri-?fit/i,b:"#d9659b"},
-      {k:"Goodie bag",re:/goodie|goody|race kit|swag/i,b:"#8a63d2"},
-      {k:"Charity",re:/charity|fundrais|for a cause|\bngo\b|donat/i,b:"#c2414b"},
-      {k:"Beginner-friendly",re:/beginners?|first[- ]timers?|all (fitness )?levels|fun run|newbies?|couch to|no experience/i,b:"#2f9e77"},
-      {k:"Pacers",re:/pacers?\b|pace groups?|pacing/i,b:"#2aa7b8"},
-      {k:"Hydration",re:/hydration|aid stations?|water stations?|electrolyte/i,b:"#1c7ed6"},
+      {k:"Medal",e:"🏅",re:/\bmedals?\b/i,b:"#e0b021"},
+      {k:"Timing chip",e:"⏱️",re:/timing chip|chip[- ]?tim|\brfid\b|timed (run|race)|\btiming\b/i,b:"#3d6be0"},
+      {k:"T-shirt",e:"👕",re:/t-?shirts?|\btees?\b|jersey|dri-?fit/i,b:"#d9659b"},
+      {k:"Goodie bag",e:"🎒",re:/goodie|goody|race kit|swag/i,b:"#8a63d2"},
+      {k:"Charity",e:"💚",re:/charity|fundrais|for a cause|\bngo\b|donat/i,b:"#c2414b"},
+      {k:"Beginner-friendly",e:"🌱",re:/beginners?|first[- ]timers?|all (fitness )?levels|fun run|newbies?|couch to|no experience/i,b:"#2f9e77"},
+      {k:"Pacers",e:"🎈",re:/pacers?\b|pace groups?|pacing/i,b:"#2aa7b8"},
+      {k:"Hydration",e:"💧",re:/hydration|aid stations?|water stations?|electrolyte/i,b:"#1c7ed6"},
       {k:"Free",test:e=>/^free/i.test(e.price||""),b:"#6b6b68"}
     ],
     platforms:{"BookMyShow":"#f84464","District":"#7b3fe4","NovaRace":"#0f9d8a","IndiaRunning":"#1f6feb","RaceIQ":"#e5a000","MyRaceIndia":"#3d6be0","iFinish":"#00897b","Fitpage":"#ff6f00","HYROX":"#c9a400","Strava":"#fc4c02"},
@@ -960,7 +963,7 @@ const snap = e => ({title:e.title,date:e.date,endDate:e.endDate,time:e.time,venu
 function toggleSave(e){
   const key=mk(e);
   if(MINE.saved[key]){ delete MINE.saved[key]; for(const r of MINE.rem.filter(r=>r.key===key)) delReminder(r.id); toast("Removed from My events"); }
-  else { MINE.saved[key]=snap(e); learn(e,3); cacheOffline(e); const c=clashWith(e); toast(c.length?`Saved · clashes with ${c[0].title.slice(0,40)}`:"Saved to My events"); }
+  else { MINE.saved[key]=snap(e); learn(e,3); cacheOffline(e); const c=clashWith(e); toast(c.length?`Saved · clashes with ${c[0].title.slice(0,40)}`:MODE.id==="fitness"?"Saved · see you at the start line 🏁":"Saved to My events"); }
   saveMine(); refreshMineUI(e); writeWidget();
 }
 function appActions(e){
@@ -1024,7 +1027,7 @@ function viewMine(){
           <select id="digDow" aria-label="Digest day">${days.map((d,i)=>`<option value="${i}" ${+P.digest.dow===i?"selected":""}>${d}</option>`).join("")}</select>
           <input type="time" id="digTime" value="${esc(P.digest.time)}" aria-label="Digest time"></div>
         <div class="sw-row" style="flex-direction:column;align-items:flex-start;cursor:default"><span>${MODE.doms[0].toUpperCase()+MODE.doms.slice(1)} you follow <span class="sub" style="font-weight:400;font-size:12.5px">· none picked means all</span></span>
-          <div class="chips">${DOMAINS.map(d=>`<button class="chip sm" data-follow="${esc(d.k)}" aria-pressed="${P.domains.includes(d.k)}"><span class="dot" style="--dc:${d.c}"></span>${esc(d.k)}</button>`).join("")}</div></div>
+          <div class="chips">${DOMAINS.map(d=>`<button class="chip sm" data-follow="${esc(d.k)}" aria-pressed="${P.domains.includes(d.k)}">${dMark(d)}${esc(d.k)}</button>`).join("")}</div></div>
         <div style="padding-top:10px"><button class="btn ghost" data-test-notif>Send a test notification</button></div>
       </div></section>
   </div>`;
@@ -1041,7 +1044,7 @@ async function scheduleDigests(){
     const from=new Date(when); from.setHours(0,0,0,0); const to=new Date(from); to.setDate(to.getDate()+7);
     const list=EVENTS.filter(e=>{ const d=parseISO(e.date); return d&&d>=from&&d<to&&follows(e); }).sort(byDate);
     if(!list.length) continue;
-    out.push(notif(DIGEST_IDS[w],`${list.length} ${MODE.noun}${list.length>1?"s":""} this week`,
+    out.push(notif(DIGEST_IDS[w],`${list.length} ${MODE.noun}${list.length>1?"s":""} this week${MODE.id==="fitness"?" 👟":""}`,
       list.slice(0,4).map(e=>`${DOW[parseISO(e.date).getDay()]} · ${e.title}`).join("\n")+(list.length>4?`\n+${list.length-4} more`:""),
       when,{when:"week"},"updates"));
   }
@@ -1054,7 +1057,7 @@ async function checkNewEvents(){
   MINE.seen=keys; saveMine();
   if(!fresh.length||!MINE.prefs.alerts.on||!LN()) return;
   try{ if((await LN().checkPermissions()).display!=="granted") return;
-    await LN().schedule({notifications:[notif(ALERT_ID,`${fresh.length} new event${fresh.length>1?"s":""} in Bengaluru`,
+    await LN().schedule({notifications:[notif(ALERT_ID,`${fresh.length} new ${MODE.id==="fitness"?"run":"event"}${fresh.length>1?"s":""} in Bengaluru${MODE.id==="fitness"?" 🏃":""}`,
       fresh.slice(0,4).map(e=>`${fmtDate(e).split(",").slice(0,2).join(",")} · ${e.title}`).join("\n")+(fresh.length>4?`\n+${fresh.length-4} more`:""),
       new Date(Date.now()+1500),fresh.length===1?{key:mk(fresh[0])}:{when:"month"},"updates")]}); }catch{}
 }
@@ -1367,11 +1370,11 @@ html[data-mode="fitness"] .toast{border-radius:0;border:2px solid var(--frame);b
 const FX_CSS = `.modefx{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
 .modefx.fitness{background:#d4ff3a}.modefx.tech{background:#101010}
 .modefx.in{animation:fxIn .28s cubic-bezier(.7,0,.3,1) both}
-.modefx.out{animation:fxOut .36s cubic-bezier(.7,0,.3,1) .34s both}
+.modefx.out{animation:fxOut .3s cubic-bezier(.7,0,.3,1) .04s both}
 @keyframes fxIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes fxOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
 .modefx .runner{position:absolute;top:50%;width:min(40vw,200px);height:min(40vw,200px);transform:translateY(-55%);color:#121212}
-.modefx.in .runner{animation:runIn .28s linear both}.modefx.out .runner{animation:runOut .6s cubic-bezier(.45,0,.75,1) both}
+.modefx.in .runner{animation:runIn .28s linear both}.modefx.out .runner{animation:runOut .32s cubic-bezier(.45,0,.75,1) both}
 @keyframes runIn{from{left:-50vw}to{left:8vw}}@keyframes runOut{from{left:8vw}to{left:120vw}}
 .modefx .runner svg{width:100%;height:100%;overflow:visible}
 .modefx .runner .pa{animation:stride .16s steps(1) infinite}.modefx .runner .pb{animation:stride .16s steps(1) -.08s infinite}
@@ -1410,7 +1413,10 @@ function setMode(m){
   if(!MODES[m]||m===MODE.id) return;
   store.set("nte:mode",m); store.set("nte:modeSwitched","1");
   try{ history.replaceState(null,"",location.pathname+(S.view==="settings"?"#settings":"")); }catch{}
-  setTimeout(()=>location.reload(), modeFX(m,"in")?280:0);
+  const fx=modeFX(m,"in");
+  setTimeout(()=>location.reload(), fx?180:0);
+  // failsafe: never leave the overlay up if the reload is slow or blocked
+  setTimeout(()=>{ fx?.remove(); location.replace(location.href); }, 2000);
 }
 if(MODE_ON){
   const css=document.createElement("style"); css.id="modeCss";
@@ -1436,7 +1442,7 @@ if(MODE_ON){
       <p class="sub" style="font-size:12.5px">Each mode keeps its own events, sources, saved events, reminders and badges. Your profile, AI keys, home and look are shared.</p></section>
     <section class="mine-sec">`);
   document.addEventListener("click",ev=>{ const b=ev.target.closest("[data-mode-set]"); if(b) setMode(b.dataset.modeSet); });
-  if(store.get("nte:modeSwitched",null)){ store.set("nte:modeSwitched",""); const fx=modeFX(MODE.id,"out"); if(fx) setTimeout(()=>fx.remove(),900); }
+  if(store.get("nte:modeSwitched",null)){ store.set("nte:modeSwitched",""); const fx=modeFX(MODE.id,"out"); if(fx) setTimeout(()=>fx.remove(),420); }
 }
 if(MODE.id==="fitness"){
   document.title=MODE.name; $("#modeCss").textContent+=FIT_CSS;
@@ -1998,7 +2004,7 @@ function card(e){
   const d=parseISO(e.date), dom=domOf(e.domain), e2=parseISO(e.endDate);
   return `<button class="card ${isPast(e)?"past":""} ${isPremium(e)?"prem":""}" style="${dv(e)}" data-open="${esc(k)}" aria-label="${esc(e.title)}, ${esc(fmtDate(e))}, registration on ${esc(e.platform)}">
     <div class="c-art"><span class="wm">${dom.code}</span>
-      <div class="c-row"><span class="c-dom"><span class="dot"></span>${esc(dom.k)}</span>${whenHTML(e)}</div>
+      <div class="c-row"><span class="c-dom">${dMark(dom)}${esc(dom.k)}</span>${whenHTML(e)}</div>
       <div class="c-date"><b>${d?d.getDate():"TBC"}</b><span>${d?MON[d.getMonth()]+" · "+DOW[d.getDay()]:""}${e2&&e.endDate!==e.date?` → ${e2.getDate()} ${MON[e2.getMonth()]}`:""}</span></div></div>
     <div class="c-body"><div class="c-title">${esc(e.title)}</div>
       <div class="c-meta"><span>${esc(e.venue||"Venue TBC")}${distLabel(e)?` · ${distLabel(e)}`:""}</span><span>${esc(e.time||e.organizer||"")}</span></div>
@@ -2105,12 +2111,12 @@ function homeStage(){
   const hands = list.filter(e=>flairsOf(e).some(f=>MODE.spot[1].includes(f.k)));
   const k=keyOf(next); REG.set(k,next); const nd=parseISO(next.date), dom=domOf(next.domain);
   let h=`<div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">${APP&&firstName()?`Hi ${esc(firstName())} · `:""}Bengaluru · ${MONTHS_FULL[today.getMonth()]} ${today.getFullYear()}</span><h1>${MODE.hero}</h1></div>
-  <article class="hero" style="${dv(next)}"><div class="hero-l"><span class="wm">${dom.code}</span><div class="c-row"><span class="c-dom"><span class="dot"></span>Up next · ${esc(dom.k)}</span>${whenHTML(next)}</div><div style="position:relative"><b>${nd?nd.getDate():""}</b><div class="lbl" style="margin-top:6px;color:var(--ink-2)">${nd?MONTHS_FULL[nd.getMonth()]+" · "+DOW[nd.getDay()]:""}</div></div></div>
+  <article class="hero" style="${dv(next)}"><div class="hero-l"><span class="wm">${dom.code}</span><div class="c-row"><span class="c-dom">${dMark(dom)}Up next · ${esc(dom.k)}</span>${whenHTML(next)}</div><div style="position:relative"><b>${nd?nd.getDate():""}</b><div class="lbl" style="margin-top:6px;color:var(--ink-2)">${nd?MONTHS_FULL[nd.getMonth()]+" · "+DOW[nd.getDay()]:""}</div></div></div>
     <div class="hero-r"><h2>${esc(next.title)}</h2>${next.description?`<p class="sub" style="font-size:14.5px">${esc(next.description)}</p>`:""}
       <div class="facts"><div><span class="lbl">When</span><span>${esc(fmtDate(next))}${next.time?` · ${esc(next.time)}`:""}</span></div><div><span class="lbl">Where</span><span>${esc(next.venue||"TBC")}</span></div><div><span class="lbl">Register on</span><span class="plat">${platIcon(next)}${esc(platLabel(next))}</span></div></div>
       ${flairsOf(next).length?`<div class="flairs">${flairHTML(next,6)}</div>`:""}
       <div class="actions">${safeUrl(next.url)?regBtn(next,"Register"):""}<button class="btn ghost" data-open="${esc(k)}">Details</button></div></div></article>`;
-  h+=`<section>${secHead("Browse by "+MODE.dom.toLowerCase())}<div class="chips scroll">${DOMAINS.map(d=>{const n=list.filter(e=>e.domain===d.k).length;return n?`<button class="chip" data-pick-domain="${esc(d.k)}"><span class="dot" style="--dc:${d.c}"></span>${esc(d.k)} <span class="mono" style="opacity:.55;font-size:11px">${n}</span></button>`:""}).join("")}</div></section>`;
+  h+=`<section>${secHead("Browse by "+MODE.dom.toLowerCase())}<div class="chips scroll">${DOMAINS.map(d=>{const n=list.filter(e=>e.domain===d.k).length;return n?`<button class="chip" data-pick-domain="${esc(d.k)}">${dMark(d)}${esc(d.k)} <span class="mono" style="opacity:.55;font-size:11px">${n}</span></button>`:""}).join("")}</div></section>`;
   if(APP){ const sv=Object.entries(MINE.saved).map(([k,v])=>EVENTS.find(e=>mk(e)===k)||v).filter(e=>!isPast(e)).sort(byDate); if(sv.length) h+=shelf("Your saved events",sv,`data-view="mine"`); }
   const fy=forYou(list); if(fy.length) h+=shelf("For you",fy);
   h+=shelf("This week",week,`data-pick-when="week"`);
@@ -2130,7 +2136,7 @@ function viewCalendar(){
   const dayEvents = s => evs.filter(e=>onDay(e,s)).sort(byDate);
   const sel=dayEvents(S.calDay), sd=parseISO(S.calDay);
   const grid=cells.slice(0,rows).map(d=>{const s=iso(d), l=dayEvents(s); return `<button class="day ${d.getMonth()!==mo?"out":""} ${s===iso(today)?"today":""}" data-day="${s}" aria-pressed="${s===S.calDay}" aria-label="${d.getDate()} ${MON[d.getMonth()]}, ${l.length} events"><span class="d"><span>${d.getDate()}</span>${l.length?`<span class="c">${l.length}</span>`:""}</span><span class="dots">${l.slice(0,8).map(e=>`<i style="background:${domOf(e.domain).c}"></i>`).join("")}</span></button>`}).join("");
-  const domChips=DOMAINS.map(d=>`<button class="chip" data-toggle-domain="${esc(d.k)}" aria-pressed="${S.domains.has(d.k)}"><span class="dot" style="--dc:${d.c}"></span>${esc(d.k)}</button>`).join("");
+  const domChips=DOMAINS.map(d=>`<button class="chip" data-toggle-domain="${esc(d.k)}" aria-pressed="${S.domains.has(d.k)}">${dMark(d)}${esc(d.k)}</button>`).join("");
   return `<div class="calwrap">
     <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
       <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">Plan ahead</span><h1>Calendar</h1></div>
@@ -2213,7 +2219,7 @@ function openDetail(k){
   const maps=e.venue?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQuery(e))}`:null;
   $("#overlay").innerHTML=`<div class="scrim" data-dclose></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(e.title)}" style="${dv(e)}">
     <div class="d-top"><span class="wm">${dom.code}</span>${APP?noteBtn(e):""}<button class="d-close" data-dclose aria-label="Close">✕</button>
-      <div class="c-row" style="padding-right:46px;justify-content:flex-start;gap:10px"><span class="c-dom"><span class="dot"></span>${esc(dom.k)}</span>${whenHTML(e)}</div>
+      <div class="c-row" style="padding-right:46px;justify-content:flex-start;gap:10px"><span class="c-dom">${dMark(dom)}${esc(dom.k)}</span>${whenHTML(e)}</div>
       <div style="display:flex;align-items:baseline;gap:12px;position:relative"><b>${d?d.getDate():"TBC"}</b><span class="lbl" style="color:var(--ink-2)">${d?MONTHS_FULL[d.getMonth()]+" "+d.getFullYear()+" · "+DOW[d.getDay()]:""}</span></div></div>
     <div class="d-body">
       <div class="actions"><span class="plat">${platIcon(e)}Registration on ${esc(platLabel(e))}</span><span class="ver ${e.confidence==="high"?"hi":"md"}">${e.confidence==="high"?"✓ Verified listing":"Details to confirm"}</span>${e._src==="saved"?`<span class="ver">★ Saved</span>`:""}</div>
@@ -2419,7 +2425,7 @@ function resultCard(e,verdict){
   window.__dsReg??=new Map(); window.__dsReg.set(e._id,e);
   const conf=typeof e.confidence==="number"?Math.max(0,Math.min(100,Math.round(e.confidence))):null;
   return `<article class="match" style="${dv(e)}">
-    <div class="m-head"><span class="c-dom"><span class="dot"></span>${verdict?`<span class="verdict ${verdict[0]}">${verdict[1]}</span>`:esc(e.domain)}</span>${conf!==null?`<div class="m-pct"><span>${conf}%</span><div class="meter"><i style="width:${conf}%"></i></div></div>`:""}</div>
+    <div class="m-head"><span class="c-dom">${dMark(domOf(e.domain))}${verdict?`<span class="verdict ${verdict[0]}">${verdict[1]}</span>`:esc(e.domain)}</span>${conf!==null?`<div class="m-pct"><span>${conf}%</span><div class="meter"><i style="width:${conf}%"></i></div></div>`:""}</div>
     <div class="m-body"><h3>${esc(e.title)}</h3>
       <div class="c-meta"><span>${esc(fmtDate(e))}${e.time?` · ${esc(e.time)}`:""}</span>${e.venue?`<span>${esc(e.venue)}</span>`:""}</div>
       <div class="actions"><span class="plat">${platIcon(e)}${esc(platLabel(e))}</span>${e.organizer?`<span class="tag">${esc(e.organizer)}</span>`:""}</div>
