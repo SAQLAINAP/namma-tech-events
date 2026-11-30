@@ -365,7 +365,11 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 .ibtn{all:unset;cursor:pointer;box-sizing:border-box;flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:var(--r-s);background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
 .ibtn:hover{background:var(--sunk)}.ibtn svg{width:18px;height:18px}
 .ibtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
-.actions.regrow{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}.actions.regrow>.regbtn{flex:1;min-width:0;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actions.regrow{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}.actions.regrow>.regbtn{flex:1;min-width:0;justify-content:center}
+.btn.regbtn{max-width:100%;min-width:0}.btn.regbtn .rl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btn.regbtn>.pl-logo,.btn.regbtn>.ra{flex:none}
+.fl.prem{background:linear-gradient(100deg,#f8dc7a,#f3b04f);color:#3a2700}.fl.prem::before{content:"★";width:auto;height:auto;background:none;font-size:10px;line-height:1}
+.fl.loaded{background:linear-gradient(100deg,#d9c3ff,#f6c1e3);color:#2b0f45}.fl.loaded::before{content:"✦";width:auto;height:auto;background:none;font-size:10px;line-height:1}
+.card.prem{box-shadow:0 0 0 1.5px #e3b341,var(--shadow);border-color:transparent}
 @media (max-width:720px){
   /* toolbar: search on its own row, then Filters · sort · view on one row, whatever the font width */
   .toolbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
@@ -425,7 +429,31 @@ const PLATFORMS = {
   "Allevents":"#ff8a3d","Devfolio":"#3770ff","Unstop":"#2c5a9e","HasGeek":"#2f9e44","Commudle":"#7048e8",
   "GDG Community":"#4285f4","Official site":"#6b6b68","Techsnap":"#00a99a","Jamao":"#e5a000","Kure-Cal":"#d9659b","Bengaluru2Go":"#c4467a","Other":"#a3a0b8"
 };
+/* standout flairs: premium events (big-name hosts, luxe venues, paid multi-day conferences) and events with big perks */
+const PREMIUM_ORG=/\b(google|microsoft|aws|amazon web services|nvidia|meta|openai|anthropic|snowflake|databricks|atlassian|salesforce|intel|ibm|oracle|sap|adobe|github|flipkart|razorpay|clickhouse|grafana|rubrik|browserstack|cockroach( labs)?|confluent|mongodb|elastic|cloudflare|stripe|sequoia|peak ?xv|accel|lightspeed|y combinator|elevation capital|nasscom|infosys|wipro|tcs)\b/i;
+const LUXE_VENUE=/\b(taj|itc|jw marriott|conrad|sheraton|hilton|leela|shangri-?la|ritz|four seasons|oberoi|hyatt|marriott)\b/i;
+const BIG_FORMAT=/\b(summit|conference|conclave|devfest|world tour|expo|forum|festival)\b/i;
+const BIG_PERK=/macbook|iphone|ipad|airpods|playstation|\bps5\b|trip to|flights?\b|internships?|\bppo\b|job offers?|full-time (role|offer)|credits worth|lakhs?\b/i;
+const COMPANY_HOSTS=/(^|\.)(snowflake|clickhouse|microsoft|google|withgoogle|aws\.amazon|atlassian|grafana|cockroachlabs|github|browserstack|rubrik|sap|adobe|oracle|ibm|intel|nvidia|databricks|mongodb|confluent|elastic|cloudflare|infoblox|sonarsource|hackerrank)\./i;
+const CAMPUS=/student|\bsbg\b|club|college|university|campus|institute|\bdept\b|department|chapter|on campus/i;
+const ACADEMIC=/international conference on|\bieee\b|icetcs|icoeca|journal|call for papers|proceedings/i;
+const hostOf = e => { try{ return new URL(e.url).hostname; }catch{ return ""; } };
+const rupees = s => Math.max(0,...[...String(s||"").matchAll(/(?:₹|rs\.?|inr)\s*([\d,]+)/gi)].map(m=>+m[1].replace(/,/g,"")));
+const dollars = s => Math.max(0,...[...String(s||"").matchAll(/(?:\$|usd)\s*([\d,]+)/gi)].map(m=>+m[1].replace(/,/g,"")));
+function premiumScore(e){
+  if(ACADEMIC.test(e.title||"")) return 0;
+  let n=0; const org=String(e.organizer||"");
+  if(COMPANY_HOSTS.test(hostOf(e)+".")||(PREMIUM_ORG.test(org)&&!CAMPUS.test(org))) n+=3;
+  if(LUXE_VENUE.test(e.venue||"")) n+=2;
+  if(BIG_FORMAT.test(e.title||"")) n+=1; if(e.endDate&&e.endDate!==e.date) n+=1;
+  return n;
+}
+const isPremium = e => premiumScore(e)>=3;
+const baseFlairCount = e => FLAIRS.filter(f=>!f.special&&(f.test?f.test(e):f.re.test([...(e.perks||[]),e.title,e.description,...(e.tags||[])].join(" ")))).length;
+const bigPerks = e => { const t=[...(e.perks||[]),e.description,e.price].join(" "); return BIG_PERK.test(t)||rupees(t)>=25000||dollars(t)>=500||baseFlairCount(e)>=4; };
 const FLAIRS = [
+  {k:"Premium",test:isPremium,b:"#d4a72c",special:"prem"},
+  {k:"Big perks",test:bigPerks,b:"#9b6be0",special:"loaded"},
   {k:"Swag",re:/swag|goodies|t-?shirts?|merch|stickers/i,b:"#e0b021"},
   {k:"Food",re:/lunch|breakfast|dinner|snacks?|\bfood\b|meals?|refreshments|pizza|high tea|beer|drinks/i,b:"#2f9e77"},
   {k:"Free",test:e=>/^free/i.test(e.price||""),b:"#6b6b68"},
@@ -488,9 +516,10 @@ function brandOf(e){
   const byName=BRANDS.find(([,name])=>name.toLowerCase()===p.toLowerCase()); if(byName) return {name:byName[1],bg:byName[2],ink:brandInk(byName[2]),logo:LOGOS[byName[3]]};
   return {name:own?"organiser site":p,bg:own?null:platColor(p),ink:own?null:brandInk(platColor(p)),logo:null};
 }
+const logoForPlatform = p => { const b=BRANDS.find(([,name])=>name.toLowerCase()===String(p).toLowerCase()); return b?LOGOS[b[3]]:null; };
 const platLabel = e => { const b=brandOf(e); return b.logo?b.name:(e.platform||"Other"); };
 const platIcon = e => { const b=brandOf(e); return b.logo?`<img class="pl-logo" src="${b.logo}" alt="">`:`<i style="background:${platColor(e.platform)}"></i>`; };
-const regBtn = (e,label) => { const b=brandOf(e); return `<a class="btn regbtn" ${b.bg?`style="--rb:${b.bg};--ri:${b.ink}"`:""} href="${esc(e.url)}" target="_blank" rel="noopener">${b.logo?`<img class="pl-logo" src="${b.logo}" alt="">`:""}${esc(label)} ↗</a>`; };
+const regBtn = (e,label) => { const b=brandOf(e); return `<a class="btn regbtn" ${b.bg?`style="--rb:${b.bg};--ri:${b.ink}"`:""} href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(label)}">${b.logo?`<img class="pl-logo" src="${b.logo}" alt="">`:""}<span class="rl">${esc(label)}</span><span class="ra" aria-hidden="true">↗</span></a>`; };
 const dv = e => `--dc:${domOf(e.domain).c}`;
 
 /* ---------- helpers ---------- */
@@ -525,7 +554,7 @@ function flairsOf(e){
     return null;
   }).filter(Boolean);
 }
-const flairHTML = (e,max=4) => flairsOf(e).slice(0,max).map(f=>`<span class="fl ${f.listed?"":"inf"}" style="--fb:${f.b}" title="${f.listed?"Stated in the listing":"Mentioned in the description"}">${esc(f.k)}</span>`).join("");
+const flairHTML = (e,max=4) => flairsOf(e).slice(0,max).map(f=>`<span class="fl ${f.special||(f.listed?"":"inf")}" style="--fb:${f.b}" title="${f.listed?"Stated in the listing":"Mentioned in the description"}">${esc(f.k)}</span>`).join("");
 function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2400)}
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast("Link copied")}catch{const el=btn?.closest(".reg,.m-body")?.querySelector(".url");if(el){const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);toast("Selected. Press Ctrl/Cmd+C")}}}
 function gcal(e){
@@ -631,7 +660,7 @@ const REG = new Map();
 function card(e){
   const k=keyOf(e); REG.set(k,e);
   const d=parseISO(e.date), dom=domOf(e.domain), e2=parseISO(e.endDate);
-  return `<button class="card ${isPast(e)?"past":""}" style="${dv(e)}" data-open="${esc(k)}" aria-label="${esc(e.title)}, ${esc(fmtDate(e))}, registration on ${esc(e.platform)}">
+  return `<button class="card ${isPast(e)?"past":""} ${isPremium(e)?"prem":""}" style="${dv(e)}" data-open="${esc(k)}" aria-label="${esc(e.title)}, ${esc(fmtDate(e))}, registration on ${esc(e.platform)}">
     <div class="c-art"><span class="wm">${dom.code}</span>
       <div class="c-row"><span class="c-dom"><span class="dot"></span>${esc(dom.k)}</span>${whenHTML(e)}</div>
       <div class="c-date"><b>${d?d.getDate():"TBC"}</b><span>${d?MON[d.getMonth()]+" · "+DOW[d.getDay()]:""}${e2&&e.endDate!==e.date?` → ${e2.getDate()} ${MON[e2.getMonth()]}`:""}</span></div></div>
@@ -696,7 +725,7 @@ function renderPanel(){
     <div class="ptop"><span class="lbl">Filters</span>${filterCount()?`<button class="linkbtn" data-clear>Clear all</button>`:""}</div>
     ${acc("when","When",S.when!=="upcoming"?1:0,`<div class="wgrid">${WHEN.map(([k,l])=>`<button class="wbtn" data-when="${k}" aria-pressed="${S.when===k}">${l}</button>`).join("")}</div>`)}
     ${acc("domain","Domain",S.domains.size,top(doms,S.showAllDoms,([d])=>S.domains.has(d.k)).map(([d,c])=>`<label class="opt" style="--dc:${d.c}"><input type="checkbox" data-f="domains" value="${esc(d.k)}" ${S.domains.has(d.k)?"checked":""}><span class="sq"></span><span>${esc(d.k)}</span><span class="n">${c}</span></label>`).join("")+moreBtn(doms,S.showAllDoms,"more-doms"))}
-    ${acc("plat","Registered on",S.plats.size,top(plats,S.showAllPlats,([p])=>S.plats.has(p)).map(([p,c])=>`<label class="opt" style="--dc:${platColor(p)}"><input type="checkbox" data-f="plats" value="${esc(p)}" ${S.plats.has(p)?"checked":""}><span class="sq" style="border-radius:2px"></span><span>${esc(p)}</span><span class="n">${c}</span></label>`).join("")+moreBtn(plats,S.showAllPlats,"more-plats"))}
+    ${acc("plat","Registered on",S.plats.size,top(plats,S.showAllPlats,([p])=>S.plats.has(p)).map(([p,c])=>`<label class="opt" style="--dc:${platColor(p)}"><input type="checkbox" data-f="plats" value="${esc(p)}" ${S.plats.has(p)?"checked":""}>${logoForPlatform(p)?`<img class="pl-logo" src="${logoForPlatform(p)}" alt="" style="width:14px;height:14px">`:`<span class="sq" style="border-radius:2px"></span>`}<span>${esc(p)}</span><span class="n">${c}</span></label>`).join("")+moreBtn(plats,S.showAllPlats,"more-plats"))}
     ${acc("perks","Perks &amp; format",S.flairs.size,`<div class="chips">${FLAIRS.map(f=>`<button class="chip sm" data-flair-t="${f.k}" aria-pressed="${S.flairs.has(f.k)}"><span class="dot" style="--dc:${f.b}"></span>${f.k}</button>`).join("")}</div>`)}
     <label class="sw-row"><span>Verified listings only</span><input type="checkbox" class="toggle" id="verOnly" ${S.verified?"checked":""}></label>
     <button class="fresh" data-fresh>${I.clock}<span>${EVENTS.length} listings · sources &amp; freshness</span></button>
@@ -865,7 +894,7 @@ function openDetail(k){
         ${e.seenOn?`<dt>Seen on</dt><dd>${esc(e.seenOn)}</dd>`:""}</dl>
       ${e.tags?.length?`<div class="tags">${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
       ${u?`<div class="reg"><span class="lbl">Registration link</span><span class="url">${esc(u)}</span>
-        <div class="actions regrow">${regBtn(e,`Register on ${platLabel(e)}`)}<button class="ibtn" data-copy="${esc(u)}" aria-label="Copy link" title="Copy link">${I.copy}</button>${navigator.share?`<button class="ibtn" data-wshare="${esc(u)}" data-share-title="${esc(e.title)}" aria-label="Share" title="Share">${I.share}</button>`:""}${cal?`<a class="ibtn" href="${esc(cal)}" target="_blank" rel="noopener" aria-label="Add to Google Calendar" title="Add to Google Calendar">${I.calAdd}</a>`:""}</div></div>`:`<div class="note">No registration link recorded.</div>`}
+        <div class="actions regrow">${regBtn(e,"Register")}<button class="ibtn" data-copy="${esc(u)}" aria-label="Copy link" title="Copy link">${I.copy}</button>${navigator.share?`<button class="ibtn" data-wshare="${esc(u)}" data-share-title="${esc(e.title)}" aria-label="Share" title="Share">${I.share}</button>`:""}${cal?`<a class="ibtn" href="${esc(cal)}" target="_blank" rel="noopener" aria-label="Add to Google Calendar" title="Add to Google Calendar">${I.calAdd}</a>`:""}</div></div>`:`<div class="note">No registration link recorded.</div>`}
       ${e._src==="saved"&&S.db?`<div><button class="btn ghost" data-unsave="${esc(e._id)}">Remove from library</button></div>`:""}
     </div></aside>`;
   $("#overlay .d-close").focus();
