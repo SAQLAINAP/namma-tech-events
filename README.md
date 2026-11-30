@@ -78,6 +78,20 @@ What the app adds:
   - **Bring your own AI key:** Gemini, Groq, OpenRouter, NVIDIA NIM, Cerebras, Mistral, OpenAI, Anthropic, DeepSeek or any OpenAI-compatible endpoint. There are primary, backup and last-resort slots; a key that hits its quota or is rejected is set aside for a few minutes and the next one takes over.
   - **Fetch** re-reads only the sources due for their daily or weekly update. **Deep fetch** re-reads every source. The app downloads each event page itself and asks your model to pull out the events. A link the model gives that isn't on the page is replaced by the page's own link. New events are kept on the phone and merged with every data refresh.
   - **Find** with a key: it reads your pasted text, searches the web, reads the top pages and picks the matching listing.
+- **Planning tools:**
+  - **Calendar:** a calendar file per event or for all saved events, plus a self-updating subscribe link (`events.ics` on the website).
+  - **Leave-by alerts:** use the distance from your home area, or your usual travel time; tapping the alert opens directions.
+  - **Clash warnings:** shown for overlapping saved events, noting which one is closer.
+  - **"I went" log:** with a yearly recap.
+- **Nearby:** set a home area or use your location (it stays on the phone). Cards show distances, and there's a Nearest sort and a Near me filter. About 40 Bengaluru localities are mapped from each event's venue and area text.
+- **Quick filters:** Free entry, Food, Swag, Certificate, Weekend and Near me.
+- **For you:** a row ranked by the domains and tags of events you open, save and attend.
+- **Share as image:** a 1080×1350 card with a QR code to the registration page. The QR encoder is bundled so it works offline.
+- **Offline:** a text copy of each saved event's page is kept, and a banner shows when you're offline.
+- **Day plans:** a day with two or more saved events becomes a timed route, with travel estimates between stops and a warning when a gap is too tight. One tap opens the whole route in Google Maps.
+- **Notes and people:** keep notes, the people you met (name, company, link) and links for each event. Export them as Markdown, and the contacts as CSV.
+- **Streaks and badges:** events this month, a weekly streak and 12 badges (First event, First hackathon, Explorer, Night owl, On a roll…), built from your "I went" log.
+- **Home-screen widget (Android):** shows your next four events, with saved ones first. It refreshes when the app updates its data and every 30 minutes.
   - Everything runs on the phone. Keys are stored only on the device and sent only to the chosen provider. Calls go through Capacitor's native HTTP, so browser cross-site (CORS) blocks don't apply.
 - **Status bar** colours that follow day and night mode.
 - **Icons and splash screens**, generated from `site-assets/make-app-assets.js`.
@@ -104,7 +118,9 @@ Putting the iOS app on a phone or in the App Store needs an Apple developer acco
 
 The app has a second mode, **Namma Miles** (a working title; rename it with `FIT_NAME` in `index.html`). It switches the whole app from Bengaluru tech events to Bengaluru running and fitness events: marathons and halves, 10K/5K and fun runs, trail runs and ultras, HYROX and functional-fitness races, obstacle races (Devils Circuit, Spartan), triathlons and duathlons, cycling, walkathons, and run-club group runs. Yoga, meditation, wellness retreats, dance and gym classes are left out.
 
-- **Switch** with the Tech / Fitness toggle in the header, or under **Settings → Mode**. The app reloads into the other mode.
+- **One app, two modes.** Fitness is a mode inside Namma Tech Events (same app, same APK), not a separate app. Switch with the Tech / Fitness toggle in the header, or under **Settings → Mode**. A sub-second full-screen animation plays on the switch: a runner sprints across a volt screen into Fitness, and chips, terminals and code brackets flash on black into Tech.
+- **Fitness look:** a brutalist skeleton (concrete canvas with an exposed grid, black structural frames and rules, square corners, condensed capitals, mono labels) carrying colourful maximalism (each category is a solid colour block) with neobrutal hard offset shadows, cobalt buttons and volt highlights. Tech keeps its own look.
+- **Shared with Tech mode's newer features:** quick chips (Free, Beginner-friendly, Medal, Timing chip, Weekend, Near home), fitness badges (First start line, Half marathoner, Off road, Club regular…), the share card, the home widget heading, and a calendar subscribe link to `events-fitness.ics`. Home location and travel mode are shared between modes.
 - **Each mode has its own** events, categories (with colours and codes), perk flairs, sources, hero copy, accent colour, live feed, saved events, reminders, digest and new-event alerts. AI keys and the look (style, font, background) are shared.
 - **Fitness categories:** Marathon & Half (42K), 5K/10K & Fun runs (10K), Trail & Ultra (TRL), Run clubs & Group runs (RUN), HYROX & Functional (HYX), Obstacle races (OCR), Tri & Duathlon (TRI), Cycling (CYC), Walks & Walkathons (WLK).
 - **Fitness flairs:** Medal, Timing chip, T-shirt, Goodie bag, Charity, Beginner-friendly, Pacers, Hydration, Free.
@@ -119,7 +135,7 @@ All fitness code is in two blocks of `index.html` marked `modes:`. They hold the
 data/fitness/crawl/       raw research results (JSON, same event schema as the tech crawl)
 data/fitness/sources.json fitness sources with a daily / weekly / fortnightly cadence
 data/merge_fitness.py     dedupes the crawl and injects events + sources into index.html (/*FEVENTS*/, /*FSOURCES*/)
-docs/events-fitness.json  the fitness live feed, written by data/build_site.py
+docs/events-fitness.json  the fitness live feed, written by data/build_site.py (with docs/events-fitness.ics)
 ```
 
 ```bash
