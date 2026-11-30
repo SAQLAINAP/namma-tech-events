@@ -2060,7 +2060,7 @@ function renderPanel(){
     ${acc("plat","Registered on",S.plats.size,top(plats,S.showAllPlats,([p])=>S.plats.has(p)).map(([p,c])=>`<label class="opt" style="--dc:${platColor(p)}"><input type="checkbox" data-f="plats" value="${esc(p)}" ${S.plats.has(p)?"checked":""}>${logoForPlatform(p)?`<img class="pl-logo" src="${logoForPlatform(p)}" alt="" style="width:14px;height:14px">`:`<span class="sq" style="border-radius:2px"></span>`}<span>${esc(p)}</span><span class="n">${c}</span></label>`).join("")+moreBtn(plats,S.showAllPlats,"more-plats"))}
     ${acc("perks","Perks &amp; format",S.flairs.size,`<div class="chips">${FLAIRS.map(f=>`<button class="chip sm" data-flair-t="${f.k}" aria-pressed="${S.flairs.has(f.k)}"><span class="dot" style="--dc:${f.b}"></span>${f.k}</button>`).join("")}</div>`)}
     <label class="sw-row"><span>Verified listings only</span><input type="checkbox" class="toggle" id="verOnly" ${S.verified?"checked":""}></label>
-    <button class="fresh" data-fresh>${I.clock}<span>${EVENTS.length} listings · sources &amp; freshness</span></button>
+    ${HOSTED?`<button class="fresh" data-fresh>${I.clock}<span>${EVENTS.length} listings · sources &amp; freshness</span></button>`:""}
     <div class="sheet-foot"><button class="btn" data-close-sheet>Show ${n} event${n===1?"":"s"}</button></div>`;
   $("#fcount").textContent = filterCount()?` · ${filterCount()}`:"";
   $("#layoutSeg").innerHTML = [["grid",I.grid,"Grid"],["list",I.list,"List"]].map(([k,ic,l])=>`<button data-layout="${k}" aria-pressed="${S.layout===k}" aria-label="${l} view">${ic}</button>`).join("");
