@@ -4,6 +4,8 @@ Every upcoming tech event in Bengaluru in one place, organised by domain and lab
 
 **Live site:** https://saqlainap.github.io/namma-tech-events/
 
+**Android app:** [download the latest APK](https://github.com/SAQLAINAP/namma-tech-events/releases/latest). Open it on your phone and allow *Install unknown apps*. Every version is listed under [Releases](https://github.com/SAQLAINAP/namma-tech-events/releases).
+
 ![Namma Tech Events](docs/og.png)
 
 ## What it does
