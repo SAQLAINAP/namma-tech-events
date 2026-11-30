@@ -474,6 +474,15 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 .bdg.on{border:1px solid var(--accent);background:var(--accent-soft);opacity:1}
 .bdg .medal{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}.bdg.on .medal{color:var(--accent);font-size:16px}
 .bdg b{font-size:13.5px}.bdg span:last-child{font-size:11.5px;color:var(--ink-2);line-height:1.3}
+.iconbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ib-note{font-size:12.5px;color:var(--ink-2);margin-left:auto}
+.d-note{all:unset;cursor:pointer;position:absolute;right:56px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--sheet);display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);z-index:1}
+.d-note svg{width:17px;height:17px}.d-note .cnt{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:10px;font-weight:700;display:grid;place-items:center}
+.avatar{border-radius:50%;object-fit:cover;flex:none;display:inline-grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700;letter-spacing:-.02em}
+.profile{display:flex;flex-direction:column;gap:12px;padding-block:14px}
+.pf-top{display:flex;align-items:center;gap:12px}.pf-id{display:flex;flex-direction:column;min-width:0;flex:1}.pf-id b{font-size:17px}.pf-id span{font-size:13px;color:var(--ink-2)}
+.pf-top .btn{padding:7px 14px}
+.profile-edit{display:flex;flex-direction:column;gap:14px;padding-block:14px}.pe-photo{display:flex;align-items:center;gap:12px}
+.btn.danger{color:#c2414b;box-shadow:inset 0 0 0 1px color-mix(in srgb,#c2414b 45%,transparent)}
 /* Library style: big posters in rows */
 [data-skin="library"] .hero{grid-template-columns:1fr;border:0;border-radius:18px;box-shadow:var(--shadow)}
 [data-skin="library"] .hero-l{min-height:210px;background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 55%,var(--sheet)),color-mix(in srgb,var(--dc) 18%,var(--sheet)))}
@@ -704,6 +713,12 @@ const filterCount = () => S.domains.size+S.plats.size+S.flairs.size+(S.verified?
 
 /* ---------- icons ---------- */
 const I = {
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  nav:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
   share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
   calAdd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>',
@@ -803,9 +818,8 @@ function appActions(e){
   const key=mk(e), saved=!!MINE.saved[key], rems=MINE.rem.filter(r=>r.key===key&&new Date(r.at)>Date.now());
   const went=!!MINE.went[key], started=parseISO(e.date)&&dayDiff(parseISO(e.date),today)<=0, cl=saved?clashWith(e):[], off=MINE.offline[key], dist=distLabel(e);
   const nn=MINE.notes[key], nCount=nn?(nn.text.trim()?1:0)+nn.people.length+nn.links.length:0;
-  return `<div id="appBox"><div class="actions" id="appActs"><button class="btn ${saved?"":"ghost"}" data-save-ev>${saved?"★ Saved":"☆ Save"}</button>${isPast(e)?"":`<button class="btn ghost" data-remind>Remind me${rems.length?` · ${rems.length}`:""}</button>`}
-    ${e.venue?`<button class="btn ghost" data-dir>Directions${dist?` · ${dist}`:""}</button>`:""}<button class="btn ghost" data-ics-one>Calendar file</button><button class="btn ghost" data-share-card>Share as image</button>
-    ${started?`<button class="btn ${went?"":"ghost"}" data-went>${went?"✓ I went":"I went"}</button>`:""}<button class="btn ghost" data-notes>Notes${nCount?` · ${nCount}`:""}</button></div>
+  return `<div id="appBox"><div class="actions" id="appActs"><button class="btn ${saved?"":"ghost"}" data-save-ev>${saved?"★ Saved":"☆ Save"}</button>${isPast(e)?"":`<button class="btn ghost" data-remind>Remind me${rems.length?` · ${rems.length}`:""}</button>`}</div>
+    <div class="iconbar">${e.venue?`<button class="ibtn" data-dir aria-label="Directions${dist?`, ${dist} away`:""}" title="Directions">${I.nav}</button>`:""}<button class="ibtn" data-ics-one aria-label="Save to calendar" title="Save to calendar">${I.calAdd}</button><button class="ibtn" data-share-card aria-label="Share as image" title="Share as image">${I.image}</button>${started?`<button class="ibtn" data-went aria-pressed="${went}" aria-label="${went?"You went":"Mark as attended"}" title="${went?"You went":"I went"}">${I.check}</button>`:""}${dist?`<span class="ib-note">${esc(dist)} away</span>`:""}</div>
     ${cl.length?`<div class="note clash">Clashes with ${cl.map(x=>`<b>${esc(x.title)}</b>${startAt(x)?` (${timeLabel(startAt(x))})`:""}`).join(", ")}</div>`:""}
     ${off?`<details class="offpage"><summary>Saved page text · works offline</summary><p>${esc(off.text)}</p></details>`:""}<div id="remPick" hidden></div><div id="notesWrap" hidden></div></div>`;
 }
@@ -825,6 +839,7 @@ function refreshMineUI(e){
     $("#appBox").outerHTML=appActions(e);
     if(remOpen){ $("#remPick").hidden=false; $("#remPick").innerHTML=remPicker(e); }
     if(notesOpen){ $("#notesWrap").hidden=false; $("#notesWrap").innerHTML=notesEditor(e); }
+    const nb=$(".d-note"); if(nb) nb.outerHTML=noteBtn(e);
   }
   renderChrome(); if(S.view==="mine") render();
 }
@@ -1191,6 +1206,7 @@ function viewSettings(){
   const due=fetchList(false).length;
   return `<div class="stage settings" style="padding-block:24px 96px">
     <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">On this phone</span><h1>Settings</h1></div>
+    <section class="mine-sec">${secHead("Profile")}${profileCard()}</section>
     <section class="mine-sec">${secHead("Look")}
       <div class="prefs">
         <div class="set-row"><span class="lbl">Style</span><div class="skins">${SKINS.map(([k,l,d])=>`<button class="skin" data-skin="${k}" aria-pressed="${U.skin===k}"><span class="sk-prev sk-${k}"><i></i><i></i><i></i></span><b>${l}</b><span>${d}</span></button>`).join("")}</div></div>
@@ -1224,6 +1240,10 @@ function viewSettings(){
       ${hasKeys()?"":`<p class="sub">Add a key above to turn on Fetch, Deep fetch and AI search in Find.</p>`}
       <div id="runBox">${runPanel()}</div>
     </section>
+    <section class="mine-sec">${secHead("Your data")}
+      <p class="sub" style="font-size:13px">Everything lives only on this phone. Export a backup to move to a new phone, or start fresh.</p>
+      <div class="actions"><button class="btn ghost" data-export-all>Export backup</button><label class="btn ghost" style="cursor:pointer">Import backup<input type="file" id="importAll" accept="application/json,.json" hidden></label><button class="btn ghost danger" data-reset-all>Reset app</button></div>
+    </section>
   </div>`;
 }
 function readSlot(i){ const el=document.querySelector(`[data-slot="${i}"]`); if(!el) return; const s=slots()[i];
@@ -1246,7 +1266,6 @@ if(APP){
     const cs=t.closest("[data-clear-slot]"); if(cs){ MINE.keys[+cs.dataset.clearSlot]={prov:"gemini",model:"",key:"",base:""}; saveMine(); render(); toast("Key removed from this phone"); return; }
     const rn=t.closest("[data-run]"); if(rn){ runFetch(rn.dataset.run==="deep"); return; }
     if(t.closest("[data-run-stop]")){ RUN.stop=true; return; }
-    if(t.closest("#gearBtn")){ S.view="settings"; go(); return; }
   });
   document.addEventListener("change",ev=>{
     const t=ev.target, sl=t.closest?.("[data-slot]");
@@ -1383,7 +1402,7 @@ async function shareCard(e){
   if(Q){ const q=Q(0,"M"); q.addData(e.url); q.make(); const n=q.getModuleCount(), size=300, cell=size/n, x0=W-80-size-24, y0=H-80-size-24;
     c.fillStyle="#fff"; c.fillRect(x0,y0,size+48,size+48); c.fillStyle="#111";
     for(let r=0;r<n;r++) for(let k=0;k<n;k++) if(q.isDark(r,k)) c.fillRect(x0+24+k*cell,y0+24+r*cell,Math.ceil(cell),Math.ceil(cell)); }
-  c.fillStyle="#fff"; c.font=`700 36px ${font}`; c.fillText("Namma Tech Events",80,H-110);
+  c.fillStyle="#fff"; c.font=`700 36px ${font}`; c.fillText(`Namma Tech Events${firstName()?` · via ${firstName()}`:""}`,80,H-110);
   c.font=`500 28px ${font}`; c.globalAlpha=.8; c.fillText(Q?"Scan to register":(e.url||"").replace(/^https?:\/\//,"").slice(0,48),80,H-66); c.globalAlpha=1;
   await shareFile(`event-${hashStr(mk(e))}.jpg`,cv.toDataURL("image/jpeg",0.92).split(",")[1],"image/jpeg",true);
 }
@@ -1478,7 +1497,7 @@ function notesEditor(e){
     <div class="add-row"><input id="lUrl" placeholder="Slides, repo, article…" autocapitalize="off" autocomplete="off"><button class="btn ghost" data-add-link>Add link</button></div></div>`;
 }
 function notesMarkdown(){
-  const out=["# Event notes","",`Exported ${fmtDate({date:iso(today)})} from Namma Tech Events`,""];
+  const out=["# Event notes","",`Exported ${fmtDate({date:iso(today)})} from Namma Tech Events${MINE.profile.name?` by ${MINE.profile.name}`:""}`,""];
   for(const [k,n] of Object.entries(MINE.notes)){ if(!hasNote(k)) continue; const e=findEv(k)||{title:k,date:""};
     out.push(`## ${e.title}`,`${e.date?fmtDate(e):""}${e.venue?` · ${e.venue}`:""}${e.url?`\n${e.url}`:""}`,"");
     if(n.text.trim()) out.push(n.text.trim(),"");
@@ -1528,7 +1547,7 @@ if(APP){
   document.addEventListener("click",ev=>{
     const t=ev.target, e=drawerEv;
     const rt=t.closest("[data-route]"); if(rt){ const p=dayPlans().find(([d])=>d===rt.dataset.route); if(p) PLUG.Browser?.open({url:routeUrl(p[1])}); return; }
-    if(t.closest("[data-notes]")&&e){ const box=$("#notesWrap"); box.hidden=!box.hidden; if(!box.hidden){ box.innerHTML=notesEditor(e); $("#noteText").focus(); } return; }
+    if(t.closest("[data-notes]")&&e){ const box=$("#notesWrap"); box.hidden=!box.hidden; if(!box.hidden){ box.innerHTML=notesEditor(e); box.scrollIntoView({block:"start",behavior:"smooth"}); $("#noteText").focus({preventScroll:true}); } else { const nb=$(".d-note"); if(nb) nb.outerHTML=noteBtn(e); } return; }
     if(t.closest("[data-add-person]")&&e){ const name=$("#pName").value.trim(); if(!name){ toast("Add a name"); return; }
       noteOf(mk(e)).people.push({name,org:$("#pOrg").value.trim(),link:$("#pLink").value.trim()}); saveMine(); $("#notesWrap").innerHTML=notesEditor(e); $("#pName").focus(); return; }
     const dp=t.closest("[data-del-person]"); if(dp&&e){ noteOf(mk(e)).people.splice(+dp.dataset.delPerson,1); saveMine(); $("#notesWrap").innerHTML=notesEditor(e); return; }
@@ -1539,8 +1558,77 @@ if(APP){
     if(t.closest("[data-export-contacts]")){ shareFile("namma-tech-contacts.csv",contactsCSV(),"text/csv"); return; }
   });
 }
-const VIEWS = [["discover","Discover",I.disc],["calendar","Calendar",I.cal],["search",HOSTED?"Deep Search":"Find event",I.radar],["saved","Saved",I.star],["mine","My events",I.star]]
-  .filter(v=>v[0]==="saved"?HOSTED:v[0]==="mine"?APP:true);
+/* ---------- app: a local profile (no account, no server) and backups ---------- */
+MINE.profile = Object.assign({name:"",role:"",company:"",bio:"",linkedin:"",x:"",github:"",photo:""},MINE.profile||{});
+function firstName(){ return String(MINE.profile.name||"").trim().split(/\s+/)[0]||""; }
+function avatar(px){ const P=MINE.profile, ini=(P.name.trim().split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2)||"?").toUpperCase();
+  return P.photo?`<img class="avatar" src="${P.photo}" style="width:${px}px;height:${px}px" alt="">`:`<span class="avatar" style="width:${px}px;height:${px}px;font-size:${Math.round(px*.38)}px">${esc(ini)}</span>`; }
+function noteBtn(e){ const n=MINE.notes[mk(e)], c=n?(n.text.trim()?1:0)+n.people.length+n.links.length:0;
+  return `<button class="d-note" data-notes aria-label="${c?`Notes, ${c}`:"Add notes"}" title="${c?"Notes":"Add notes"}">${c?I.note:I.plus}${c?`<span class="cnt">${c}</span>`:""}</button>`; }
+let profEdit=false;
+const handle = (u,kind) => { u=String(u||"").trim(); if(!u) return null; if(/^https?:\/\//i.test(u)) return u;
+  return kind==="linkedin"?`https://www.linkedin.com/in/${u.replace(/^@|.*linkedin\.com\/in\//,"")}`:kind==="x"?`https://x.com/${u.replace(/^@|.*x\.com\//,"")}`:`https://github.com/${u.replace(/^@|.*github\.com\//,"")}`; };
+function profileCard(){
+  const P=MINE.profile;
+  if(profEdit) return `<div class="prefs profile-edit">
+    <div class="pe-photo">${avatar(64)}<div class="actions"><label class="btn ghost" style="cursor:pointer">Choose photo<input type="file" id="pPhoto" accept="image/*" hidden></label>${P.photo?`<button class="btn ghost" data-photo-del>Remove</button>`:""}</div></div>
+    <div class="slot-g">
+      <label class="wide"><span class="lbl">Name</span><input id="pfName" value="${esc(P.name)}" autocomplete="name"></label>
+      <label><span class="lbl">Role</span><input id="pfRole" value="${esc(P.role)}" placeholder="ML engineer"></label>
+      <label><span class="lbl">Company</span><input id="pfCompany" value="${esc(P.company)}" autocomplete="organization"></label>
+      <label class="wide"><span class="lbl">About</span><input id="pfBio" value="${esc(P.bio)}" placeholder="What you're into, what you're building"></label>
+      <label><span class="lbl">LinkedIn</span><input id="pfLinkedin" value="${esc(P.linkedin)}" placeholder="handle or URL" autocapitalize="off"></label>
+      <label><span class="lbl">X</span><input id="pfX" value="${esc(P.x)}" placeholder="@handle" autocapitalize="off"></label>
+      <label class="wide"><span class="lbl">GitHub</span><input id="pfGithub" value="${esc(P.github)}" placeholder="handle" autocapitalize="off"></label>
+    </div>
+    <div class="actions"><button class="btn" data-prof-save>Save profile</button><button class="btn ghost" data-prof-cancel>Cancel</button></div></div>`;
+  const links=[["LinkedIn",handle(P.linkedin,"linkedin")],["X",handle(P.x,"x")],["GitHub",handle(P.github,"github")]].filter(x=>x[1]);
+  const saved=Object.keys(MINE.saved).length, went=Object.keys(MINE.went).length, b=typeof earned==="function"?earned().size:0;
+  return `<div class="prefs profile">
+    <div class="pf-top">${avatar(56)}<div class="pf-id"><b>${esc(P.name||"Your name")}</b><span>${esc([P.role,P.company].filter(Boolean).join(" · ")||"Add your role and company")}</span></div><button class="btn ghost" data-prof-edit>Edit</button></div>
+    ${P.bio?`<p class="sub" style="font-size:13.5px">${esc(P.bio)}</p>`:""}
+    ${links.length?`<div class="chips">${links.map(([l,u])=>`<a class="chip sm" href="${esc(u)}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>`:""}
+    <div class="stats"><div><b>${saved}</b><span>saved</span></div><div><b>${went}</b><span>attended</span></div><div><b>${b}</b><span>badges</span></div></div>
+    <span class="sub" style="font-size:12.5px">Following ${MINE.prefs.domains.length?esc(MINE.prefs.domains.join(", ")):"all domains"}${MINE.prefs.home?` · home ${esc(MINE.prefs.home.name)}`:""}. Change these in My events and below.</span></div>`;
+}
+function readPhoto(file){ return new Promise((res,rej)=>{ const img=new Image(), url=URL.createObjectURL(file);
+  img.onload=()=>{ const s=256, c=document.createElement("canvas"); c.width=c.height=s; const k=Math.max(s/img.width,s/img.height), w=img.width*k, h=img.height*k;
+    c.getContext("2d").drawImage(img,(s-w)/2,(s-h)/2,w,h); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg",.85)); };
+  img.onerror=rej; img.src=url; }); }
+const BACKUP_KEYS = ["nte:mine","nte:found","nte:theme","nte:when","nte:sort","nte:layout"];
+function exportBackup(){
+  const data={app:"namma-tech-events",version:1,exported:new Date().toISOString(),store:{}};
+  for(const k of BACKUP_KEYS){ const v=store.get(k,null); if(v!=null) data.store[k]=v; }
+  try{ const m=JSON.parse(data.store["nte:mine"]||"{}"); m.keys=[]; data.store["nte:mine"]=JSON.stringify(m); }catch{}   // AI keys never leave the phone in a backup
+  shareFile(`namma-tech-backup-${iso(today)}.json`,JSON.stringify(data,null,1),"application/json");
+}
+if(APP){
+  document.addEventListener("click",async ev=>{
+    const t=ev.target;
+    if(t.closest("[data-prof-edit]")){ profEdit=true; render(); $("#pfName")?.focus(); return; }
+    if(t.closest("[data-prof-cancel]")){ profEdit=false; render(); return; }
+    if(t.closest("[data-prof-save]")){ const P=MINE.profile, v=id=>($("#"+id)?.value||"").trim();
+      Object.assign(P,{name:v("pfName"),role:v("pfRole"),company:v("pfCompany"),bio:v("pfBio"),linkedin:v("pfLinkedin"),x:v("pfX"),github:v("pfGithub")});
+      saveMine(); profEdit=false; render(); toast(P.name?`Saved · hi ${firstName()}`:"Profile saved"); return; }
+    if(t.closest("[data-photo-del]")){ MINE.profile.photo=""; saveMine(); render(); return; }
+    if(t.closest("[data-export-all]")){ exportBackup(); return; }
+    if(t.closest("[data-reset-all]")){ if(!confirm("Delete everything this app saved on this phone (profile, saved events, reminders, notes, keys)? This can't be undone.")) return;
+      try{ await LN()?.cancel({notifications:[...MINE.rem.map(r=>({id:r.id})),...DIGEST_IDS.map(id=>({id}))]}); }catch{}
+      for(const k of [...BACKUP_KEYS,"nte:live","nte:draft"]) try{ localStorage.removeItem(k); }catch{}
+      location.reload(); return; }
+  });
+  document.addEventListener("change",async ev=>{
+    const t=ev.target;
+    if(t.id==="pPhoto"&&t.files?.[0]){ try{ MINE.profile.photo=await readPhoto(t.files[0]); saveMine(); render(); }catch{ toast("Couldn't read that image"); } }
+    if(t.id==="importAll"&&t.files?.[0]){ try{ const d=JSON.parse(await t.files[0].text()); if(d.app!=="namma-tech-events"||!d.store) throw 0;
+        if(!confirm("Replace this phone's data with the backup?")) return;
+        const keep=MINE.keys; for(const [k,v] of Object.entries(d.store)) if(BACKUP_KEYS.includes(k)) store.set(k,v);
+        try{ const m=JSON.parse(store.get("nte:mine","{}")); if(!(m.keys||[]).length) m.keys=keep; store.set("nte:mine",JSON.stringify(m)); }catch{}
+        location.reload(); }catch{ toast("That isn't a Namma Tech backup"); } }
+  });
+}
+const VIEWS = [["discover","Discover",I.disc],["calendar","Calendar",I.cal],["search",HOSTED?"Deep Search":"Find event",I.radar],["settings","Settings",I.gear],["saved","Saved",I.star],["mine","My events",I.star]]
+  .filter(v=>v[0]==="saved"?HOSTED:(v[0]==="mine"||v[0]==="settings")?APP:true);
 
 /* ---------- chrome ---------- */
 function setTh(){document.documentElement.style.setProperty("--th",$("#top").offsetHeight+"px")}
@@ -1548,8 +1636,6 @@ new ResizeObserver(setTh).observe($("#top"));
 function renderChrome(){
   const cur = k => (S.view===k ? 'aria-current="page"' : "");
   $("#nav").innerHTML = VIEWS.map(([k,l])=>`<button data-view="${k}" ${cur(k)}>${l}${k==="saved"&&S.saved.length?` <span class="n">${S.saved.length}</span>`:""}</button>`).join("");
-  if(APP&&!$("#gearBtn")) $("#theme").insertAdjacentHTML("afterend",`<button class="gear" id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`);
-  $("#gearBtn")?.setAttribute("aria-current",S.view==="settings"?"page":"false");
   $("#tabbar").innerHTML = VIEWS.map(([k,l,ic])=>`<button data-view="${k}" ${cur(k)}>${ic}${k==="search"?(HOSTED?"Search":"Find"):l}</button>`).join("");
 }
 function go(scroll=true){
@@ -1672,7 +1758,7 @@ function homeStage(){
   const week = list.filter(e=>{const d=parseISO(e.date);return d&&dayDiff(d,today)>=0&&dayDiff(d,today)<=7});
   const hands = list.filter(e=>flairsOf(e).some(f=>f.k==="Hands-on"||f.k==="Hackathon"));
   const k=keyOf(next); REG.set(k,next); const nd=parseISO(next.date), dom=domOf(next.domain);
-  let h=`<div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">Bengaluru · ${MONTHS_FULL[today.getMonth()]} ${today.getFullYear()}</span><h1>What's on in tech</h1></div>
+  let h=`<div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">${APP&&firstName()?`Hi ${esc(firstName())} · `:""}Bengaluru · ${MONTHS_FULL[today.getMonth()]} ${today.getFullYear()}</span><h1>What's on in tech</h1></div>
   <article class="hero" style="${dv(next)}"><div class="hero-l"><span class="wm">${dom.code}</span><div class="c-row"><span class="c-dom"><span class="dot"></span>Up next · ${esc(dom.k)}</span>${whenHTML(next)}</div><div style="position:relative"><b>${nd?nd.getDate():""}</b><div class="lbl" style="margin-top:6px;color:var(--ink-2)">${nd?MONTHS_FULL[nd.getMonth()]+" · "+DOW[nd.getDay()]:""}</div></div></div>
     <div class="hero-r"><h2>${esc(next.title)}</h2>${next.description?`<p class="sub" style="font-size:14.5px">${esc(next.description)}</p>`:""}
       <div class="facts"><div><span class="lbl">When</span><span>${esc(fmtDate(next))}${next.time?` · ${esc(next.time)}`:""}</span></div><div><span class="lbl">Where</span><span>${esc(next.venue||"TBC")}</span></div><div><span class="lbl">Register on</span><span class="plat">${platIcon(next)}${esc(platLabel(next))}</span></div></div>
@@ -1780,7 +1866,7 @@ function openDetail(k){
   const u=safeUrl(e.url), cal=gcal(e), dom=domOf(e.domain), d=parseISO(e.date);
   const maps=e.venue?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQuery(e))}`:null;
   $("#overlay").innerHTML=`<div class="scrim" data-dclose></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(e.title)}" style="${dv(e)}">
-    <div class="d-top"><span class="wm">${dom.code}</span><button class="d-close" data-dclose aria-label="Close">✕</button>
+    <div class="d-top"><span class="wm">${dom.code}</span>${APP?noteBtn(e):""}<button class="d-close" data-dclose aria-label="Close">✕</button>
       <div class="c-row" style="padding-right:46px;justify-content:flex-start;gap:10px"><span class="c-dom"><span class="dot"></span>${esc(dom.k)}</span>${whenHTML(e)}</div>
       <div style="display:flex;align-items:baseline;gap:12px;position:relative"><b>${d?d.getDate():"TBC"}</b><span class="lbl" style="color:var(--ink-2)">${d?MONTHS_FULL[d.getMonth()]+" "+d.getFullYear()+" · "+DOW[d.getDay()]:""}</span></div></div>
     <div class="d-body">
