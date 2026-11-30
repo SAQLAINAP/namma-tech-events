@@ -1,0 +1,341 @@
+[
+  {
+    "title": "SAP TechEd Bengaluru 2027",
+    "date": "2027-02-25",
+    "endDate": "2027-02-26",
+    "time": null,
+    "venue": "Bangalore International Exhibition Centre (BIEC)",
+    "area": "Tumkur Road / Madavara",
+    "organizer": "SAP",
+    "platform": "sap.com",
+    "url": "https://www.sap.com/india/campaigns/nl/sap-teched-bengaluru",
+    "domain": "Enterprise",
+    "tags": [
+      "SAP",
+      "TechEd",
+      "Enterprise AI",
+      "Developers",
+      "Business Technology Platform"
+    ],
+    "price": "Paid (pricing not yet announced; registration not open)",
+    "perks": [],
+    "audience": "SAP developers, architects and IT professionals",
+    "description": "SAP's 2027 TechEd tour stop in India, a two-day hands-on event on SAP's end-to-end platform and building AI-powered systems. Registration has not opened yet; the page takes sign-ups for updates.",
+    "confidence": "high",
+    "seenOn": [
+      "https://www.sap.com/events/teched.html",
+      "https://www.sap.com/india/events/teched.html"
+    ]
+  },
+  {
+    "title": "ET Edge GCC Summit 2026 - Bengaluru (14th Edition): GCCs Unbound",
+    "date": "2026-12-10",
+    "endDate": null,
+    "time": null,
+    "venue": "Bengaluru (venue not stated on page)",
+    "area": "Bengaluru",
+    "organizer": "ET Edge (Times Group)",
+    "platform": "gcc-insights.et-edge.com",
+    "url": "https://gcc-insights.et-edge.com/summit/2026-bengaluru-dec/",
+    "domain": "Enterprise",
+    "tags": [
+      "GCC",
+      "Global Capability Centres",
+      "Enterprise AI",
+      "Leadership",
+      "Summit"
+    ],
+    "price": "Invite request (approval required)",
+    "perks": [],
+    "audience": "GCC heads, CXOs and enterprise technology leaders",
+    "description": "The 14th edition of ET Edge's GCC Summit, themed 'GCCs Unbound: Scaling Innovation, Intelligence and Global Impact', with keynotes, panels, roundtables and an innovation showcase on how India's GCCs take on larger global mandates.",
+    "confidence": "medium",
+    "seenOn": [
+      "https://gcc.et-edge.com/"
+    ]
+  },
+  {
+    "title": "Avasant Empowering Beyond Symposium, Bengaluru 2027",
+    "date": "2027-03-04",
+    "endDate": "2027-03-05",
+    "time": "08:00",
+    "venue": "Taj West End",
+    "area": "Race Course Road",
+    "organizer": "Avasant",
+    "platform": "avasant.com",
+    "url": "https://avasant.com/avasant-empowering-beyond-symposium-bengaluru-2027/",
+    "domain": "Enterprise",
+    "tags": [
+      "GCC",
+      "IT services",
+      "Digital transformation",
+      "AI strategy",
+      "CXO"
+    ],
+    "price": "Registration with approval (price not stated)",
+    "perks": [
+      "Coffee breaks and lunches on both days",
+      "Networking dinner on Day 1"
+    ],
+    "audience": "C-suite and senior business/technology leaders, GCC heads, sourcing leaders and IT services executives",
+    "description": "Two-day symposium for 150+ C-suite and technology leaders with client workshops, sessions, a provider masterclass and 1-to-1 industry roundtables. Registration opens at 8:00 AM on Day 1.",
+    "confidence": "high",
+    "seenOn": [
+      "https://avasant.com/events/"
+    ]
+  },
+  {
+    "title": "DCC India Expo 2027 (Data Centre & Cloud India Expo)",
+    "date": "2027-01-11",
+    "endDate": "2027-01-13",
+    "time": null,
+    "venue": "KTPO (Karnataka Trade Promotion Organisation) Convention Centre",
+    "area": "Whitefield",
+    "organizer": "IES India (Information & Exhibition Services)",
+    "platform": "dccindiaexpo.com",
+    "url": "https://www.dccindiaexpo.com/",
+    "domain": "Cloud & DevOps",
+    "tags": [
+      "Data centres",
+      "Cloud",
+      "AI infrastructure",
+      "Cybersecurity",
+      "Edge computing",
+      "Expo"
+    ],
+    "price": "Visitor registration (price not stated)",
+    "perks": [],
+    "audience": "Data centre, cloud and enterprise IT buyers, telecom and infrastructure firms, startups",
+    "description": "B2B exhibition and conference on data centres, cloud, AI infrastructure and cybersecurity, themed 'Powering India's Digital Infrastructure Future'. Runs alongside AI India Expo, Chipcon India, 3D Print Expo and India Invents i2 Expo at KTPO.",
+    "confidence": "high",
+    "seenOn": [
+      "https://chipconindiaexpo.com/"
+    ]
+  },
+  {
+    "title": "Chipcon India Expo 2027",
+    "date": "2027-01-11",
+    "endDate": "2027-01-13",
+    "time": null,
+    "venue": "KTPO (Karnataka Trade Promotion Organisation) Convention Centre",
+    "area": "Whitefield",
+    "organizer": "IES India (Information & Exhibition Services)",
+    "platform": "chipconindiaexpo.com",
+    "url": "https://chipconindiaexpo.com/",
+    "domain": "Hardware & IoT",
+    "tags": [
+      "Semiconductors",
+      "Chips",
+      "Electronics",
+      "Expo"
+    ],
+    "price": "Visitor registration (price not stated)",
+    "perks": [],
+    "audience": "Semiconductor and electronics industry professionals, buyers and startups",
+    "description": "Semiconductor exhibition in Bengaluru, co-located with DCC India Expo, AI India Expo, 3D Print Expo and India Invents i2 Expo at KTPO.",
+    "confidence": "high",
+    "seenOn": [
+      "https://www.dccindiaexpo.com/"
+    ]
+  },
+  {
+    "title": "ICETCS 2027 - 2nd International Conference on Emerging Technologies in Computer Science for Interdisciplinary Applications",
+    "date": "2027-02-11",
+    "endDate": "2027-02-12",
+    "time": null,
+    "venue": "B.M.S. College of Engineering",
+    "area": "Basavanagudi",
+    "organizer": "Dept of CSE, CSE (AI&DS) and CSE (IoT & CS), BMS College of Engineering",
+    "platform": "icetcs.bmsce.in",
+    "url": "https://icetcs.bmsce.in/Registration.html",
+    "domain": "AI & ML",
+    "tags": [
+      "IEEE",
+      "Academic conference",
+      "AI/ML",
+      "IoT",
+      "Blockchain",
+      "HPC"
+    ],
+    "price": "Registration: INR 7,000 (Indian students), USD 200 (foreign)",
+    "perks": [],
+    "audience": "Researchers, engineers, practitioners and students",
+    "description": "IEEE-recorded academic conference (IEEE Record #70885) with two days of technical talks, workshops and networking across 8 tracks in computer science and its interdisciplinary applications.",
+    "confidence": "high",
+    "seenOn": [
+      "https://www.allconferencealert.com/bangalore"
+    ]
+  },
+  {
+    "title": "Auto AI Expo 2027",
+    "date": "2027-02-25",
+    "endDate": "2027-02-26",
+    "time": null,
+    "venue": "Radisson Blu Hotel, Bengaluru",
+    "area": "Bengaluru",
+    "organizer": "Auto AI Expo",
+    "platform": "autoaiexpo.com",
+    "url": "https://autoaiexpo.com/",
+    "domain": "Hardware & IoT",
+    "tags": [
+      "Automotive",
+      "AI",
+      "Mobility",
+      "Connected vehicles",
+      "Cybersecurity",
+      "Expo"
+    ],
+    "price": "Solo pass INR 10,000 + GST; Team pass (2-4) INR 8,000 + GST per delegate",
+    "perks": [
+      "Buffet lunch",
+      "Tea and coffee breaks",
+      "1-on-1 networking"
+    ],
+    "audience": "Automotive OEMs, component makers, mobility and AI technology companies, startups and investors",
+    "description": "Two-day B2B exhibition and conference bringing together the automotive, mobility, technology, AI and cybersecurity ecosystem, with tech demos and business networking.",
+    "confidence": "high",
+    "seenOn": []
+  },
+  {
+    "title": "AI DevCon 2027 - AI Developers' Conference and Expo",
+    "date": "2027-03-04",
+    "endDate": "2027-03-05",
+    "time": null,
+    "venue": "NIMHANS Convention Centre",
+    "area": "Hosur Road / Wilson Garden",
+    "organizer": "Open Source For You (EFY Group)",
+    "platform": "aidevcon.in",
+    "url": "https://register.aidevcon.in/Home/Passes",
+    "domain": "AI & ML",
+    "tags": [
+      "AI",
+      "Developers",
+      "Agentic AI",
+      "GenAI",
+      "Open source",
+      "Expo"
+    ],
+    "price": "Community pass INR 599 (1 day) / 999 (2 days); Knowledge pass INR 1,749; higher tiers available; student pass required for students",
+    "perks": [
+      "Certificate of attendance (Knowledge pass and above)",
+      "Discount on workshops and masterclasses"
+    ],
+    "audience": "Developers, DevOps and MLOps engineers, data professionals, CXOs and students",
+    "description": "Two-day AI developers' conference and expo by the Open Source For You team, with tracks on succeeding with AI, data management with AI and agentic AI.",
+    "confidence": "high",
+    "seenOn": [
+      "https://aiwithrahish.com/events/aidevcon-2027-bengaluru.html"
+    ]
+  },
+  {
+    "title": "ICOECA 2027 - 7th International Conference on Expert Clouds and Applications",
+    "date": "2027-03-11",
+    "endDate": "2027-03-13",
+    "time": null,
+    "venue": "RV College of Engineering (RVCE)",
+    "area": "Mysore Road / RV Vidyaniketan",
+    "organizer": "RV College of Engineering",
+    "platform": "icoeca.com",
+    "url": "https://icoeca.com/2027/#registration",
+    "domain": "Cloud & DevOps",
+    "tags": [
+      "IEEE",
+      "Academic conference",
+      "Cloud computing",
+      "AI",
+      "Big data",
+      "Sustainable computing"
+    ],
+    "price": "Paid author registration (registration deadline 9 Feb 2027)",
+    "perks": [],
+    "audience": "Researchers, academics and students in cloud, AI and intelligent systems",
+    "description": "Academic conference on AI, big data, cloud computing, sustainability and knowledge-based expert systems, with IEEE CFP listing and IEEE Xplore proceedings.",
+    "confidence": "high",
+    "seenOn": [
+      "https://www.allconferencealert.com/bangalore"
+    ]
+  },
+  {
+    "title": "India's Premier AI & DeepTech Summit 2027 (Entrepreneur India Tech Show)",
+    "date": "2027-03-16",
+    "endDate": "2027-03-17",
+    "time": null,
+    "venue": "Sheraton Grand Bengaluru",
+    "area": "Bengaluru",
+    "organizer": "Entrepreneur India",
+    "platform": "entrepreneurindia.com",
+    "url": "https://www.entrepreneurindia.com/techshow/packages.php",
+    "domain": "AI & ML",
+    "tags": [
+      "AI",
+      "Deep tech",
+      "Startups",
+      "Awards",
+      "Summit"
+    ],
+    "price": "Paid delegate packages (see packages page)",
+    "perks": [],
+    "audience": "Founders, enterprise tech leaders, investors and policymakers",
+    "description": "Two-day AI and deep-tech summit and awards by Entrepreneur India, with multiple stages, an exhibition and startup programming.",
+    "confidence": "high",
+    "seenOn": [
+      "https://www.entrepreneurindia.com/techshow/conference.php"
+    ]
+  },
+  {
+    "title": "Clerwell ADC 2026 - Agent & Developer Conference",
+    "date": "2026-12-03",
+    "endDate": null,
+    "time": "11:00",
+    "venue": "Electronic City (exact venue shared with confirmed guests)",
+    "area": "Electronic City",
+    "organizer": "Clerwell",
+    "platform": "Luma",
+    "url": "https://luma.com/290uv5ju",
+    "domain": "AI & ML",
+    "tags": [
+      "AI agents",
+      "Product launch",
+      "Developers",
+      "Founders"
+    ],
+    "price": "Free",
+    "perks": [
+      "Lunch",
+      "Tea"
+    ],
+    "audience": "Developers, AI builders and founders",
+    "description": "Clerwell's annual Agent & Developer Conference (11:00 AM to 5:30 PM) with launches of its proactive AI assistant, AI Workers and new AI models, plus the Ignite founder challenge winners. Seats are limited and confirmed by the organiser.",
+    "confidence": "medium",
+    "seenOn": [
+      "https://techsnap.in/events/city/bangalore/tech-conferences"
+    ]
+  },
+  {
+    "title": "Sovereign by Design: Scaling Trusted AI in India (IDC x Oracle Roundtable)",
+    "date": "2026-12-11",
+    "endDate": null,
+    "time": "19:00",
+    "venue": "JW Marriott Hotel Bengaluru",
+    "area": "Vittal Mallya Road",
+    "organizer": "IDC with Oracle",
+    "platform": "event.idc.com",
+    "url": "https://event.idc.com/event/idcoraclebgrt/",
+    "domain": "Enterprise",
+    "tags": [
+      "Sovereign AI",
+      "Agentic AI",
+      "Data residency",
+      "DPDP",
+      "CXO roundtable"
+    ],
+    "price": "Not stated (closed-door roundtable; registration required)",
+    "perks": [],
+    "audience": "Senior technology leaders (CIOs, CTOs, CDOs)",
+    "description": "Closed-door evening roundtable by IDC and Oracle on how Indian organisations define and implement sovereign AI across data, models and infrastructure while scaling to agentic AI. Sessions start with an IDC welcome address at 7:00 PM.",
+    "confidence": "high",
+    "seenOn": [
+      "https://event.idc.com/region/asia-pacific/"
+    ]
+  }
+]

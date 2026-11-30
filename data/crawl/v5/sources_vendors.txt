@@ -1,0 +1,31 @@
+Snowflake User Groups - Bengaluru chapter | fortnightly | https://usergroups.snowflake.com/bengaluru/
+Databricks User Groups - Bengaluru chapter | fortnightly | https://usergroups.databricks.com/bengaluru-databricks-user-group/
+UiPath Community - Bengaluru chapter | fortnightly | https://community.uipath.com/bengaluru/
+Cockroach Labs events (lists city per event) | fortnightly | https://www.cockroachlabs.com/events/
+Grafana ObservabilityCON on the Road (city pages) | fortnightly | https://grafana.com/events/observabilitycon-on-the-road/
+BrowserStack events (StackConnect city tour) | fortnightly | https://www.browserstack.com/events
+Microsoft Reactor (search=bengaluru, in-person) | fortnightly | https://developer.microsoft.com/en-us/reactor/?search=bengaluru
+AIM discover events (vendor-organised summits) | fortnightly | https://aim.media/discover-events
+YugabyteDB events (data-location per event) | fortnightly | https://www.yugabyte.com/events/
+Temporal events (city per event) | fortnightly | https://temporal.io/events
+Redis events sitemap (city in slug) | fortnightly | https://redis.io/sitemap/events.xml
+ClickHouse events (city in slug) | fortnightly | https://clickhouse.com/company/events
+Rubrik Huddle for Resilience events | fortnightly | https://www.rubrik.com/community/h4r-events
+Confluent Data Streaming World Tour (city list) | fortnightly | https://events.confluent.io/dswt2026
+Cloudflare field marketing events (India roadshows) | fortnightly | https://fieldmarketing.www.cloudflare.com/
+Infoblox Exchange APJ | fortnightly | https://www.infoblox.com/exchange/apj/bengaluru/
+Sonar events | fortnightly | https://www.sonarsource.com/company/events/
+Atlassian events (Team on Tour) | fortnightly | https://events.atlassian.com/teamontour-bengaluru
+CISO6 Bengaluru | fortnightly | https://www.ciso6.com/bengaluru/
+Wiz events (sitemap has city slugs) | fortnightly | https://www.wiz.io/sitemap.xml
+ClickHouse events (sitemap, APJ-Bengaluru slugs) | fortnightly | https://clickhouse.com/sitemap.xml
+Redis events | fortnightly | https://redis.io/sitemap.xml
+Splunk User Group Bengaluru (Bevy) | fortnightly | https://usergroups.splunk.com/bengaluru-splunk-user-group/
+Google Cloud Security User Group Bangalore (Bevy) | fortnightly | https://usergroups.security.googlecloudcommunity.com/bangalore-user-group/
+Atlassian Community Bangalore (Bevy) | fortnightly | https://ace.atlassian.com/bangalore/
+Salesforce Trailblazer groups Bengaluru (Bevy) | fortnightly | https://trailblazercommunitygroups.com/salesforce-developer-group-bengaluru-india/
+Tableau User Group Bengaluru (Bevy) | fortnightly | https://usergroups.tableau.com/bengaluru-tableau-user-group/
+Adobe User Groups India (Bevy) | fortnightly | https://usergroups.adobe.com/experience-platform-apps-india-chapter/
+Palo Alto Networks Ignite on Tour (Swoogo) | fortnightly | https://paloaltonetworks.swoogo.com/igniteontour-bengaluru-2026/
+Commvault SHIFT India registrations | fortnightly | https://discover.commvault.com/event-shift-live-bangalore-registration.html
+Zscaler India event pages | fortnightly | https://info.zscaler.com/zenith-live-encore-bengaluru-2026

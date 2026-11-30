@@ -4,9 +4,8 @@
     "date": "2026-12-09"
   },
   "https://luma.com/6oidclnf": {
-    "date": "2026-12-18",
-    "venue": "Dyu Art Cafe",
-    "area": "Koramangala"
+    "cancelled": true,
+    "_why": "Luma page returns 404 (checked 2026-11-30)"
   },
   "https://luma.com/232qy3xn": {
     "date": "2027-02-06"
@@ -25,5 +24,31 @@
   },
   "https://allevents.in/bangalore/protatva-264th-national-level-intercollegiate-project-exhibition/80007604477428": {
     "date": "2026-12-03"
+  },
+  "https://luma.com/pf147d11": {
+    "cancelled": true,
+    "_why": "Luma page returns 404 (checked 2026-11-30)"
+  },
+  "https://luma.com/1mjcegf0": {
+    "cancelled": true,
+    "_why": "Luma page returns 404 (checked 2026-11-30)"
+  },
+  "https://konfhub.com/gains2026": {
+    "cancelled": true,
+    "_why": "Konfhub page 404; ainativesummit.com redirects to organiser's notice pausing GIDS (checked 2026-11-30)"
+  },
+  "https://allevents.in/bengaluru/founders-office-and-eir-meetup-bengaluru/4700031093965805": {
+    "date": "2026-12-05"
+  },
+  "https://allevents.in/bengaluru/founders-day/4700031086733334": {
+    "date": "2027-01-30"
+  },
+  "https://mlds.analyticsindiamag.com": {
+    "date": "2027-03-16",
+    "endDate": "2027-03-17"
+  },
+  "https://conferenceindex.org/event/great-international-ai-native-summit-gains-2026-december-bengaluru-in": {
+    "cancelled": true,
+    "_why": "GAINS registration gone; organiser paused GIDS (2026-11-30)"
   }
 }

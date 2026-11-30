@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Team for Builders: Bengaluru",
+    "date": "2027-02-25",
+    "endDate": "2027-02-27",
+    "time": "9:00 AM - 5:30 PM",
+    "venue": "Artezia Hotel, 56 Palace Road",
+    "area": "Palace Road",
+    "organizer": "Atlassian",
+    "platform": "Official site",
+    "url": "https://events.atlassian.com/teamforbuilders-bengaluru",
+    "domain": "Dev & Web",
+    "tags": ["Atlassian", "Forge", "AI agents", "Workshops", "Marketplace", "Developer conference"],
+    "price": "₹1,500 early access / ₹2,000 standard (+18% GST)",
+    "perks": ["Breakfast", "Lunch", "Welcome reception", "Hands-on workshops", "Team bundle 15% off (3+ passes)"],
+    "audience": "Developers, Marketplace partners, AI makers and citizen developers building on Atlassian",
+    "description": "Atlassian's first Team for Builders in Bengaluru: three days of keynotes, breakout sessions, guided workshops, build time with Atlassian engineers and a closing show-and-tell of what attendees built.",
+    "confidence": "high",
+    "seenOn": ["Atlassian events (atlassian.com/company/events)"]
+  }
+]

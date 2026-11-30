@@ -68,16 +68,21 @@ RX_CTA = re.compile(r"register( now| here)?|save (your|my) (seat|spot)|rsvp|requ
 RX_INPERSON = re.compile(r"in[- ]person|venue|agenda|networking|dinner|lunch|snacks|drinks|hands[- ]on", re.I)
 RX_ONLINE = re.compile(r"\b(webinar|virtual|online event|zoom|livestream only|on-demand)\b", re.I)
 RX_JSONLD = re.compile(r'"@type"\s*:\s*"(\w*Event)"', re.I)
-RX_LOCALITY = re.compile(r'"addressLocality"\s*:\s*"(bengaluru|bangalore)', re.I)
+RX_LOCALITY = re.compile(r'"location"\s*:\s*[\[{][^\]]{0,600}?"addressLocality"\s*:\s*"(bengaluru|bangalore)', re.I | re.S)
 
 
 # recordings, blogs and press pages mention cities and dates but are not upcoming events
 RX_NOT_EVENT_PATH = re.compile(r"/(videos?|blog|resources|recordings?|on-?demand|press|news|case-stud|customers?|stories|podcasts?|careers?|jobs?)/", re.I)
 
 
-def page_date(text):
-    """First date on the page as a datetime.date, or None."""
+RX_STARTDATE = re.compile(r'"startDate"\s*:\s*"(20\d\d-\d\d-\d\d)')
+
+
+def page_date(text, raw=""):
+    """The event's date: JSON-LD startDate if present, else the first date in the visible text."""
     from datetime import datetime
+    m = RX_STARTDATE.search(raw)
+    if m: return datetime.strptime(m.group(1), "%Y-%m-%d").date()
     m = RX_DATE.search(text)
     if not m: return None
     t = re.sub(r"(st|nd|rd|th)\b", "", m.group(0)).replace(",", " ").replace(".", " ")
@@ -91,7 +96,9 @@ def page_date(text):
 
 def page_score(raw, url=""):
     """Score an HTML page. >=6 is almost always a real in-person Bengaluru event."""
-    text = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)))
+    # drop menus, headers and footers: their "Latest: …" dates and office addresses aren't the event's
+    body = re.sub(r"(?is)<(script|style|nav|header|footer)[^>]*>.*?</\1>", " ", raw)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
     head = (_title(raw) or "") + " " + url + " " + " ".join(re.findall(r"(?is)<h1[^>]*>(.*?)</h1>", raw))
     # the event's own block: the first ~1500 chars of visible text, where date + venue normally sit
     lead = text[:1500] if len(text) < 4000 else text[: len(text) // 2]
@@ -110,8 +117,10 @@ def page_score(raw, url=""):
          + hits["in_person"] + hits["jsonld_event"] + 2 * hits["jsonld_blr"])
     if RX_ONLINE.search(text) and not hits["venue"]: s -= 2
     if url and RX_NOT_EVENT_PATH.search(urlsplit(url).path): s -= 4
-    d = page_date(text)
-    if d and d < TODAY: s -= 4          # already happened
+    d = page_date(text, raw)
+    if d and d < TODAY: s = min(s - 4, 2)   # already happened: never an EVENT
+    if not d and any(int(y) < TODAY.year for y in re.findall(r"20\d\d", head)):
+        s = min(s, 3)                       # no date, but the title/URL names a past year (e.g. "Open House 2025")
     return s, hits, d, _title(raw)
 
 
@@ -121,8 +130,15 @@ def _title(raw):
 
 
 def fetch(u, limit=3_000_000):
-    with urlopen(Request(u, headers=UA), timeout=20) as r:
-        b = r.read(limit)
+    try:
+        with urlopen(Request(u, headers=UA), timeout=20) as r:
+            b = r.read(limit)
+    except Exception as e:
+        # a corporate proxy (e.g. Zscaler) re-signs HTTPS; Python then fails every fetch, which looks like a block
+        if "CERTIFICATE_VERIFY_FAILED" in str(e):
+            sys.exit("TLS verification failed for every site? A corporate proxy may be re-signing HTTPS.\n"
+                     "Export its root certificate from Keychain and run with SSL_CERT_FILE=<bundle.pem>.")
+        raise
     if u.endswith(".gz") or b[:2] == b"\x1f\x8b":
         b = gzip.decompress(b)
     return b.decode("utf-8", "replace")
@@ -148,17 +164,17 @@ def sitemap_urls(domain, cap=60):
             x = fetch(sm)
         except Exception:
             continue
-        for block in re.findall(r"(?is)<(?:url|sitemap)>(.*?)</(?:url|sitemap)>", x):
-            loc = re.search(r"<loc>\s*(.*?)\s*</loc>", block)
-            if not loc: continue
-            loc = html.unescape(loc.group(1))
-            mod = re.search(r"<lastmod>\s*(.*?)\s*</lastmod>", block)
-            if re.search(r"(?is)<sitemap>", f"<sitemap>{block}") and loc.endswith((".xml", ".xml.gz")) and "<url>" not in x[:2000]:
-                # nested sitemap index: only follow children that may hold events
-                if re.search(r"event|webinar|communit|page|post|sitemap\d*\.xml|sitemap-\d", loc, re.I) or len(queue) < 5:
-                    queue.append(loc)
-                continue
-            out.append((loc, mod.group(1)[:10] if mod else None))
+        is_index = bool(re.search(r"<sitemapindex", x[:3000], re.I))
+        for block in re.split(r"(?i)<(?:url|sitemap)\s*>", x)[1:]:
+            mod = re.search(r"<lastmod>\s*(.*?)\s*</lastmod\s*>", block, re.S)
+            for loc in re.findall(r"<loc>\s*(.*?)\s*</loc\s*>", block, re.S):
+                loc = html.unescape(loc)
+                if is_index:
+                    # nested sitemap index: only follow children that may hold events
+                    if re.search(r"event|webinar|communit|page|post|extend|sitemap[-_]?\d*\.xml", loc, re.I) or len(queue) < 5:
+                        queue.append(loc)
+                else:
+                    out.append((loc, mod.group(1)[:10] if mod else None))
     return out
 
 
@@ -196,9 +212,11 @@ def cmd_hub(urls):
         links = {html.unescape(h) for h in re.findall(r'href="([^"#]+)"', raw)}
         links = {("https://" + host + l) if l.startswith("/") else l for l in links}
         base = urlsplit(hub).path.rstrip("/")
-        links = sorted(l for l in links if urlsplit(l).netloc == host and urlsplit(l).path.startswith(base + "/")
-                       and not RX_NOT_EVENT_PATH.search(urlsplit(l).path))
-        print(f"\n## {hub}: {len(links)} child links")
+        links = sorted(l for l in links if urlsplit(l).netloc.removeprefix("www.") == host.removeprefix("www.")
+                       and l.rstrip("/") != hub.rstrip("/") and not RX_NOT_EVENT_PATH.search(urlsplit(l).path)
+                       and (urlsplit(l).path.startswith(base + "/") or RX_EVENT.search(urlsplit(l).path)))
+        print(f"\n## {hub}: {len(links)} event-looking links"
+              + ("  (0 often means the cards are drawn by JavaScript: use the browser)" if not links else ""))
         for u in links[:60]:
             try:
                 s, h, dt, t = page_score(fetch(u), u)
@@ -209,7 +227,11 @@ def cmd_hub(urls):
 
 
 # --- 4. Sibling probing ------------------------------------------------------
-OTHER_CITIES = r"(mumbai|delhi|new-delhi|gurgaon|gurugram|noida|hyderabad|chennai|pune|kolkata|singapore|sydney|melbourne|tokyo|jakarta|kuala-lumpur|dubai|london|bengaluru|bangalore)"
+OTHER_CITIES = (r"(mumbai|new-?delhi|delhi|gurgaon|gurugram|noida|hyderabad|chennai|pune|kolkata|ahmedabad|"
+                r"singapore|sydney|melbourne|auckland|tokyo|seoul|jakarta|kuala-?lumpur|manila|bangkok|ho-?chi-?minh|hong-?kong|dubai|riyadh|"
+                r"london|paris|berlin|munich|amsterdam|madrid|milan|stockholm|zurich|new-?york|san-?francisco|toronto|sao-?paulo|"
+                r"bengaluru|bangalore)")
+MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 
 
 def cmd_siblings(urls):
@@ -217,8 +239,17 @@ def cmd_siblings(urls):
     for u in urls:
         if not re.search(OTHER_CITIES, u, re.I):
             print(f"no city token in {u}"); continue
-        for city in ("Bengaluru", "Bangalore", "bengaluru", "bangalore", "BLR"):
-            v = re.sub(OTHER_CITIES, city, u, count=1, flags=re.I)
+        orig = re.search(OTHER_CITIES, u, re.I).group(0)
+        cities = ["bengaluru", "bangalore", "blr"]
+        # match the original's capitalisation once, instead of trying every case on case-blind servers
+        cities = [c.title() if orig[:1].isupper() else c for c in cities]
+        variants = [re.sub(OTHER_CITIES, c, u, count=1, flags=re.I) for c in cities]
+        # tours often give each city its own month (mumbai-december, bengaluru-february): try every month too
+        mon = re.search("|".join(MONTH_NAMES), u, re.I)
+        if mon:
+            variants += [re.sub(mon.group(0), m if mon.group(0).islower() else m.title(), v, count=1)
+                         for v in variants[:2] for m in MONTH_NAMES if m != mon.group(0).lower()]
+        for v in dict.fromkeys(variants):
             if v == u: continue
             try:
                 s, h, dt, t = page_score(fetch(v), v)

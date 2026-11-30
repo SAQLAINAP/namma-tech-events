@@ -1,0 +1,43 @@
+Developer Conferences | fortnightly | https://developers.events/
+YourStory Events | fortnightly | https://yourstory.com/events
+ET Edge | fortnightly | https://et-edge.com/conferences/
+All Conference Alert | fortnightly | https://www.allconferencealert.com/bangalore.html
+AWS | fortnightly | https://aws.amazon.com/events/
+Microsoft | fortnightly | https://events.microsoft.com/en-us/allevents/
+NVIDIA | fortnightly | https://www.nvidia.com/en-us/events/
+Google Cloud | fortnightly | https://cloud.google.com/events
+Adobe | fortnightly | https://www.adobe.com/events.html
+IBM | fortnightly | https://www.ibm.com/events/
+Intel | fortnightly | https://www.intel.com/content/www/us/en/events/overview.html
+Oracle | fortnightly | https://search.oracle.com/events
+SAP | fortnightly | https://www.sap.com/events.html
+ServiceNow | fortnightly | https://www.servicenow.com/events.html
+Red Hat | fortnightly | https://www.redhat.com/en/events
+MongoDB | fortnightly | https://www.mongodb.com/events
+Datadog | fortnightly | https://www.datadoghq.com/events-webinars/
+New Relic | fortnightly | https://newrelic.com/events
+Dell | fortnightly | https://www.dell.com/en-us/dt/events/index.htm
+Qualcomm | fortnightly | https://www.qualcomm.com/company/events
+Autodesk | fortnightly | https://www.autodesk.com/events
+Dassault Systèmes | fortnightly | https://events.3ds.com/
+Capgemini | fortnightly | https://www.capgemini.com/news/events/?events=upcoming
+Deloitte | fortnightly | https://rsvp.deloitte.com/
+EPAM India | fortnightly | https://welcome.epam.in/about-us/events
+LTTS | fortnightly | https://www.ltts.com/events/upcoming
+Freshworks | fortnightly | https://www.freshworks.com/events/
+Zoho | fortnightly | https://events.zoho.com/events
+Slack | fortnightly | https://slack.com/intl/en-in/events
+Amplitude | fortnightly | https://amplitude.com/events
+PingCAP | fortnightly | https://www.pingcap.com/event/
+Phenom | fortnightly | https://info.phenom.com/events/
+CrowdStrike | fortnightly | https://www.crowdstrike.com/en-us/events/
+ISMG | fortnightly | https://ismg.events/
+IDC Asia/Pacific | fortnightly | https://www.idc.com/ap/events/
+CXOCYWAYZ | fortnightly | https://cxocywayz.com/home
+Future Fintech Forum | fortnightly | https://f3ex.in/
+DVCon India | fortnightly | https://dvcon-india.org/
+India Game Dev Conf | fortnightly | https://indiagdc.com/
+Multiplai by Target | fortnightly | https://multiplai.target.com/
+Ola Sankalp | fortnightly | https://www.olasankalp.com/
+ABLE India | fortnightly | https://ableindia.in/events
+Solana | fortnightly | https://solana.com/events

@@ -1,0 +1,8 @@
+AllEvents Bangalore | daily | https://allevents.in/bangalore/technology
+Unstop | daily | https://unstop.com/hackathons
+Konfhub | weekly | https://konfhub.com/
+Eventbrite Bengaluru | weekly | https://www.eventbrite.com/d/india--bangalore/science-and-tech--events/
+HasGeek | weekly | https://hasgeek.com/
+Devfolio | weekly | https://devfolio.co/hackathons
+Commudle | weekly | https://www.commudle.com/events
+Google Developer Groups | weekly | https://gdg.community.dev/

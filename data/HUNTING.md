@@ -150,12 +150,29 @@ Searching the hosted platforms by name (`site:splashthat.com`, `site:goldcast.io
 The security and enterprise sweep (about 150 company sitemaps) found 4 more events: Infoblox, Sonar, Atlassian Team on Tour and CISO6. It reached different conclusions:
 
 6. **Bulk sitemap scans pay off when you run many at once.** Filtering every company's sitemap for `bangalore|bengaluru|blr` found Sonar's workshop, Infoblox, Cockroach, Wiz and Redis within minutes. Many of their events pages are drawn by JavaScript and look empty to a plain fetch, but the sitemap still lists the event pages. The two sweeps disagree because sitemaps are slow to add new pages but cheap to scan in bulk, so use them across many companies.
-7. **Bevy community sites have an open search.** `/api/search/?result_types=chapter&q=bangalore` returns the Bengaluru chapter. Each event page's structured data then gives the date and venue. This covered UiPath, Snowflake, Splunk, Tableau, Salesforce, MuleSoft, Adobe and Atlassian ACE.
+7. **Bevy community sites have an open search.** `/api/search/chapter/?q=bangalore` returns the Bengaluru chapter, and `/api/event/?chapter=<id>&status=Live` lists its upcoming events. Don't use `/api/search/?result_types=chapter&q=…`: it ignores the query and returns chapters near New York. Each event page's structured data then gives the date and venue. This covered UiPath, Snowflake, Splunk, Tableau, Salesforce, MuleSoft, Adobe and Atlassian ACE.
 8. **The web search tool ignores `OR`, `site:` and `inurl:`.** The search queries above work in Google, but through the tool, plain descriptive phrasing did better, for example "company/events Bengaluru December 2026 in-person APJ".
 9. **Some pages only show real content in a browser.** Infoblox sent a placeholder page to curl; the date, venue and agenda appeared only in the browser.
 10. **Big security companies hold their India stops between January and April.** Palo Alto, Zscaler, Commvault, Veeam and Nutanix had nothing open in Nov–Dec. Re-check their event pages in January.
 
 Many companies (Databricks, Confluent, Elastic, Redis, GitLab, Cloudflare and others) had no Bengaluru event in the window; their last ones were earlier in 2026. That fits assumption 3: they hold one or two big city stops a year, so check them every fortnight rather than expecting a steady flow.
+
+### Fixes after the 30 Nov run
+
+The vendor crawl found seven weaknesses in `hunt.py`, all now fixed:
+
+- **TLS failures looked like site blocks.** On an office network a proxy such as Zscaler re-signs HTTPS, so Python rejects every site. The script now says so and stops. Run it with `SSL_CERT_FILE=<bundle with the proxy's root certificate>`.
+- **Sitemap indexes with odd formatting were partly skipped.** Tags split across lines, as on wiz.io, hid child sitemaps. The parser now reads every link in every block.
+- **Event dates came from menus.** Dates and office addresses in menus, headers and footers no longer count. The structured-data `startDate` wins when present.
+- **Publishers' addresses counted as Bengaluru venues.** AIM's office address made its Dallas and Tokyo pages score as Bengaluru events. The structured-data check now counts Bengaluru only when it is the event's location.
+- **Past events still scored as events.** Past-dated pages, and undated pages whose title names a past year, are now capped below the event threshold.
+- **Sibling probes:**
+  - The city list now covers more of APAC, Europe and the Americas.
+  - It matches the original URL's capitalisation, so it no longer makes duplicate requests that differ only in case.
+  - It also tries every month name, because tours often give each city its own month (Mumbai in December, Bengaluru in February).
+- **The `hub` command only followed links under the index's own path.** It now follows any same-site link that looks like an event page, and says when finding none probably means the page is drawn by JavaScript.
+
+Guessing URLs works too. Atlassian's events page listed "Team for Builders: Bengaluru" without a link, and `events.atlassian.com/teamforbuilders-bengaluru` turned out to exist.
 
 ## What doesn't work, and how to handle it
 

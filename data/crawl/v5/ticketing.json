@@ -1,0 +1,584 @@
+[
+ {
+  "title": "Build a Useful App with Maths and AI",
+  "date": "2026-11-30",
+  "endDate": null,
+  "time": "15:00-18:00",
+  "venue": "LC1 Seminar Hall 1, Alliance University (Central Campus), Chandapura-Anekal Rd",
+  "area": "Anekal",
+  "organizer": "OpenAI Student Collective at Alliance University x Infinity Club",
+  "platform": "Luma",
+  "url": "https://luma.com/9qgs29uy",
+  "domain": "AI & ML",
+  "tags": [
+   "ChatGPT",
+   "workshop",
+   "students",
+   "app building"
+  ],
+  "price": "Free",
+  "perks": [],
+  "audience": "Alliance University students only",
+  "description": "Hands-on workshop where students use ChatGPT and a maths concept to build a small useful app; no coding experience needed.",
+  "confidence": "high",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "The Next Decade of Discovery: AI, Materials and the Future of Compute",
+  "date": "2026-12-01",
+  "endDate": null,
+  "time": "18:00-21:00",
+  "venue": "Bengaluru (exact venue shared after registration)",
+  "area": "Doopanahalli",
+  "organizer": "Lightspeed x Discovered Materials",
+  "platform": "Luma",
+  "url": "https://luma.com/AIMaterialsCompute",
+  "domain": "Hardware & IoT",
+  "tags": [
+   "semiconductors",
+   "AI for science",
+   "materials",
+   "compute"
+  ],
+  "price": "Free",
+  "perks": [],
+  "audience": "Founders, engineers and researchers across chips, datacenters and AI",
+  "description": "Evening with speakers from Discovered Materials, Applied Materials, Google DeepMind and OpenAI on how AI-driven materials discovery will shape the next decade of semiconductor and compute innovation.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "2am VC Pitch Night - Bengaluru",
+  "date": "2026-12-02",
+  "endDate": null,
+  "time": "19:00-22:00",
+  "venue": "Indiranagar (exact venue shared with approved founders)",
+  "area": "Indiranagar",
+  "organizer": "2am VC",
+  "platform": "Luma",
+  "url": "https://luma.com/dwa6mmgc",
+  "domain": "Startups",
+  "tags": [
+   "pitch night",
+   "VC",
+   "fundraising",
+   "founders"
+  ],
+  "price": "Free (apply)",
+  "perks": [
+   "Candid feedback on pitch and fundraising"
+  ],
+  "audience": "Founders only (application)",
+  "description": "Founders pitch the 2am VC team in person and get candid feedback on their startup, pitch and fundraising approach.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "Clerwell ADC 2026 - Agent & Developer Conference",
+  "date": "2026-12-03",
+  "endDate": null,
+  "time": "11:00-17:30",
+  "venue": "Electronic City Phase II (exact venue shared with confirmed guests)",
+  "area": "Electronic City",
+  "organizer": "Clerwell",
+  "platform": "Luma",
+  "url": "https://luma.com/290uv5ju",
+  "domain": "AI & ML",
+  "tags": [
+   "AI agents",
+   "developer conference",
+   "product launch"
+  ],
+  "price": "Free (approval required)",
+  "perks": [
+   "Lunch"
+  ],
+  "audience": "Developers, founders and AI practitioners",
+  "description": "Clerwell's annual agent and developer conference, with launches of its proactive AI assistant, AI Workers and new models, plus the Ignite founder challenge winners.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "UDAYA 2.O: 12-Hour Hackathon",
+  "date": "2026-12-04",
+  "endDate": null,
+  "time": "07:45-19:45",
+  "venue": "Dayananda Sagar College of Engineering, 1st Stage, Kumaraswamy Layout",
+  "area": "Kumaraswamy Layout",
+  "organizer": "Dept. of Computer Science & Design, Dayananda Sagar College of Engineering",
+  "platform": "Devfolio",
+  "url": "https://udaya-2-o.devfolio.co/",
+  "domain": "Dev & Web",
+  "tags": [
+   "hackathon",
+   "AI/ML",
+   "generative AI",
+   "sustainability",
+   "students"
+  ],
+  "price": "Not stated",
+  "perks": [],
+  "audience": "Student developers, designers and innovators",
+  "description": "12-hour college hackathon with tracks in AI/ML & generative AI, sustainability & social impact, and open innovation.",
+  "confidence": "high",
+  "seenOn": [
+   "Devfolio"
+  ]
+ },
+ {
+  "title": "Agentic Saturday | AAIF x CDF x AI Dev Circle x Harness | 4th Edition",
+  "date": "2026-12-05",
+  "endDate": null,
+  "time": "10:00-14:00",
+  "venue": "Harness.io R&D Labs, Urban Vault, Garden Layout, Sector 2",
+  "area": "HSR Layout",
+  "organizer": "AAIF Community Bengaluru, Continuous Delivery Foundation, AI Dev Circle, Harness",
+  "platform": "Luma",
+  "url": "https://luma.com/t2w02t41",
+  "domain": "AI & ML",
+  "tags": [
+   "agentic AI",
+   "open source",
+   "CI/CD",
+   "software delivery"
+  ],
+  "price": "Free",
+  "perks": [],
+  "audience": "Developers and practitioners",
+  "description": "Fourth AAIF Bengaluru meetup exploring agentic AI, open-source tooling and continuous delivery, and how agents fit into the software development lifecycle.",
+  "confidence": "high",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "Build Your First AI Agent: Hands-on Workshop for Beginners (HSR Layout)",
+  "date": "2026-12-05",
+  "endDate": null,
+  "time": "14:00-16:00",
+  "venue": "HSR Layout (exact venue shared after approval)",
+  "area": "Vanganahalli (HSR Layout area)",
+  "organizer": "Shivam Gupta",
+  "platform": "Luma",
+  "url": "https://luma.com/u0pyhl35",
+  "domain": "AI & ML",
+  "tags": [
+   "AI agents",
+   "no-code",
+   "workshop",
+   "beginners"
+  ],
+  "price": "Free (approval required)",
+  "perks": [],
+  "audience": "PMs, analysts, students, founders; no coding needed",
+  "description": "Two-hour beginner workshop covering what AI agents are and their building blocks, ending with a live build of a simple agent that automates a real task.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "Keyframe 01: A Gen-AI Media Mixer in BLR",
+  "date": "2026-12-05",
+  "endDate": null,
+  "time": "18:00-22:00",
+  "venue": "All In Capital, 12, 4th A Main Rd, Indira Nagar II Stage",
+  "area": "Indiranagar",
+  "organizer": "Segmind",
+  "platform": "Luma",
+  "url": "https://luma.com/49iy3qry",
+  "domain": "AI & ML",
+  "tags": [
+   "generative AI",
+   "image",
+   "video",
+   "audio",
+   "mixer"
+  ],
+  "price": "Free (approval required)",
+  "perks": [
+   "Drinks",
+   "Dinner"
+  ],
+  "audience": "Founders, builders, researchers and creators in gen-AI media (invite-only, 20 people)",
+  "description": "Small closed-door evening for people working on AI image, video and audio to share workflows, demos and tricks.",
+  "confidence": "high",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "Ship an AI Product in 3 Hours - Bengaluru Edition",
+  "date": "2026-12-05",
+  "endDate": null,
+  "time": "11:00-14:00",
+  "venue": "Bengaluru (exact venue shared after approval)",
+  "area": "Vanganahalli",
+  "organizer": "Airtribe",
+  "platform": "Luma",
+  "url": "https://luma.com/r7cow064",
+  "domain": "AI & ML",
+  "tags": [
+   "AI tools",
+   "build sprint",
+   "prototyping",
+   "product"
+  ],
+  "price": "Free (approval required)",
+  "perks": [],
+  "audience": "Developers, founders, PMs and AI enthusiasts",
+  "description": "In-person, hands-on sprint to go from idea to a working AI-powered product in three hours using AI tools.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "The Leadership Summit 2026 Bengaluru (Kanban India 2026): Flow & Innovate - AI, Kanban & Product Leadership",
+  "date": "2026-12-05",
+  "endDate": null,
+  "time": "08:00-17:30",
+  "venue": "Grand Mercure Bengaluru at Gopalan Mall, Old Madras Rd",
+  "area": "Old Madras Road",
+  "organizer": "Innovation Roots (Kanban India)",
+  "platform": "Official site",
+  "url": "https://theleadershipsummit.org/2026/flow-innovate-bengaluru/",
+  "domain": "Product & Design",
+  "tags": [
+   "Kanban",
+   "agile",
+   "product leadership",
+   "AI"
+  ],
+  "price": "Paid",
+  "perks": [],
+  "audience": "Product, agile delivery, engineering and technology leaders",
+  "description": "12th edition of Kanban India, rebranded as The Leadership Summit 2026, on AI, Kanban and product leadership with keynotes including former Kanban University chair Todd Little. A paid 2-day workshop with Todd Little follows on 6-7 Dec.",
+  "confidence": "high",
+  "seenOn": [
+   "AllEvents",
+   "kanbanindia.org"
+  ]
+ },
+ {
+  "title": "Terac Studios: Design Hackathon",
+  "date": "2026-12-06",
+  "endDate": null,
+  "time": "14:00-20:00",
+  "venue": "Bengaluru (exact venue shared after approval)",
+  "area": "Nirguna Mandir Layout",
+  "organizer": "Terac",
+  "platform": "Luma",
+  "url": "https://luma.com/fd40bcep",
+  "domain": "Product & Design",
+  "tags": [
+   "design hackathon",
+   "product design",
+   "hiring"
+  ],
+  "price": "Free (invite-only)",
+  "perks": [
+   "$1,000 prize pool",
+   "Shot at a full-time design role"
+  ],
+  "audience": "Product designers",
+  "description": "Invite-only one-day design hackathon by San Francisco startup Terac: pick a brief, design alongside other designers and present to the Terac team.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "AI GTM 101: run your whole go-to-market engine with AI",
+  "date": "2026-12-10",
+  "endDate": null,
+  "time": "17:00-20:00",
+  "venue": "Bengaluru (exact venue shared after registration)",
+  "area": "Murugeshpalya",
+  "organizer": "AIBoomi (hosts: ScaleBob co-founders)",
+  "platform": "Luma",
+  "url": "https://luma.com/aigtm101",
+  "domain": "Startups",
+  "tags": [
+   "GTM",
+   "AI agents",
+   "B2B",
+   "AEO",
+   "outbound"
+  ],
+  "price": "Free",
+  "perks": [],
+  "audience": "B2B founders",
+  "description": "Workshop on turning AI into a repeatable weekly go-to-market engine, from AEO audits to outbound and expansion, run by ScaleBob's co-founders.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "Rootconf 2026: Special Edition Meet-up on AI for Platforms",
+  "date": "2026-12-12",
+  "endDate": null,
+  "time": "11:00-13:35",
+  "venue": "The Energy Resources Institute (TERI), 4th Main Road, Domlur II Stage (per project page; December venue to be confirmed)",
+  "area": "Domlur",
+  "organizer": "Rootconf (Hasgeek)",
+  "platform": "Hasgeek",
+  "url": "https://hasgeek.com/rootconf/2026/",
+  "domain": "Cloud & DevOps",
+  "tags": [
+   "platform engineering",
+   "AI infrastructure",
+   "agents",
+   "observability",
+   "SRE"
+  ],
+  "price": "Rootconf membership (members only)",
+  "perks": [
+   "Livestream for members"
+  ],
+  "audience": "Rootconf members: platform, SRE and infrastructure engineers",
+  "description": "Members-only in-person and online day of talks and workshops on production agents, infrastructure safety, recovery and observability, following the Rootconf 2026 annual conference.",
+  "confidence": "medium",
+  "seenOn": [
+   "Hasgeek"
+  ]
+ },
+ {
+  "title": "Tech Founders Walk",
+  "date": "2026-12-12",
+  "endDate": null,
+  "time": "08:00-10:30",
+  "venue": "Bengaluru (exact meeting point shared after approval)",
+  "area": "BSNL PGM",
+  "organizer": "GTM Unbound Events - India",
+  "platform": "Luma",
+  "url": "https://luma.com/vtwje2m1",
+  "domain": "Startups",
+  "tags": [
+   "founders",
+   "networking",
+   "GTM",
+   "SaaS"
+  ],
+  "price": "Free (approval required)",
+  "perks": [],
+  "audience": "Tech founders, builders and operators",
+  "description": "Relaxed Saturday morning walk for tech founders and operators building AI and SaaS products, swapping networking circles for conversation.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "Design with AI by Pre6",
+  "date": "2026-12-13",
+  "endDate": null,
+  "time": "11:00-18:00",
+  "venue": "Pre6 (India HQ), UrbanVault 65, 11th Main Rd, Sector 6",
+  "area": "HSR Layout",
+  "organizer": "Pre6 (Sankalp Chauhan)",
+  "platform": "Luma",
+  "url": "https://luma.com/lfhfy9u8",
+  "domain": "Product & Design",
+  "tags": [
+   "design",
+   "AI",
+   "hackathon"
+  ],
+  "price": "Free",
+  "perks": [],
+  "audience": "Designers",
+  "description": "AI-design hackathon: get a brief on the spot and use AI to explore ideas and design a solution.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "The AI Traffic Jam: Building Open Scale-Up and Scale-Out Networks",
+  "date": "2026-12-13",
+  "endDate": null,
+  "time": "17:00-20:30",
+  "venue": "OJone Building, 72, Service Rd, LRDE Layout, Doddanekundi",
+  "area": "Marathahalli",
+  "organizer": "OJone x AI House",
+  "platform": "Luma",
+  "url": "https://luma.com/e3ljlwhb",
+  "domain": "Hardware & IoT",
+  "tags": [
+   "AI infrastructure",
+   "networking fabrics",
+   "GPU clusters",
+   "scale-out"
+  ],
+  "price": "Free (approval required)",
+  "perks": [],
+  "audience": "AI infrastructure and systems engineers",
+  "description": "Session on why AI clusters stall on the network rather than compute, and how collective communications and memory-semantic fabrics shape scale-up and scale-out design.",
+  "confidence": "high",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "15th Annual GCC Conclave 2026 & GCC Excellence Awards",
+  "date": "2026-12-14",
+  "endDate": "2026-12-15",
+  "time": "10:00 onwards (Day 1); 08:30 (Day 2)",
+  "venue": "The LaLiT Ashok, Kumarakrupa Rd, Seshadripuram",
+  "area": "Seshadripuram",
+  "organizer": "SSF Global",
+  "platform": "Official site",
+  "url": "https://ssfglobal.in/gcc-conclave-2026/registration.php",
+  "domain": "Enterprise",
+  "tags": [
+   "GCC",
+   "enterprise AI",
+   "cybersecurity",
+   "digital transformation"
+  ],
+  "price": "INR 36,000 per delegate (after 15 Nov; group rates lower)",
+  "perks": [
+   "Meals during conclave hours",
+   "Networking evening & cocktail dinner (Day 1)"
+  ],
+  "audience": "GCC leaders and enterprise technology executives",
+  "description": "Two-day conclave themed 'The Intelligent Enterprise: AI, Talent & The Future of Global Capability Leadership', with streams on AI strategy, cybersecurity and emerging tech.",
+  "confidence": "high",
+  "seenOn": [
+   "AllEvents",
+   "ssfglobal.in"
+  ]
+ },
+ {
+  "title": "Seed to Scale: Physical AI Applications",
+  "date": "2026-12-16",
+  "endDate": null,
+  "time": "14:30-16:00",
+  "venue": "Bengaluru (exact venue shared after approval)",
+  "area": "Laxmi Sagar Layout",
+  "organizer": "SenseAI Ventures x NVIDIA",
+  "platform": "Luma",
+  "url": "https://luma.com/jyuex7jw",
+  "domain": "Startups",
+  "tags": [
+   "physical AI",
+   "founder roundtable",
+   "manufacturing",
+   "VC"
+  ],
+  "price": "Free (approval required)",
+  "perks": [],
+  "audience": "Early-stage founders building AI for under-digitised physical industries (15 startups)",
+  "description": "Intimate founder roundtable by SenseAI Ventures and NVIDIA on 'Leapfrog AI' applications in manufacturing, construction, logistics and field operations.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "Pitch Days: Edition #3",
+  "date": "2026-12-17",
+  "endDate": null,
+  "time": "18:00-20:30",
+  "venue": "Indiranagar 1st Stage (exact venue shared after approval)",
+  "area": "Indiranagar",
+  "organizer": "Dodo Payments x All In Capital",
+  "platform": "Luma",
+  "url": "https://luma.com/kuwryjv3",
+  "domain": "Startups",
+  "tags": [
+   "pitch",
+   "VC",
+   "AI-native startups",
+   "fundraising"
+  ],
+  "price": "Free (application)",
+  "perks": [],
+  "audience": "Early-stage, technical AI-native startup teams",
+  "description": "Third Pitch Days edition: 8 shortlisted early-stage AI-native startups pitch directly to All In Capital.",
+  "confidence": "medium",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "The CXO Compliance Supper Club | Namma Bengaluru",
+  "date": "2026-12-17",
+  "endDate": null,
+  "time": "18:30-20:30",
+  "venue": "Taj MG Road, Mahatma Gandhi Rd",
+  "area": "MG Road",
+  "organizer": "Sprinto, NeenOpal, AWS",
+  "platform": "Luma",
+  "url": "https://luma.com/sprinto-neenopal-cxo-compliance-supper",
+  "domain": "Security",
+  "tags": [
+   "AI governance",
+   "compliance",
+   "SOC 2",
+   "ISO 27001",
+   "CISO"
+  ],
+  "price": "Free (invite-only)",
+  "perks": [
+   "Supper"
+  ],
+  "audience": "Founders, CXOs, CISOs and CTOs at tech/SaaS companies",
+  "description": "Invite-only evening with two short talks and a fireside on governing AI without rebuilding compliance from scratch.",
+  "confidence": "high",
+  "seenOn": [
+   "AllEvents",
+   "Luma"
+  ]
+ },
+ {
+  "title": "Side Quest: Bengaluru's Top Founders & Builders - Reverse Network Meet",
+  "date": "2027-01-08",
+  "endDate": null,
+  "time": "19:00-20:00",
+  "venue": "Loco Lane, Residency Road, Shanthala Nagar",
+  "area": "Residency Road",
+  "organizer": "staaake",
+  "platform": "Eventbrite",
+  "url": "https://www.eventbrite.ch/e/side-quest-bengalurus-top-founders-builders-reverse-network-meet-tickets-2005521093578",
+  "domain": "Startups",
+  "tags": [
+   "founders",
+   "networking",
+   "reverse networking"
+  ],
+  "price": "Not stated",
+  "perks": [],
+  "audience": "Startup founders, builders and investors",
+  "description": "Casual reverse-networking meet for Bengaluru founders and builders with games and conversations, with optional pre-matching on staaake.",
+  "confidence": "high",
+  "seenOn": [
+   "Eventbrite"
+  ]
+ }
+]
