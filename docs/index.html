@@ -494,7 +494,7 @@ function flairsOf(e){
   }).filter(Boolean);
 }
 const flairHTML = (e,max=4) => flairsOf(e).slice(0,max).map(f=>`<span class="fl ${f.listed?"":"inf"}" style="--fb:${f.b}" title="${f.listed?"Stated in the listing":"Mentioned in the description"}">${esc(f.k)}</span>`).join("");
-function toast(msg){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2400)}
+function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2400)}
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast("Link copied")}catch{const el=btn?.closest(".reg,.m-body")?.querySelector(".url");if(el){const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);toast("Selected. Press Ctrl/Cmd+C")}}}
 function gcal(e){
   const d=parseISO(e.date); if(!d) return null; const e2=parseISO(e.endDate)||d; const end=new Date(e2); end.setDate(end.getDate()+1);
@@ -801,10 +801,17 @@ function resetFilters(){ S.q=""; S.when="upcoming"; S.domains.clear(); S.plats.c
 function refreshDisc(){ if(S.view!=="discover"){S.view="discover";go();return;} renderPanel(); renderStage(); }
 
 /* ---------- detail drawer ---------- */
+/* a clean place for Maps: drop "exact address shown to registered guests", unwrap "Bengaluru (Area)" */
+function placeQuery(e){
+  let v=String(e.venue||"").replace(/\s*[–—-]\s*exact address.*$/i,"").replace(/exact address.*$/i,"").trim();
+  const m=v.match(/^(?:bengaluru|bangalore)\s*\(([^)]+)\)$/i); if(m) v=m[1];
+  const a=e.area&&!v.toLowerCase().includes(String(e.area).toLowerCase())?e.area:null;
+  return [v,a,"Bengaluru"].filter(Boolean).join(", ");
+}
 function openDetail(k){
   const e=REG.get(k)||window.__dsReg?.get(k); if(!e) return;
   const u=safeUrl(e.url), cal=gcal(e), dom=domOf(e.domain), d=parseISO(e.date);
-  const maps=e.venue?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+", Bengaluru")}`:null;
+  const maps=e.venue?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQuery(e))}`:null;
   $("#overlay").innerHTML=`<div class="scrim" data-dclose></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(e.title)}" style="${dv(e)}">
     <div class="d-top"><span class="wm">${dom.code}</span><button class="d-close" data-dclose aria-label="Close">✕</button>
       <div class="c-row" style="padding-right:46px;justify-content:flex-start;gap:10px"><span class="c-dom"><span class="dot"></span>${esc(dom.k)}</span>${whenHTML(e)}</div>
