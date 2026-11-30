@@ -439,6 +439,36 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 .recap{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:var(--r);background:var(--accent-soft)}.recap .big{font-size:26px;letter-spacing:-.02em}
 .chip.leave{align-self:flex-start;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .set-row select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-s);padding:7px 9px;align-self:flex-start}
+#appBox{display:flex;flex-direction:column;gap:12px}
+@media (max-width:560px){
+  #appActs,.mine-sec>.actions,.fetch-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #appActs>.btn,.mine-sec>.actions>.btn{justify-content:center;text-align:center;padding-inline:10px}
+}
+.plan{border:1px solid var(--line);border-radius:var(--r);background:var(--sheet);padding:12px 14px;display:flex;flex-direction:column}
+.plan-h{display:flex;align-items:center;gap:8px;padding-bottom:8px}.plan-h .btn{margin-left:auto;padding:6px 12px}
+.stop{all:unset;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0}
+.stop .t{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}.stop .s{display:flex;flex-direction:column;min-width:0}
+.stop .s b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stop .s span{font-size:12.5px;color:var(--ink-2)}
+.leg{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:12.5px;color:var(--ink-3);padding:2px 0}
+.leg i{justify-self:center;width:2px;height:100%;min-height:18px;background:var(--line-2);border-radius:2px}
+.leg.warn{color:var(--warn)}.leg.warn i{background:var(--warn)}
+.notes{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r-s);background:var(--sunk)}
+.notes textarea,.add-row input{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-s);padding:8px 10px;min-width:0;width:100%;box-sizing:border-box}
+.add-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.add-row input:last-of-type:nth-child(3){grid-column:1/-1}.add-row .btn{grid-column:1/-1;justify-content:center}
+.add-row:has(#lUrl){grid-template-columns:minmax(0,1fr) auto}.add-row:has(#lUrl) .btn{grid-column:auto}
+.people{display:flex;flex-direction:column}
+.person{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.person:first-child{border-top:0}.person span{grid-column:1;font-size:12.5px;color:var(--ink-2)}.person a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.person .del{grid-row:1/span 2;grid-column:2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:var(--r);background:var(--accent-soft)}
+.stats b{font-size:24px;letter-spacing:-.02em}.stats span{font-size:12px;color:var(--ink-2)}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+@media (max-width:560px){.bdgs{grid-template-columns:1fr 1fr}}
+.bdg{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:var(--r);border:1px dashed var(--line-2);opacity:.7;font-family:var(--f-sans)}
+.bdg.on{border:1px solid var(--accent);background:var(--accent-soft);opacity:1}
+.bdg .medal{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}.bdg.on .medal{color:var(--accent);font-size:16px}
+.bdg b{font-size:13.5px}.bdg span:last-child{font-size:11.5px;color:var(--ink-2);line-height:1.3}
 /* Library style: big posters in rows */
 [data-skin="library"] .hero{grid-template-columns:1fr;border:0;border-radius:18px;box-shadow:var(--shadow)}
 [data-skin="library"] .hero-l{min-height:210px;background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 55%,var(--sheet)),color-mix(in srgb,var(--dc) 18%,var(--sheet)))}
@@ -571,7 +601,7 @@ function flairsOf(e){
   }).filter(Boolean);
 }
 const flairHTML = (e,max=4) => flairsOf(e).slice(0,max).map(f=>`<span class="fl ${f.listed?"":"inf"}" style="--fb:${f.b}" title="${f.listed?"Stated in the listing":"Mentioned in the description"}">${esc(f.k)}</span>`).join("");
-function toast(msg){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2400)}
+function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2400)}
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast("Link copied")}catch{const el=btn?.closest(".reg,.m-body")?.querySelector(".url");if(el){const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);toast("Selected. Press Ctrl/Cmd+C")}}}
 function gcal(e){
   const d=parseISO(e.date); if(!d) return null; const e2=parseISO(e.endDate)||d; const end=new Date(e2); end.setDate(end.getDate()+1);
@@ -737,11 +767,12 @@ function toggleSave(e){
 function appActions(e){
   const key=mk(e), saved=!!MINE.saved[key], rems=MINE.rem.filter(r=>r.key===key&&new Date(r.at)>Date.now());
   const went=!!MINE.went[key], started=parseISO(e.date)&&dayDiff(parseISO(e.date),today)<=0, cl=saved?clashWith(e):[], off=MINE.offline[key], dist=distLabel(e);
-  return `<div class="actions" id="appActs"><button class="btn ${saved?"":"ghost"}" data-save-ev>${saved?"★ Saved":"☆ Save"}</button>${isPast(e)?"":`<button class="btn ghost" data-remind>Remind me${rems.length?` · ${rems.length}`:""}</button>`}
+  const nn=MINE.notes[key], nCount=nn?(nn.text.trim()?1:0)+nn.people.length+nn.links.length:0;
+  return `<div id="appBox"><div class="actions" id="appActs"><button class="btn ${saved?"":"ghost"}" data-save-ev>${saved?"★ Saved":"☆ Save"}</button>${isPast(e)?"":`<button class="btn ghost" data-remind>Remind me${rems.length?` · ${rems.length}`:""}</button>`}
     ${e.venue?`<button class="btn ghost" data-dir>Directions${dist?` · ${dist}`:""}</button>`:""}<button class="btn ghost" data-ics-one>Calendar file</button><button class="btn ghost" data-share-card>Share as image</button>
-    ${started?`<button class="btn ${went?"":"ghost"}" data-went>${went?"✓ I went":"I went"}</button>`:""}</div>
+    ${started?`<button class="btn ${went?"":"ghost"}" data-went>${went?"✓ I went":"I went"}</button>`:""}<button class="btn ghost" data-notes>Notes${nCount?` · ${nCount}`:""}</button></div>
     ${cl.length?`<div class="note clash">Clashes with ${cl.map(x=>`<b>${esc(x.title)}</b>${startAt(x)?` (${timeLabel(startAt(x))})`:""}`).join(", ")}</div>`:""}
-    ${off?`<details class="offpage"><summary>Saved page text · works offline</summary><p>${esc(off.text)}</p></details>`:""}<div id="remPick" hidden></div>`;
+    ${off?`<details class="offpage"><summary>Saved page text · works offline</summary><p>${esc(off.text)}</p></details>`:""}<div id="remPick" hidden></div><div id="notesWrap" hidden></div></div>`;
 }
 function remPicker(e){
   const key=mk(e), rems=MINE.rem.filter(r=>r.key===key&&new Date(r.at)>Date.now()).sort((a,b)=>a.at.localeCompare(b.at));
@@ -754,9 +785,11 @@ function remPicker(e){
 }
 let drawerEv=null;
 function refreshMineUI(e){
-  if(e&&$("#appActs")&&drawerEv&&mk(drawerEv)===mk(e)){
-    const open=!$("#remPick").hidden; $("#appActs").outerHTML=appActions(e).replace(/<div id="remPick" hidden><\/div>$/,"");
-    if(open){ $("#remPick").innerHTML=remPicker(e); }
+  if(e&&$("#appBox")&&drawerEv&&mk(drawerEv)===mk(e)){
+    const remOpen=!$("#remPick").hidden, notesOpen=!$("#notesWrap").hidden;
+    $("#appBox").outerHTML=appActions(e);
+    if(remOpen){ $("#remPick").hidden=false; $("#remPick").innerHTML=remPicker(e); }
+    if(notesOpen){ $("#notesWrap").hidden=false; $("#notesWrap").innerHTML=notesEditor(e); }
   }
   renderChrome(); if(S.view==="mine") render();
 }
@@ -772,12 +805,17 @@ function viewMine(){
       ${rems.length?rems.map(r=>{ const e=findEv(r.key); if(e) REG.set(keyOf(e),e);
         return `<div class="rem"><span class="t">${esc(fmtAt(new Date(r.at)))}</span><button class="ev" ${e?`data-open="${esc(keyOf(e))}"`:""}><b>${esc(r.title)}</b><span>${esc(r.label)}${e?` · ${esc(fmtDate(e))}`:""}</span></button><button class="del" data-rem-del="${r.id}" aria-label="Delete reminder">✕</button></div>`; }).join("")
         :emptyState("No reminders yet. Open an event and tap <b>Remind me</b>.")}</section>
+    ${dayPlans().length?`<section class="mine-sec">${secHead("Day plans",null,null,dayPlans().length)}${dayPlans().map(planCard).join("")}</section>`:""}
     ${clashes().length?`<section class="mine-sec">${secHead("Clashes",null,null,clashes().length)}${clashes().map(([a,b])=>{ const da=distOf(a), db=distOf(b), near=da!=null&&db!=null&&Math.abs(da-db)>=2?(da<db?a:b):null;
       return `<div class="note clash"><b>${esc(a.title)}</b> (${timeLabel(startAt(a))}) and <b>${esc(b.title)}</b> (${timeLabel(startAt(b))}) overlap on ${esc(dayLabel(parseISO(a.date)))}.${near?` <b>${esc(near.title)}</b> is closer to you.`:""}</div>`; }).join("")}</section>`:""}
     <section class="mine-sec">${secHead("Saved",null,null,up.length)}
       ${up.length?results(up):emptyState("Nothing saved yet. Open an event and tap <b>☆ Save</b>.")}
       ${up.length?`<div class="actions"><button class="btn ghost" data-ics-saved>Add saved events to calendar</button><button class="btn ghost" data-copy-sub>Copy calendar subscribe link</button></div><p class="sub" style="font-size:12.5px">The subscribe link keeps every Bengaluru tech event in your calendar and updates itself. In Google Calendar: Other calendars, then From URL.</p>`:""}
       ${past.length?`<button class="btn ghost" style="align-self:flex-start" data-clear-past>Clear ${past.length} past event${past.length>1?"s":""}</button>`:""}</section>
+    <section class="mine-sec">${secHead("Streaks and badges")}${badgesHTML()}</section>
+    ${Object.keys(MINE.notes).some(hasNote)?`<section class="mine-sec">${secHead("Notes",null,null,Object.keys(MINE.notes).filter(hasNote).length)}
+      <div class="list">${Object.keys(MINE.notes).filter(hasNote).map(k=>findEv(k)).filter(Boolean).map(li).join("")}</div>
+      <div class="actions"><button class="btn ghost" data-export-notes>Export notes (.md)</button><button class="btn ghost" data-export-contacts>Export contacts (.csv)</button></div></section>`:""}
     ${Object.keys(MINE.went).length?`<section class="mine-sec">${secHead("Events you went to",null,null,Object.keys(MINE.went).length)}${yearRecap()}<div class="list">${Object.values(MINE.went).sort((a,b)=>byDate(b,a)).slice(0,20).map(li).join("")}</div></section>`:""}
     <section class="mine-sec">${secHead("Notifications")}
       <div class="prefs">
@@ -1226,7 +1264,14 @@ async function useMyLocation(){
     MINE.prefs.home={name,lat:me[0],lng:me[1]}; saveMine(); toast(`Near ${name}`); render();
   }catch{ toast("Couldn't get your location. Pick your area instead."); }
 }
-const directionsUrl = e => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([e.venue,e.area,"Bengaluru"].filter(Boolean).join(", "))}`;
+/* a clean place for Maps: drop "exact address shown to registered guests", unwrap "Bengaluru (Area)" */
+function placeQuery(e){
+  let v=String(e.venue||"").replace(/\s*[–—-]\s*exact address.*$/i,"").replace(/exact address.*$/i,"").trim();
+  const m=v.match(/^(?:bengaluru|bangalore)\s*\(([^)]+)\)$/i); if(m) v=m[1];
+  const a=e.area&&!v.toLowerCase().includes(String(e.area).toLowerCase())?e.area:null;
+  return [v,a,"Bengaluru"].filter(Boolean).join(", ");
+}
+const directionsUrl = e => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeQuery(e))}`;
 /* end time from "6:00 PM - 9:00 PM" / "10:00-13:00"; otherwise start + 2 h */
 function endAt(e){
   const s=startAt(e); if(!s) return null; const t=String(e.time||""), parts=t.split(/\s*[-–—]\s*|\s+to\s+/i);
@@ -1339,7 +1384,8 @@ if(APP){
     const t=ev.target, e=drawerEv;
     const qk=t.closest("[data-quick]"); if(qk){ const k=qk.dataset.quick, v=qk.dataset.v;
       if(k==="flair") S.flairs.has(v)?S.flairs.delete(v):S.flairs.add(v); else S[k]=!S[k]; refreshDisc(); return; }
-    if(t.closest("[data-went]")&&e){ const k=mk(e); if(MINE.went[k]) delete MINE.went[k]; else { MINE.went[k]={...snap(e),wentAt:new Date().toISOString()}; learn(e,2); } saveMine(); refreshMineUI(e); toast(MINE.went[k]?"Marked as attended":"Removed from your log"); return; }
+    if(t.closest("[data-went]")&&e){ const k=mk(e), before=earned(); if(MINE.went[k]) delete MINE.went[k]; else { MINE.went[k]={...snap(e),wentAt:new Date().toISOString()}; learn(e,2); } saveMine(); refreshMineUI(e);
+      const fresh=BADGES.filter(b=>earned().has(b[0])&&!before.has(b[0])); toast(fresh.length?`Badge unlocked: ${fresh.map(b=>b[1]).join(", ")}`:MINE.went[k]?"Marked as attended":"Removed from your log"); return; }
     if(t.closest("[data-share-card]")&&e){ toast("Making the image…"); shareCard(e); return; }
     if(t.closest("[data-dir]")&&e){ PLUG.Browser?.open({url:directionsUrl(e)}); return; }
     if(t.closest("[data-ics-saved]")){ const L=Object.entries(MINE.saved).map(([k,v])=>EVENTS.find(x=>mk(x)===k)||v).filter(x=>!isPast(x)).sort(byDate);
@@ -1355,6 +1401,109 @@ if(APP){
     else if(t.id==="travelSel"){ MINE.prefs.travel=+t.value; saveMine(); } });
 }
 if(APP) SORTS.push(["near","Nearest first",(a,b)=>(distOf(a)??999)-(distOf(b)??999)||byDate(a,b)]);
+/* ---------- app: day plans (commute), notes and people, streaks and badges ---------- */
+MINE.notes ||= {};
+/* day plans: same-day saved events in time order, with travel between them */
+const placeOf = e => coordOf(e)?.[2] || e.area || e.venue || "Venue TBC";
+const legMins = (a,b) => { const x=coordOf(a), y=coordOf(b); return x&&y?Math.max(10,Math.round(km(x,y)*4+10)):null; };
+function dayPlans(){
+  const by={};
+  for(const [k,v] of Object.entries(MINE.saved)){ const e=EVENTS.find(x=>mk(x)===k)||v; if(isPast(e)||!startAt(e)) continue; (by[e.date]??=[]).push(e); }
+  return Object.entries(by).filter(([,L])=>L.length>1).sort(([a],[b])=>a.localeCompare(b)).map(([d,L])=>[d,L.sort((a,b)=>startAt(a)-startAt(b))]);
+}
+function routeUrl(L){
+  const q=placeQuery, h=MINE.prefs.home;
+  const origin=h?`${h.lat},${h.lng}`:q(L[0]), stops=h?L:L.slice(1);
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(q(stops[stops.length-1]))}`+
+    (stops.length>1?`&waypoints=${encodeURIComponent(stops.slice(0,-1).map(q).join("|"))}`:"");
+}
+function planCard([d,L]){
+  let h=`<div class="plan"><div class="plan-h"><b>${esc(dayLabel(parseISO(d)))}</b><span class="sub">${L.length} events</span><button class="btn ghost" data-route="${esc(d)}">Open route</button></div>`;
+  L.forEach((e,i)=>{
+    if(i){ const p=L[i-1], m=legMins(p,e), gap=Math.round((startAt(e)-endAt(p))/6e4);
+      const tight=m!=null&&gap<m, over=gap<0;
+      h+=`<div class="leg ${over||tight?"warn":""}"><i></i><span>${m!=null?`About ${m} min to ${esc(placeOf(e))}`:`Travel time to ${esc(placeOf(e))} unknown`}${over?` · these overlap`:tight?` · only ${gap} min between them`:gap>=0?` · ${gap>=60?Math.floor(gap/60)+" h "+(gap%60?gap%60+" min":""):gap+" min"} free`:""}</span></div>`; }
+    REG.set(keyOf(e),e);
+    h+=`<button class="stop" data-open="${esc(keyOf(e))}"><span class="t">${timeLabel(startAt(e))}</span><span class="s"><b>${esc(e.title)}</b><span>${esc(placeOf(e))}</span></span></button>`;
+  });
+  return h+`</div>`;
+}
+/* notes and people per event */
+const noteOf = k => MINE.notes[k] ||= {text:"",people:[],links:[]};
+const hasNote = k => { const n=MINE.notes[k]; return !!n&&(n.text.trim()||n.people.length||n.links.length); };
+function notesEditor(e){
+  const n=noteOf(mk(e));
+  return `<div class="notes" id="notesBox"><label class="lbl" for="noteText">Notes</label>
+    <textarea id="noteText" rows="4" placeholder="What you learned, follow-ups, ideas">${esc(n.text)}</textarea>
+    <span class="lbl">People you met</span>
+    <div class="people">${n.people.map((p,i)=>`<div class="person"><b>${esc(p.name)}</b><span>${esc([p.org,p.link].filter(Boolean).join(" · "))}</span><button class="del" data-del-person="${i}" aria-label="Remove ${esc(p.name)}">✕</button></div>`).join("")}</div>
+    <div class="add-row"><input id="pName" placeholder="Name" autocomplete="off"><input id="pOrg" placeholder="Company or role" autocomplete="off"><input id="pLink" placeholder="LinkedIn, X or email" autocapitalize="off" autocomplete="off"><button class="btn ghost" data-add-person>Add person</button></div>
+    <span class="lbl">Links</span>
+    <div class="people">${n.links.map((l,i)=>`<div class="person"><a href="${esc(safeUrl(l)||"#")}" target="_blank" rel="noopener">${esc(l)}</a><button class="del" data-del-link="${i}" aria-label="Remove link">✕</button></div>`).join("")}</div>
+    <div class="add-row"><input id="lUrl" placeholder="Slides, repo, article…" autocapitalize="off" autocomplete="off"><button class="btn ghost" data-add-link>Add link</button></div></div>`;
+}
+function notesMarkdown(){
+  const out=["# Event notes","",`Exported ${fmtDate({date:iso(today)})} from Namma Tech Events`,""];
+  for(const [k,n] of Object.entries(MINE.notes)){ if(!hasNote(k)) continue; const e=findEv(k)||{title:k,date:""};
+    out.push(`## ${e.title}`,`${e.date?fmtDate(e):""}${e.venue?` · ${e.venue}`:""}${e.url?`\n${e.url}`:""}`,"");
+    if(n.text.trim()) out.push(n.text.trim(),"");
+    if(n.people.length){ out.push("**People**"); for(const p of n.people) out.push(`- ${p.name}${p.org?` (${p.org})`:""}${p.link?` · ${p.link}`:""}`); out.push(""); }
+    if(n.links.length){ out.push("**Links**"); for(const l of n.links) out.push(`- ${l}`); out.push(""); } }
+  return out.join("\n");
+}
+function contactsCSV(){
+  const q=s=>`"${String(s??"").replace(/"/g,'""')}"`, rows=[["Name","Company or role","Link","Met at","Date"].map(q).join(",")];
+  for(const [k,n] of Object.entries(MINE.notes)){ const e=findEv(k)||{title:k,date:""}; for(const p of n.people) rows.push([p.name,p.org,p.link,e.title,e.date].map(q).join(",")); }
+  return rows.join("\r\n");
+}
+/* streaks and badges, from the "I went" log */
+const wentList = () => Object.values(MINE.went).filter(e=>parseISO(e.date)).sort(byDate);
+const weekKey = d => { const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return iso(x); };
+function weekStreak(){
+  const weeks=new Set(wentList().map(e=>weekKey(parseISO(e.date)))); if(!weeks.size) return 0;
+  let w=new Date(weekKey(today)); if(!weeks.has(iso(w))) w.setDate(w.getDate()-7);
+  let n=0; while(weeks.has(iso(w))){ n++; w.setDate(w.getDate()-7); } return n;
+}
+const flairCount = k => wentList().filter(e=>flairsOf(e).some(f=>f.k===k)).length;
+const BADGES = [
+  ["first","First event","Mark your first event as attended",()=>[wentList().length,1]],
+  ["five","Regular","Attend 5 events",()=>[wentList().length,5]],
+  ["ten","Fixture","Attend 10 events",()=>[wentList().length,10]],
+  ["twentyfive","Community pillar","Attend 25 events",()=>[wentList().length,25]],
+  ["hack","First hackathon","Attend a hackathon",()=>[flairCount("Hackathon"),1]],
+  ["hands","Workshop warrior","Attend 3 hands-on workshops",()=>[flairCount("Hands-on"),3]],
+  ["explorer","Explorer","Attend events in 3 domains",()=>[new Set(wentList().map(e=>e.domain)).size,3]],
+  ["hopper","Venue hopper","Attend events at 5 venues",()=>[new Set(wentList().map(e=>e.venue).filter(Boolean)).size,5]],
+  ["weekend","Weekend warrior","Attend 3 weekend events",()=>[wentList().filter(isWeekend).length,3]],
+  ["night","Night owl","Attend 3 events starting at 6 pm or later",()=>[wentList().filter(e=>startAt(e)?.getHours()>=18).length,3]],
+  ["early","Early bird","Attend an event starting before 9 am",()=>[wentList().filter(e=>{const s=startAt(e);return s&&s.getHours()<9;}).length,1]],
+  ["streak","On a roll","Go to events 4 weeks in a row",()=>[weekStreak(),4]]
+];
+const earned = () => new Set(BADGES.filter(b=>{ const [n,t]=b[3](); return n>=t; }).map(b=>b[0]));
+function badgesHTML(){
+  const thisMonth=wentList().filter(e=>e.date.slice(0,7)===iso(today).slice(0,7)).length, streak=weekStreak(), got=earned();
+  return `<div class="stats"><div><b>${thisMonth}</b><span>this month</span></div><div><b>${streak}</b><span>week streak</span></div><div><b>${got.size}/${BADGES.length}</b><span>badges</span></div></div>
+    <div class="bdgs">${BADGES.map(([id,name,desc,fn])=>{ const [n,t]=fn(), ok=n>=t;
+      return `<div class="bdg ${ok?"on":""}" title="${esc(desc)}"><span class="medal">${ok?"★":Math.min(n,t)+"/"+t}</span><b>${esc(name)}</b><span>${esc(desc)}</span></div>`; }).join("")}</div>`;
+}
+if(APP){
+  let noteTimer=null;
+  document.addEventListener("input",ev=>{ if(ev.target.id!=="noteText"||!drawerEv) return; const n=noteOf(mk(drawerEv)); n.text=ev.target.value;
+    clearTimeout(noteTimer); noteTimer=setTimeout(()=>{ n.updated=new Date().toISOString(); saveMine(); },400); });
+  document.addEventListener("click",ev=>{
+    const t=ev.target, e=drawerEv;
+    const rt=t.closest("[data-route]"); if(rt){ const p=dayPlans().find(([d])=>d===rt.dataset.route); if(p) PLUG.Browser?.open({url:routeUrl(p[1])}); return; }
+    if(t.closest("[data-notes]")&&e){ const box=$("#notesWrap"); box.hidden=!box.hidden; if(!box.hidden){ box.innerHTML=notesEditor(e); $("#noteText").focus(); } return; }
+    if(t.closest("[data-add-person]")&&e){ const name=$("#pName").value.trim(); if(!name){ toast("Add a name"); return; }
+      noteOf(mk(e)).people.push({name,org:$("#pOrg").value.trim(),link:$("#pLink").value.trim()}); saveMine(); $("#notesWrap").innerHTML=notesEditor(e); $("#pName").focus(); return; }
+    const dp=t.closest("[data-del-person]"); if(dp&&e){ noteOf(mk(e)).people.splice(+dp.dataset.delPerson,1); saveMine(); $("#notesWrap").innerHTML=notesEditor(e); return; }
+    if(t.closest("[data-add-link]")&&e){ let u=$("#lUrl").value.trim(); if(!u) return; if(!/^https?:\/\//i.test(u)) u="https://"+u;
+      noteOf(mk(e)).links.push(u); saveMine(); $("#notesWrap").innerHTML=notesEditor(e); return; }
+    const dl=t.closest("[data-del-link]"); if(dl&&e){ noteOf(mk(e)).links.splice(+dl.dataset.delLink,1); saveMine(); $("#notesWrap").innerHTML=notesEditor(e); return; }
+    if(t.closest("[data-export-notes]")){ shareFile("namma-tech-notes.md",notesMarkdown(),"text/markdown"); return; }
+    if(t.closest("[data-export-contacts]")){ shareFile("namma-tech-contacts.csv",contactsCSV(),"text/csv"); return; }
+  });
+}
 const VIEWS = [["discover","Discover",I.disc],["calendar","Calendar",I.cal],["search",HOSTED?"Deep Search":"Find event",I.radar],["saved","Saved",I.star],["mine","My events",I.star]]
   .filter(v=>v[0]==="saved"?HOSTED:v[0]==="mine"?APP:true);
 
@@ -1594,7 +1743,7 @@ function refreshDisc(){ if(S.view!=="discover"){S.view="discover";go();return;} 
 function openDetail(k){
   const e=REG.get(k)||window.__dsReg?.get(k); if(!e) return; drawerEv=e; learn(e,1);
   const u=safeUrl(e.url), cal=gcal(e), dom=domOf(e.domain), d=parseISO(e.date);
-  const maps=e.venue?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+", Bengaluru")}`:null;
+  const maps=e.venue?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQuery(e))}`:null;
   $("#overlay").innerHTML=`<div class="scrim" data-dclose></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(e.title)}" style="${dv(e)}">
     <div class="d-top"><span class="wm">${dom.code}</span><button class="d-close" data-dclose aria-label="Close">✕</button>
       <div class="c-row" style="padding-right:46px;justify-content:flex-start;gap:10px"><span class="c-dom"><span class="dot"></span>${esc(dom.k)}</span>${whenHTML(e)}</div>

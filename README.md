@@ -88,6 +88,9 @@ What the app adds:
 - **For you:** a row ranked by the domains and tags of events you open, save and attend.
 - **Share as image:** a 1080×1350 card with a QR code to the registration page. The QR encoder is bundled so it works offline.
 - **Offline:** a text copy of each saved event's page is kept, and a banner shows when you're offline.
+- **Day plans:** a day with two or more saved events becomes a timed route, with travel estimates between stops and a warning when a gap is too tight. One tap opens the whole route in Google Maps.
+- **Notes and people:** keep notes, the people you met (name, company, link) and links for each event. Export them as Markdown, and the contacts as CSV.
+- **Streaks and badges:** events this month, a weekly streak and 12 badges (First event, First hackathon, Explorer, Night owl, On a roll…), built from your "I went" log.
 - **Home-screen widget (Android):** shows your next four events, with saved ones first. It refreshes when the app updates its data and every 30 minutes.
   - Everything runs on the phone. Keys are stored only on the device and sent only to the chosen provider. Calls go through Capacitor's native HTTP, so browser cross-site (CORS) blocks don't apply.
 - **Status bar** colours that follow day and night mode.
