@@ -1,0 +1,27 @@
+{
+  "name": "namma-tech-events",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Namma Tech Events: Bengaluru tech events as an iOS and Android app (Capacitor)",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 -I data/build_site.py",
+    "sync": "npm run build && cap sync",
+    "ios": "npm run sync && cap open ios",
+    "android": "npm run sync && cap open android",
+    "assets": "capacitor-assets generate --ios --android --iconBackgroundColor '#e04a2f' --iconBackgroundColorDark '#e04a2f' --splashBackgroundColor '#f5f5f2' --splashBackgroundColorDark '#111111'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3"
+  }
+}

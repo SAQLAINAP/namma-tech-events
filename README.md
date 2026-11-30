@@ -59,3 +59,33 @@ python3 -m http.server -d docs 8000
 ```
 
 No dependencies beyond Python 3.
+
+## Mobile app (branch `capacitor-app`)
+
+The same app runs as a native iOS and Android app through [Capacitor](https://capacitorjs.com). The native projects are in `ios/` and `android/`, and `docs/` is the web content.
+
+What the app adds:
+
+- **Live data:** at launch it loads `events.json` from the website, so the app picks up every refresh without a new build. It keeps the last copy for offline use.
+- **Links:** registration, map and calendar links open in an in-app browser sheet.
+- **Native share sheet** on every event.
+- **Status bar** colours that follow day and night mode.
+- **Icons and splash screens**, generated from `site-assets/make-app-assets.js`.
+
+### Build
+
+```bash
+npm install
+npm run sync      # rebuild docs/ and copy it into both native projects
+npm run ios       # opens Xcode (needs Xcode 26+; iOS uses Swift Package Manager, no CocoaPods)
+npm run android   # opens Android Studio (needs JDK 21 and the Android SDK)
+```
+
+To change the icon, edit `site-assets/make-app-assets.js`, then run `node site-assets/make-app-assets.js && npm run assets`.
+
+Every push to `capacitor-app` builds both apps in GitHub Actions:
+
+- **Android:** a debug APK you can install on a phone. Download it from Actions → run → Artifacts → `namma-tech-events-android`.
+- **iOS:** an unsigned simulator build, which proves the project compiles.
+
+Putting the iOS app on a phone or in the App Store needs an Apple developer account and signing in Xcode.

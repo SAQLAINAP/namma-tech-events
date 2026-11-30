@@ -75,6 +75,11 @@ json.dump({
     ],
 }, open(os.path.join(OUT, "manifest.webmanifest"), "w"), indent=2)
 
+# live data feed: the mobile app loads this at launch so it stays current without a new build
+sources = json.loads(re.search(r"/\*SOURCES\*/(.*?)/\*ENDSOURCES\*/", src, re.S).group(1).replace("<\\/", "</"))
+json.dump({"updated": date.today().isoformat(), "events": events, "sources": sources},
+          open(os.path.join(OUT, "events.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 open(os.path.join(OUT, "sitemap.xml"), "w").write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
