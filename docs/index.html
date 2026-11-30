@@ -408,6 +408,13 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 .run .found{display:flex;flex-direction:column}.run .ev{all:unset;cursor:pointer;display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--line)}.run .ev span{font-size:12.5px;color:var(--ink-2)}
 @media (max-width:520px){html[data-skin] .top .theme{display:none}}
 @media (max-width:560px){.skins{grid-template-columns:1fr 1fr 1fr}.fetch-btns{grid-template-columns:1fr}.slot-g{grid-template-columns:1fr}}
+.quick{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:-12px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.quick .chip{flex:none}
+.note.clash{border-left:3px solid var(--warn)}
+.offpage summary{cursor:pointer;font-size:13px;color:var(--ink-2)}.offpage p{font-size:13px;color:var(--ink-2);margin-top:8px;max-height:220px;overflow:auto}
+.offline{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--bg);font-size:12.5px;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 6px}
+.recap{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:var(--r);background:var(--accent-soft)}.recap .big{font-size:26px;letter-spacing:-.02em}
+.chip.leave{align-self:flex-start;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.set-row select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-s);padding:7px 9px;align-self:flex-start}
 /* Library style: big posters in rows */
 [data-skin="library"] .hero{grid-template-columns:1fr;border:0;border-radius:18px;box-shadow:var(--shadow)}
 [data-skin="library"] .hero-l{min-height:210px;background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 55%,var(--sheet)),color-mix(in srgb,var(--dc) 18%,var(--sheet)))}
@@ -584,6 +591,8 @@ function passes(e,skip={}){
   if(!skip.domain&&S.domains.size&&!S.domains.has(e.domain)) return false;
   if(!skip.plat&&S.plats.size&&!S.plats.has(e.platform||"Other")) return false;
   if(S.verified&&e.confidence!=="high") return false;
+  if(S.weekend&&!isWeekend(e)) return false;
+  if(S.near){ const d=distOf(e); if(d==null||d>8) return false; }
   if(S.flairs.size){ const f=new Set(flairsOf(e).map(x=>x.k)); for(const k of S.flairs) if(!f.has(k)) return false; }
   if(S.sub&&!(e.tags||[]).includes(S.sub)) return false;
   const q=S.q.trim().toLowerCase();
@@ -604,7 +613,7 @@ if(!SORTS.some(s=>s[0]===S.sort)) S.sort="date";
 function filtered(list=allEvents(),skip){
   return list.filter(e=>passes(e,skip)).sort(SORTS.find(s=>s[0]===S.sort)[2]);
 }
-const isFiltering = () => !!(S.q.trim()||S.domains.size||S.plats.size||S.flairs.size||S.verified||S.when!=="upcoming");
+const isFiltering = () => !!(S.q.trim()||S.domains.size||S.plats.size||S.flairs.size||S.verified||S.weekend||S.near||S.when!=="upcoming");
 const filterCount = () => S.domains.size+S.plats.size+S.flairs.size+(S.verified?1:0)+(S.when!=="upcoming"?1:0);
 
 /* ---------- icons ---------- */
@@ -679,12 +688,12 @@ async function notifReady(){
   }catch{ return false; }
 }
 const notif = (id,title,body,when,extra,channelId) => ({id,title,body,schedule:{at:when,allowWhileIdle:true},extra,channelId,smallIcon:"ic_stat_event",iconColor:"#e04a2f"});
-async function addReminder(e,when,label){
+async function addReminder(e,when,label,extra={}){
   if(!(when>Date.now())){ toast("Pick a time in the future"); return; }
   if(!await notifReady()) return;
   const key=mk(e), id=nid(key+"@"+when.toISOString());
   const where=[e.time,e.venue].filter(Boolean).join(" · ");
-  try{ await LN().schedule({notifications:[notif(id,e.title,`${label} · ${fmtDate(e)}${where?" · "+where:""}`,when,{key},"reminders")]}); }
+  try{ await LN().schedule({notifications:[notif(id,e.title,`${label} · ${fmtDate(e)}${where?" · "+where:""}`,when,{key,...extra},"reminders")]}); }
   catch(err){ toast("Couldn't set the reminder"); return; }
   MINE.rem=MINE.rem.filter(r=>r.id!==id).concat({id,key,title:e.title,at:when.toISOString(),label});
   if(!MINE.saved[key]) MINE.saved[key]=snap(e);
@@ -698,17 +707,23 @@ const snap = e => ({title:e.title,date:e.date,endDate:e.endDate,time:e.time,venu
 function toggleSave(e){
   const key=mk(e);
   if(MINE.saved[key]){ delete MINE.saved[key]; for(const r of MINE.rem.filter(r=>r.key===key)) delReminder(r.id); toast("Removed from My events"); }
-  else { MINE.saved[key]=snap(e); toast("Saved to My events"); }
-  saveMine(); refreshMineUI(e);
+  else { MINE.saved[key]=snap(e); learn(e,3); cacheOffline(e); const c=clashWith(e); toast(c.length?`Saved · clashes with ${c[0].title.slice(0,40)}`:"Saved to My events"); }
+  saveMine(); refreshMineUI(e); writeWidget();
 }
 function appActions(e){
   const key=mk(e), saved=!!MINE.saved[key], rems=MINE.rem.filter(r=>r.key===key&&new Date(r.at)>Date.now());
-  return `<div class="actions" id="appActs"><button class="btn ${saved?"":"ghost"}" data-save-ev>${saved?"★ Saved":"☆ Save"}</button>${isPast(e)?"":`<button class="btn ghost" data-remind>Remind me${rems.length?` · ${rems.length}`:""}</button>`}</div><div id="remPick" hidden></div>`;
+  const went=!!MINE.went[key], started=parseISO(e.date)&&dayDiff(parseISO(e.date),today)<=0, cl=saved?clashWith(e):[], off=MINE.offline[key], dist=distLabel(e);
+  return `<div class="actions" id="appActs"><button class="btn ${saved?"":"ghost"}" data-save-ev>${saved?"★ Saved":"☆ Save"}</button>${isPast(e)?"":`<button class="btn ghost" data-remind>Remind me${rems.length?` · ${rems.length}`:""}</button>`}
+    ${e.venue?`<button class="btn ghost" data-dir>Directions${dist?` · ${dist}`:""}</button>`:""}<button class="btn ghost" data-ics-one>Calendar file</button><button class="btn ghost" data-share-card>Share as image</button>
+    ${started?`<button class="btn ${went?"":"ghost"}" data-went>${went?"✓ I went":"I went"}</button>`:""}</div>
+    ${cl.length?`<div class="note clash">Clashes with ${cl.map(x=>`<b>${esc(x.title)}</b>${startAt(x)?` (${timeLabel(startAt(x))})`:""}`).join(", ")}</div>`:""}
+    ${off?`<details class="offpage"><summary>Saved page text · works offline</summary><p>${esc(off.text)}</p></details>`:""}<div id="remPick" hidden></div>`;
 }
 function remPicker(e){
   const key=mk(e), rems=MINE.rem.filter(r=>r.key===key&&new Date(r.at)>Date.now()).sort((a,b)=>a.at.localeCompare(b.at));
   const def=presets(e)[0]?.[1]||new Date(Date.now()+36e5), loc=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
   return `<div class="rem-pick"><span class="lbl">Remind me</span>
+    ${startAt(e)&&startAt(e)>Date.now()?`<button class="chip leave" data-leave>Leave-by alert · about ${travelMins(e)} min away</button>`:""}
     <div class="chips">${presets(e).map(([l,d])=>`<button class="chip" data-rem-at="${d.toISOString()}" data-rem-label="${esc(l)}">${esc(l)}</button>`).join("")||`<span class="sub">Pick a time below.</span>`}</div>
     <div class="row"><input type="datetime-local" id="remCustom" value="${loc(def)}" min="${loc(new Date())}" aria-label="Custom reminder time"><button class="btn ghost" data-rem-custom>Set custom</button></div>
     ${rems.length?`<div>${rems.map(r=>`<div class="rem"><span class="t">${esc(fmtAt(new Date(r.at)))}</span><span class="sub">${esc(r.label)}</span><button class="del" data-rem-del="${r.id}" aria-label="Delete reminder">✕</button></div>`).join("")}</div>`:""}</div>`;
@@ -733,9 +748,13 @@ function viewMine(){
       ${rems.length?rems.map(r=>{ const e=findEv(r.key); if(e) REG.set(keyOf(e),e);
         return `<div class="rem"><span class="t">${esc(fmtAt(new Date(r.at)))}</span><button class="ev" ${e?`data-open="${esc(keyOf(e))}"`:""}><b>${esc(r.title)}</b><span>${esc(r.label)}${e?` · ${esc(fmtDate(e))}`:""}</span></button><button class="del" data-rem-del="${r.id}" aria-label="Delete reminder">✕</button></div>`; }).join("")
         :emptyState("No reminders yet. Open an event and tap <b>Remind me</b>.")}</section>
+    ${clashes().length?`<section class="mine-sec">${secHead("Clashes",null,null,clashes().length)}${clashes().map(([a,b])=>{ const da=distOf(a), db=distOf(b), near=da!=null&&db!=null&&Math.abs(da-db)>=2?(da<db?a:b):null;
+      return `<div class="note clash"><b>${esc(a.title)}</b> (${timeLabel(startAt(a))}) and <b>${esc(b.title)}</b> (${timeLabel(startAt(b))}) overlap on ${esc(dayLabel(parseISO(a.date)))}.${near?` <b>${esc(near.title)}</b> is closer to you.`:""}</div>`; }).join("")}</section>`:""}
     <section class="mine-sec">${secHead("Saved",null,null,up.length)}
       ${up.length?results(up):emptyState("Nothing saved yet. Open an event and tap <b>☆ Save</b>.")}
+      ${up.length?`<div class="actions"><button class="btn ghost" data-ics-saved>Add saved events to calendar</button><button class="btn ghost" data-copy-sub>Copy calendar subscribe link</button></div><p class="sub" style="font-size:12.5px">The subscribe link keeps every Bengaluru tech event in your calendar and updates itself. In Google Calendar: Other calendars, then From URL.</p>`:""}
       ${past.length?`<button class="btn ghost" style="align-self:flex-start" data-clear-past>Clear ${past.length} past event${past.length>1?"s":""}</button>`:""}</section>
+    ${Object.keys(MINE.went).length?`<section class="mine-sec">${secHead("Events you went to",null,null,Object.keys(MINE.went).length)}${yearRecap()}<div class="list">${Object.values(MINE.went).sort((a,b)=>byDate(b,a)).slice(0,20).map(li).join("")}</div></section>`:""}
     <section class="mine-sec">${secHead("Notifications")}
       <div class="prefs">
         <label class="sw-row"><span>New-event alerts<br><span class="sub" style="font-weight:400;font-size:12.5px">When the app finds new events in the domains you follow</span></span><input type="checkbox" class="toggle" data-pref="alerts" ${P.alerts.on?"checked":""}></label>
@@ -786,11 +805,11 @@ async function appSetup(){
   }catch{}
   ln.addListener?.("localNotificationActionPerformed",a=>{
     const x=a?.notification?.extra||{};
-    if(x.key){ const e=findEv(x.key); if(e){ REG.set(keyOf(e),e); openDetail(keyOf(e)); } }
+    if(x.key){ const e=findEv(x.key); if(e){ REG.set(keyOf(e),e); openDetail(keyOf(e)); } if(x.maps) PLUG.Browser?.open({url:x.maps}); }
     else if(x.when){ S.when=x.when; S.view="discover"; go(); }
   });
 }
-async function afterData(){ await checkNewEvents(); await scheduleDigests(); }
+async function afterData(){ await checkNewEvents(); await scheduleDigests(); await writeWidget(); }
 if(APP){
   document.addEventListener("click",async ev=>{
     const t=ev.target, e=drawerEv;
@@ -1083,6 +1102,11 @@ function viewSettings(){
         <div class="set-row"><span class="lbl">Font</span><div class="chips">${Object.entries(FONTS).map(([k,[l]])=>`<button class="chip" data-font="${k}" aria-pressed="${U.font===k}" style="font-family:${k==="system"?"system-ui":`'${l}',system-ui,sans-serif`}">${esc(l)}</button>`).join("")}</div></div>
         <div class="set-row"><span class="lbl">Day and night</span><div class="chips">${[["light","Day"],["auto","Match phone"],["dark","Night"]].map(([k,l])=>`<button class="chip" data-theme-set="${k}" aria-pressed="${store.get("nte:theme","auto")===k}">${l}</button>`).join("")}</div></div>
       </div></section>
+    <section class="mine-sec">${secHead("Where you are")}
+      <div class="prefs"><div class="set-row"><span class="lbl">Home area</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select id="homeSel"><option value="">Not set</option>${Object.keys(PLACES).sort().map(k=>opt(k,MINE.prefs.home?.name,k)).join("")}</select><button class="btn ghost" data-locate>Use my location</button></div>
+        <span class="sub" style="font-size:12.5px">Used for distances, the Nearest sort, Near me and leave-by alerts. Your location stays on this phone.</span></div>
+        <div class="set-row"><span class="lbl">Usual travel time</span><select id="travelSel">${[15,30,45,60,90].map(m=>opt(String(m),String(MINE.prefs.travel),m+" min")).join("")}</select><span class="sub" style="font-size:12.5px">Used for leave-by alerts when the event's area isn't known.</span></div></div></section>
     <section class="mine-sec">${secHead("Refresh with your own AI key")}
       <div class="note privacy"><b>Private by design.</b> This app runs entirely on your phone. Your keys are saved only on this device and sent only to the AI provider you pick, never to us or anyone else. Event pages are read straight from the event sites.</div>
       <div class="prefs">
@@ -1143,6 +1167,170 @@ function minimalStage(){
   for(const [k,L] of [...groups].slice(0,40)) h+=`<section class="min-day"><h2>${k==="TBC"?"Date to be confirmed":esc(dayLabel(parseISO(k)))}</h2><div class="list">${L.map(li).join("")}</div></section>`;
   return h;
 }
+/* ---------- app: calendar export, leave-by, nearby, clashes, for-you, went log, share card, offline pack, widget ---------- */
+MINE.went ||= {}; MINE.aff ||= {d:{},t:{}}; MINE.offline ||= {};
+MINE.prefs.travel ??= 45; MINE.prefs.home ??= null;
+/* Bengaluru localities: [lat, lng, aliases] */
+const PLACES = {
+  "Koramangala":[12.9352,77.6245],"HSR Layout":[12.9116,77.6474],"Indiranagar":[12.9784,77.6408,"indira nagar"],"Whitefield":[12.9698,77.7500,"itpl|hoodi|kadugodi"],
+  "Marathahalli":[12.9569,77.7011],"Bellandur":[12.9258,77.6762,"sarjapur road|orr|outer ring road|kadubeesanahalli|cessna|ecoworld|rmz ecospace|devarabisanahalli"],
+  "Electronic City":[12.8452,77.6602,"e-city|ecity"],"MG Road":[12.9756,77.6066,"brigade road|church street|residency road|richmond|ashok nagar|shanthala nagar|museum road|lavelle"],
+  "Domlur":[12.9609,77.6387,"embassy golf links|egl"],"Hebbal":[13.0358,77.5970,"manyata|nagawara|nagavara|kempapura"],"Yelahanka":[13.1007,77.5963],
+  "Malleshwaram":[13.0035,77.5647,"iisc|malleswaram|sadashivanagar|yeshwanthpur|yeshwantpur"],"Rajajinagar":[12.9910,77.5550,"brigade gateway|orion"],
+  "Jayanagar":[12.9250,77.5938],"JP Nagar":[12.9077,77.5855,"j p nagar"],"BTM Layout":[12.9166,77.6101,"btm"],"Banashankari":[12.9255,77.5468],
+  "Basavanagudi":[12.9420,77.5750],"Mahadevapura":[12.9916,77.6966,"bagmane|ananta|rio business park|kr puram|k r puram"],"CV Raman Nagar":[12.9855,77.6630,"c v raman|bagmane tech park"],
+  "Ulsoor":[12.9817,77.6286,"halasuru|kensington"],"Vasanth Nagar":[12.9897,77.5946,"palace road|cunningham|millers road|vasant nagar"],"Frazer Town":[12.9969,77.6143,"cooke town|benson town"],
+  "Kalyan Nagar":[13.0280,77.6400,"hrbr|hennur|banaswadi"],"RT Nagar":[13.0230,77.5960],"Bannerghatta Road":[12.8890,77.5970,"arekere|hulimavu"],
+  "Hosur Road":[12.9000,77.6300,"bommanahalli|kudlu|singasandra|christ university"],"Sarjapur":[12.8600,77.7860],"Yeshwanthpur":[13.0250,77.5400,"peenya"],
+  "Tumkur Road":[13.0640,77.4870,"biec|madanayakahalli|nelamangala"],"Old Airport Road":[12.9590,77.6480,"hal|murugeshpalya|hal 2nd stage|jeevan bima"],
+  "Majestic":[12.9767,77.5713,"gandhinagar|kempegowda"],"Rajarajeshwari Nagar":[12.9274,77.5155,"rr nagar"],"Kengeri":[12.9081,77.4855,"rvce|mysore road"],
+  "Brookefield":[12.9640,77.7170,"aecs layout|kundalahalli|itpb"],"Kanakapura Road":[12.8700,77.5450],"Devanahalli":[13.2480,77.7120,"airport"]
+};
+const PLACE_RE = Object.entries(PLACES).map(([k,v])=>[k,new RegExp(`\\b(${[k,...(v[2]?v[2].split("|"):[])].map(x=>x.replace(/[.*+?^${}()[\]\\]/g,"\\$&")).join("|")})\\b`,"i"),v[0],v[1]]);
+const coordOf = e => { const s=`${e.area||""} | ${e.venue||""}`; for(const [k,re,la,ln] of PLACE_RE) if(re.test(s)) return [la,ln,k]; return null; };
+const km = (a,b) => { const R=6371, r=x=>x*Math.PI/180, dl=r(b[0]-a[0]), dn=r(b[1]-a[1]); const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+const distOf = e => { const h=MINE.prefs.home, c=coordOf(e); return h&&c?km([h.lat,h.lng],c):null; };
+const distLabel = e => { if(!APP) return ""; const d=distOf(e); return d==null?"":d<1?"under 1 km":`${Math.round(d)} km`; };
+const travelMins = e => { const d=distOf(e); return d==null?+MINE.prefs.travel||45:Math.max(15,Math.round(d*4+10)); };
+async function useMyLocation(){
+  const G=PLUG.Geolocation; if(!G){ toast("Location works in the app"); return; }
+  try{
+    let p=await G.checkPermissions(); if(p.location!=="granted"&&p.coarseLocation!=="granted") p=await G.requestPermissions({permissions:["coarseLocation"]});
+    const pos=await G.getCurrentPosition({enableHighAccuracy:false,timeout:15000});
+    const me=[pos.coords.latitude,pos.coords.longitude];
+    const [name]=Object.entries(PLACES).map(([k,v])=>[k,km(me,[v[0],v[1]])]).sort((a,b)=>a[1]-b[1])[0];
+    MINE.prefs.home={name,lat:me[0],lng:me[1]}; saveMine(); toast(`Near ${name}`); render();
+  }catch{ toast("Couldn't get your location. Pick your area instead."); }
+}
+const directionsUrl = e => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([e.venue,e.area,"Bengaluru"].filter(Boolean).join(", "))}`;
+/* end time from "6:00 PM - 9:00 PM" / "10:00-13:00"; otherwise start + 2 h */
+function endAt(e){
+  const s=startAt(e); if(!s) return null; const t=String(e.time||""), parts=t.split(/\s*[-–—]\s*|\s+to\s+/i);
+  if(parts.length>1){ const x=startAt({date:e.date,time:/[ap]\.?m/i.test(parts[1])||!/[ap]\.?m/i.test(t)?parts[1]:parts[1]+(/p\.?m/i.test(t)?" pm":" am")}); if(x&&x>s) return x; }
+  return new Date(+s+72e5);
+}
+const timeLabel = d => `${d.getHours()%12||12}${d.getMinutes()?":"+pad2(d.getMinutes()):""} ${d.getHours()<12?"am":"pm"}`;
+function clashes(){
+  const L=Object.entries(MINE.saved).map(([k,v])=>EVENTS.find(e=>mk(e)===k)||v).filter(e=>!isPast(e)&&startAt(e));
+  const out=[];
+  for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const a=L[i], b=L[j];
+    if(a.date!==b.date) continue; const as=startAt(a), ae=endAt(a), bs=startAt(b), be=endAt(b);
+    if(as<be&&bs<ae) out.push([a,b]); }
+  return out;
+}
+function clashWith(e){ const s=startAt(e); if(!s) return []; const en=endAt(e);
+  return Object.entries(MINE.saved).map(([k,v])=>EVENTS.find(x=>mk(x)===k)||v).filter(x=>mk(x)!==mk(e)&&x.date===e.date&&startAt(x)&&startAt(x)<en&&s<endAt(x)); }
+/* "for you": learn from what you open, save and attend */
+function learn(e,w){ if(!APP||!e) return; const A=MINE.aff; A.d[e.domain]=(A.d[e.domain]||0)+w; for(const t of (e.tags||[]).slice(0,5)){ const k=String(t).toLowerCase(); A.t[k]=(A.t[k]||0)+w; } saveMine(); }
+const affinity = e => { const A=MINE.aff; return (A.d[e.domain]||0)*2+(e.tags||[]).reduce((s,t)=>s+(A.t[String(t).toLowerCase()]||0),0); };
+function forYou(list){ if(!APP) return []; const seen=new Set(Object.keys(MINE.saved));
+  return list.filter(e=>!isPast(e)&&!seen.has(mk(e))).map(e=>[e,affinity(e)]).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]||byDate(a[0],b[0])).slice(0,14).map(x=>x[0]); }
+/* quick filters */
+S.weekend=false; S.near=false;
+const isWeekend = e => { const d=parseISO(e.date), d2=parseISO(e.endDate)||d; if(!d) return false; for(let x=new Date(d);x<=d2;x.setDate(x.getDate()+1)) if(x.getDay()===0||x.getDay()===6) return true; return false; };
+function quickChips(){
+  if(!APP) return "";
+  const q=[["flair","Free","Free entry"],["flair","Food","Food"],["flair","Swag","Swag"],["flair","Certificate","Certificate"],["weekend","","Weekend"],...(MINE.prefs.home?[["near","",`Near ${MINE.prefs.home.name}`]]:[])];
+  return `<div class="quick" role="group" aria-label="Quick filters">${q.map(([k,v,l])=>`<button class="chip" data-quick="${k}" data-v="${esc(v)}" aria-pressed="${k==="flair"?S.flairs.has(v):!!S[k]}">${esc(l)}</button>`).join("")}</div>`;
+}
+/* calendar file (.ics) */
+const icsEsc = s => String(s??"").replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
+const icsUTC = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+const icsDay = s => s.replace(/-/g,"");
+function icsFor(list,name){
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Namma Tech Events//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",`X-WR-CALNAME:${icsEsc(name)}`];
+  for(const e of list){ const s=startAt(e);
+    L.push("BEGIN:VEVENT",`UID:${hashStr(mk(e))}@nammatechevents`,`DTSTAMP:${icsUTC(new Date())}`);
+    if(s) L.push(`DTSTART:${icsUTC(s)}`,`DTEND:${icsUTC(endAt(e))}`);
+    else { const end=parseISO(e.endDate||e.date); end.setDate(end.getDate()+1); L.push(`DTSTART;VALUE=DATE:${icsDay(e.date)}`,`DTEND;VALUE=DATE:${icsDay(iso(end))}`); }
+    L.push(`SUMMARY:${icsEsc(e.title)}`,`LOCATION:${icsEsc([e.venue,e.area,"Bengaluru"].filter(Boolean).join(", "))}`,`DESCRIPTION:${icsEsc([e.description,e.url&&"Register: "+e.url].filter(Boolean).join("\n\n"))}`);
+    if(e.url) L.push(`URL:${e.url}`);
+    L.push("END:VEVENT"); }
+  L.push("END:VCALENDAR"); return L.join("\r\n");
+}
+async function shareFile(name,data,mime,base64=false){
+  const F=PLUG.Filesystem, Sh=PLUG.Share;
+  if(F&&Sh){ try{ const w=await F.writeFile({path:name,data,directory:"CACHE",...(base64?{}:{encoding:"utf8"})}); await Sh.share({title:name,files:[w.uri],dialogTitle:"Share or save"}); return; }catch(e){ if(!/cancel/i.test(String(e?.message))) toast("Couldn't share the file"); return; } }
+  const blob=base64?await (await fetch(`data:${mime};base64,${data}`)).blob():new Blob([data],{type:mime}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+const SUBSCRIBE_URL = "https://saqlainap.github.io/namma-tech-events/events.ics";
+/* share as image */
+let qrLib=null;
+function loadQR(){ if(window.qrcode) return Promise.resolve(window.qrcode); qrLib??=new Promise(res=>{ const s=document.createElement("script"); s.src="vendor/qrcode.js"; s.onload=()=>res(window.qrcode||null);
+    s.onerror=()=>{ const t=document.createElement("script"); t.src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"; t.onload=()=>res(window.qrcode||null); t.onerror=()=>res(null); document.head.append(t); }; document.head.append(s); setTimeout(()=>res(window.qrcode||null),6000); }); return qrLib; }
+function wrapText(c,text,maxW,maxLines){ const words=String(text).split(/\s+/), lines=[]; let cur="";
+  for(const w of words){ const t=cur?cur+" "+w:w; if(c.measureText(t).width>maxW&&cur){ lines.push(cur); cur=w; if(lines.length===maxLines) break; } else cur=t; }
+  if(lines.length<maxLines&&cur) lines.push(cur); else if(lines.length===maxLines&&cur&&!lines.includes(cur)) lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,"…");
+  return lines; }
+async function shareCard(e){
+  const W=1080,H=1350, cv=document.createElement("canvas"); cv.width=W; cv.height=H; const c=cv.getContext("2d");
+  const dom=domOf(e.domain), font=getComputedStyle(document.body).fontFamily, d=parseISO(e.date);
+  const g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,dom.c); g.addColorStop(1,"#141414"); c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.globalAlpha=.12; c.fillStyle="#fff"; c.font=`800 420px ${font}`; c.fillText(dom.code,W-c.measureText(dom.code).width+40,H-330); c.globalAlpha=1;
+  c.fillStyle="#fff"; c.font=`600 34px ${font}`; c.fillText(`${dom.k.toUpperCase()} · BENGALURU`,80,120);
+  c.font=`800 210px ${font}`; c.fillText(d?String(d.getDate()):"TBC",72,350);
+  c.font=`600 46px ${font}`; c.fillText(d?`${MONTHS_FULL[d.getMonth()]} ${d.getFullYear()} · ${DOW[d.getDay()]}`:"",80,420);
+  c.font=`800 74px ${font}`; let y=560; for(const l of wrapText(c,e.title,W-160,4)){ c.fillText(l,80,y); y+=88; }
+  c.font=`500 40px ${font}`; c.globalAlpha=.9; y+=20;
+  const place=e.venue&&e.area&&String(e.venue).toLowerCase().includes(String(e.area).toLowerCase())?e.venue:[e.venue,e.area].filter(Boolean).join(", ");
+  for(const l of [e.time,place,e.platform&&`Register on ${e.platform}`].filter(Boolean)) for(const w of wrapText(c,l,W-460,2)){ c.fillText(w,80,y); y+=54; }
+  c.globalAlpha=1;
+  const Q=e.url&&await loadQR();
+  if(Q){ const q=Q(0,"M"); q.addData(e.url); q.make(); const n=q.getModuleCount(), size=300, cell=size/n, x0=W-80-size-24, y0=H-80-size-24;
+    c.fillStyle="#fff"; c.fillRect(x0,y0,size+48,size+48); c.fillStyle="#111";
+    for(let r=0;r<n;r++) for(let k=0;k<n;k++) if(q.isDark(r,k)) c.fillRect(x0+24+k*cell,y0+24+r*cell,Math.ceil(cell),Math.ceil(cell)); }
+  c.fillStyle="#fff"; c.font=`700 36px ${font}`; c.fillText("Namma Tech Events",80,H-110);
+  c.font=`500 28px ${font}`; c.globalAlpha=.8; c.fillText(Q?"Scan to register":(e.url||"").replace(/^https?:\/\//,"").slice(0,48),80,H-66); c.globalAlpha=1;
+  await shareFile(`event-${hashStr(mk(e))}.jpg`,cv.toDataURL("image/jpeg",0.92).split(",")[1],"image/jpeg",true);
+}
+/* offline pack: keep a text copy of each saved event's page */
+async function cacheOffline(e){
+  if(!e?.url||MINE.offline[mk(e)]) return;
+  try{ const d=digest(await getPage(e.url),e.url,6000); MINE.offline[mk(e)]={text:d.text.slice(0,4000),at:new Date().toISOString()}; saveMine(); }catch{}
+}
+function offlineBanner(){ const b=$("#offBanner"); if(navigator.onLine){ b?.remove(); return; }
+  if(!b) document.body.insertAdjacentHTML("afterbegin",`<div id="offBanner" class="offline">Offline · showing events saved on this phone${dataAsOf?` (data from ${esc(fmtDate({date:dataAsOf.slice(0,10)}))})`:""}</div>`); }
+/* went log */
+function yearRecap(){
+  const y=today.getFullYear(), L=Object.values(MINE.went).filter(e=>String(e.date).startsWith(String(y)));
+  if(!L.length) return "";
+  const count=(f)=>{ const m={}; for(const e of L){ const k=f(e); if(k) m[k]=(m[k]||0)+1; } return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
+  const doms=count(e=>e.domain), venues=count(e=>e.venue), months=count(e=>MON[parseISO(e.date).getMonth()]);
+  return `<div class="recap"><span class="lbl">Your ${y}</span><b class="big">${L.length} event${L.length>1?"s":""}</b>
+    <span>${doms.slice(0,3).map(([k,n])=>`${esc(k)} ${n}`).join(" · ")}</span><span class="sub">${venues.length} venue${venues.length!==1?"s":""}${months[0]?` · busiest month ${esc(months[0][0])}`:""}</span></div>`;
+}
+/* home-screen widget data (read by the native widget) */
+async function writeWidget(){
+  const P=PLUG.Preferences; if(!P) return;
+  const up=EVENTS.filter(e=>!isPast(e)).sort(byDate), saved=new Set(Object.keys(MINE.saved));
+  let items=up.filter(e=>dayDiff(parseISO(e.date),today)<=1).sort((a,b)=>(saved.has(mk(b))-saved.has(mk(a)))||((startAt(a)||0)-(startAt(b)||0)));
+  if(items.length<4) items=items.concat(up.filter(e=>!items.includes(e)).slice(0,4-items.length));
+  const val={heading:"Up next · Bengaluru tech",updated:new Date().toISOString(),items:items.slice(0,4).map(e=>({title:(saved.has(mk(e))?"★ ":"")+e.title,
+    meta:[dayLabel(parseISO(e.date)),startAt(e)?timeLabel(startAt(e)):null,e.area||e.venue].filter(Boolean).join(" · ")}))};
+  try{ await P.set({key:"widget",value:JSON.stringify(val)}); await PLUG.EventsWidget?.refresh?.(); }catch{}
+}
+if(APP){
+  window.addEventListener("online",offlineBanner); window.addEventListener("offline",offlineBanner); setTimeout(offlineBanner,0);
+  document.addEventListener("click",async ev=>{
+    const t=ev.target, e=drawerEv;
+    const qk=t.closest("[data-quick]"); if(qk){ const k=qk.dataset.quick, v=qk.dataset.v;
+      if(k==="flair") S.flairs.has(v)?S.flairs.delete(v):S.flairs.add(v); else S[k]=!S[k]; refreshDisc(); return; }
+    if(t.closest("[data-went]")&&e){ const k=mk(e); if(MINE.went[k]) delete MINE.went[k]; else { MINE.went[k]={...snap(e),wentAt:new Date().toISOString()}; learn(e,2); } saveMine(); refreshMineUI(e); toast(MINE.went[k]?"Marked as attended":"Removed from your log"); return; }
+    if(t.closest("[data-share-card]")&&e){ toast("Making the image…"); shareCard(e); return; }
+    if(t.closest("[data-dir]")&&e){ PLUG.Browser?.open({url:directionsUrl(e)}); return; }
+    if(t.closest("[data-ics-saved]")){ const L=Object.entries(MINE.saved).map(([k,v])=>EVENTS.find(x=>mk(x)===k)||v).filter(x=>!isPast(x)).sort(byDate);
+      if(!L.length){ toast("Save some events first"); return; } shareFile("namma-tech-saved.ics",icsFor(L,"My saved tech events"),"text/calendar"); return; }
+    if(t.closest("[data-ics-one]")&&e){ shareFile(`event-${hashStr(mk(e))}.ics`,icsFor([e],e.title),"text/calendar"); return; }
+    if(t.closest("[data-copy-sub]")){ copy(SUBSCRIBE_URL,t.closest("[data-copy-sub]")); return; }
+    if(t.closest("[data-locate]")){ useMyLocation(); return; }
+    if(t.closest("[data-leave]")&&e){ const s=startAt(e); if(!s) return; const m=travelMins(e), when=new Date(+s-(m+10)*6e4);
+      await addReminder(e,when,`Leave by ${timeLabel(new Date(+s-m*6e4))} · about ${m} min away`,{maps:directionsUrl(e)}); return; }
+  });
+  document.addEventListener("change",ev=>{ const t=ev.target;
+    if(t.id==="homeSel"){ const v=t.value; MINE.prefs.home=v&&PLACES[v]?{name:v,lat:PLACES[v][0],lng:PLACES[v][1]}:null; saveMine(); render(); }
+    else if(t.id==="travelSel"){ MINE.prefs.travel=+t.value; saveMine(); } });
+}
+if(APP) SORTS.push(["near","Nearest first",(a,b)=>(distOf(a)??999)-(distOf(b)??999)||byDate(a,b)]);
 const VIEWS = [["discover","Discover",I.disc],["calendar","Calendar",I.cal],["search",HOSTED?"Deep Search":"Find event",I.radar],["saved","Saved",I.star],["mine","My events",I.star]]
   .filter(v=>v[0]==="saved"?HOSTED:v[0]==="mine"?APP:true);
 
@@ -1173,7 +1361,7 @@ function card(e){
       <div class="c-row"><span class="c-dom"><span class="dot"></span>${esc(dom.k)}</span>${whenHTML(e)}</div>
       <div class="c-date"><b>${d?d.getDate():"TBC"}</b><span>${d?MON[d.getMonth()]+" · "+DOW[d.getDay()]:""}${e2&&e.endDate!==e.date?` → ${e2.getDate()} ${MON[e2.getMonth()]}`:""}</span></div></div>
     <div class="c-body"><div class="c-title">${esc(e.title)}</div>
-      <div class="c-meta"><span>${esc(e.venue||"Venue TBC")}</span><span>${esc(e.time||e.organizer||"")}</span></div>
+      <div class="c-meta"><span>${esc(e.venue||"Venue TBC")}${distLabel(e)?` · ${distLabel(e)}`:""}</span><span>${esc(e.time||e.organizer||"")}</span></div>
       ${flairsOf(e).length?`<div class="flairs">${flairHTML(e,3)}</div>`:""}</div>
     <div class="c-foot"><span class="plat"><i style="background:${platColor(e.platform)}"></i>${esc(e.platform||"Other")}</span><span class="ver ${e.confidence==="high"?"hi":"md"}">${e.confidence==="high"?"✓ Verified":"To confirm"}</span></div>
   </button>`;
@@ -1181,7 +1369,7 @@ function card(e){
 function li(e){
   const k=keyOf(e); REG.set(k,e); const d=parseISO(e.date);
   return `<button class="li ${isPast(e)?"past":""}" style="${dv(e)}" data-open="${esc(k)}"><span class="bar"></span><div class="li-date"><b>${d?d.getDate():"–"}</b><span>${d?MON[d.getMonth()]:""}</span></div>
-    <div class="li-main"><b>${esc(e.title)}</b><span>${esc([e.time,e.venue,e.organizer].filter(Boolean).join(" · "))}</span>${flairsOf(e).length?`<div class="flairs">${flairHTML(e,4)}</div>`:""}</div>
+    <div class="li-main"><b>${esc(e.title)}</b><span>${esc([distLabel(e),e.time,e.venue,e.organizer].filter(Boolean).join(" · "))}</span>${flairsOf(e).length?`<div class="flairs">${flairHTML(e,4)}</div>`:""}</div>
     <div class="li-side"><span class="plat"><i style="background:${platColor(e.platform)}"></i>${esc(e.platform||"Other")}</span><span class="ver ${e.confidence==="high"?"hi":"md"}">${e.confidence==="high"?"✓ Verified":"To confirm"}</span></div></button>`;
 }
 const secHead = (title,color,more,count) => `<div class="sec-head"><div class="left">${color?`<span class="dot" style="--dc:${color};width:10px;height:10px"></span>`:""}<h2>${esc(title)}</h2>${count!=null?`<span class="n">${count}</span>`:""}</div>${more?`<button ${more}>See all</button>`:""}</div>`;
@@ -1248,12 +1436,14 @@ function activeChips(){
   S.plats.forEach(p=>c.push(["plats",p,p,platColor(p)]));
   S.flairs.forEach(f=>c.push(["flairs",f,f]));
   if(S.verified) c.push(["verified","","Verified only"]);
+  if(S.weekend) c.push(["weekend","","Weekend"]);
+  if(S.near) c.push(["near","",`Near ${MINE.prefs.home?.name||"me"}`]);
   if(S.q.trim()) c.push(["q","",`“${S.q.trim()}”`]);
   return c;
 }
 function renderStage(){
   const st=$("#stage");
-  if(!isFiltering()){ st.innerHTML=SKIN()==="minimal"?minimalStage():homeStage(); return; }
+  if(!isFiltering()){ st.innerHTML=quickChips()+(SKIN()==="minimal"?minimalStage():homeStage()); return; }
   const list=filtered();
   let h="";
   if(S.domains.size===1){
@@ -1263,6 +1453,7 @@ function renderStage(){
     h+=`<div class="banner" style="--dc:${d.c}"><span class="wm">${d.code}</span><span class="lbl">Domain</span><h1>${esc(d.k)}</h1><p class="sub">${esc(d.blurb)}</p>
       ${subs.length?`<div class="chips" style="margin-top:10px"><button class="chip" data-sub="" aria-pressed="${!S.sub}">All fields</button>${subs.map(([t,n])=>`<button class="chip" data-sub="${esc(t)}" aria-pressed="${S.sub===t}">${esc(t)} <span class="mono" style="opacity:.55;font-size:11px">${n}</span></button>`).join("")}</div>`:""}</div>`;
   }
+  h=quickChips()+h;
   h+=`<div class="resultbar"><div class="chips"><b style="margin-right:6px">${list.length} event${list.length===1?"":"s"}</b>${activeChips().map(([f,v,l,c])=>`<button class="chip" data-unset="${f}" data-v="${esc(v)}">${c?`<span class="dot" style="--dc:${c}"></span>`:""}${esc(l)} <span class="x">✕</span></button>`).join("")}<button class="linkbtn" data-clear>Clear all</button></div></div>`;
   h+= list.length? results(list) : emptyState("No events match these filters. Remove a filter, or switch <b>When</b> to Include past.");
   st.innerHTML=h;
@@ -1281,6 +1472,7 @@ function homeStage(){
       <div class="actions">${safeUrl(next.url)?`<a class="btn" href="${esc(next.url)}" target="_blank" rel="noopener">Register ↗</a>`:""}<button class="btn ghost" data-open="${esc(k)}">Details</button></div></div></article>`;
   h+=`<section>${secHead("Browse by domain")}<div class="chips">${DOMAINS.map(d=>{const n=list.filter(e=>e.domain===d.k).length;return n?`<button class="chip" data-pick-domain="${esc(d.k)}"><span class="dot" style="--dc:${d.c}"></span>${esc(d.k)} <span class="mono" style="opacity:.55;font-size:11px">${n}</span></button>`:""}).join("")}</div></section>`;
   if(APP){ const sv=Object.entries(MINE.saved).map(([k,v])=>EVENTS.find(e=>mk(e)===k)||v).filter(e=>!isPast(e)).sort(byDate); if(sv.length) h+=shelf("Your saved events",sv,`data-view="mine"`); }
+  const fy=forYou(list); if(fy.length) h+=shelf("For you",fy);
   h+=shelf("This week",week,`data-pick-when="week"`);
   h+=shelf("Hands-on & hackathons",hands,`data-pick-flair="Hands-on"`);
   const doms=APP&&MINE.prefs.domains.length?[...DOMAINS].sort((a,b)=>MINE.prefs.domains.includes(b.k)-MINE.prefs.domains.includes(a.k)):DOMAINS;
@@ -1334,7 +1526,7 @@ document.addEventListener("click",ev=>{
   else if(d.flairT){ const k=d.flairT; S.flairs.has(k)?S.flairs.delete(k):S.flairs.add(k); refreshDisc(); }
   else if("moreDoms" in d){ S.showAllDoms=!S.showAllDoms; renderPanel(); }
   else if("fresh" in d) openFresh();
-  else if(d.unset){ const f=d.unset; if(f==="when") S.when="upcoming"; else if(f==="verified") S.verified=false; else if(f==="q"){S.q="";$("#q").value="";} else { S[f].delete(d.v); if(f==="domains") S.sub=null; } refreshDisc(); }
+  else if(d.unset){ const f=d.unset; if(f==="when") S.when="upcoming"; else if(f==="verified"||f==="weekend"||f==="near") S[f]=false; else if(f==="q"){S.q="";$("#q").value="";} else { S[f].delete(d.v); if(f==="domains") S.sub=null; } refreshDisc(); }
   else if("clear" in d){ resetFilters(); $("#q")&&($("#q").value=""); refreshDisc(); }
   else if("morePlats" in d){ S.showAllPlats=!S.showAllPlats; renderPanel(); }
   else if(d.pickDomain){ S.domains=new Set([d.pickDomain]); S.sub=null; refreshDisc(); window.scrollTo(0,0); }
@@ -1371,12 +1563,12 @@ function openFresh(){
       ${groups.map(([k,l,sub])=>{const list=SOURCES.filter(s=>s.cadence===k);return list.length?`<details class="acc" ${k==="daily"?"open":""}><summary><span>${l} <span class="mono" style="color:var(--ink-3);font-size:12px">${list.length}</span></span><span class="acc-r"><span class="chev"></span></span></summary><div class="acc-body"><p class="lbl" style="text-transform:none;letter-spacing:0;margin-bottom:6px">${sub}</p>${list.map(row).join("")}</div></details>`:""}).join("")}
     </div></aside>`;
 }
-function resetFilters(){ S.q=""; S.when="upcoming"; S.domains.clear(); S.plats.clear(); S.flairs.clear(); S.verified=false; S.sub=null; store.set("nte:when","upcoming"); }
+function resetFilters(){ S.q=""; S.when="upcoming"; S.domains.clear(); S.plats.clear(); S.flairs.clear(); S.verified=false; S.weekend=false; S.near=false; S.sub=null; store.set("nte:when","upcoming"); }
 function refreshDisc(){ if(S.view!=="discover"){S.view="discover";go();return;} renderPanel(); renderStage(); }
 
 /* ---------- detail drawer ---------- */
 function openDetail(k){
-  const e=REG.get(k)||window.__dsReg?.get(k); if(!e) return; drawerEv=e;
+  const e=REG.get(k)||window.__dsReg?.get(k); if(!e) return; drawerEv=e; learn(e,1);
   const u=safeUrl(e.url), cal=gcal(e), dom=domOf(e.domain), d=parseISO(e.date);
   const maps=e.venue?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+", Bengaluru")}`:null;
   $("#overlay").innerHTML=`<div class="scrim" data-dclose></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(e.title)}" style="${dv(e)}">
@@ -1398,7 +1590,7 @@ function openDetail(k){
       ${e.tags?.length?`<div class="tags">${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
       ${APP?appActions(e):""}
       ${u?`<div class="reg"><span class="lbl">Registration link</span><span class="url">${esc(u)}</span>
-        <div class="actions"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Register on ${esc(e.platform||"site")} ↗</a><button class="btn ghost" data-copy="${esc(u)}">Copy link</button>${APP||navigator.share?`<button class="btn ghost" data-share="${esc(u)}" data-share-title="${esc(e.title)}" data-share-when="${esc(e.date)}">Share</button>`:""}${cal?`<a class="btn ghost" href="${esc(cal)}" target="_blank" rel="noopener">Add to calendar</a>`:""}</div></div>`:`<div class="note">No registration link recorded.</div>`}
+        <div class="actions"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Register on ${esc(e.platform||"site")} ↗</a><button class="btn ghost" data-copy="${esc(u)}">Copy link</button>${APP||navigator.share?`<button class="btn ghost" data-share="${esc(u)}" data-share-title="${esc(e.title)}" data-share-when="${esc(e.date)}">Share</button>`:""}${cal&&!APP?`<a class="btn ghost" href="${esc(cal)}" target="_blank" rel="noopener">Add to calendar</a>`:""}</div></div>`:`<div class="note">No registration link recorded.</div>`}
       ${e._src==="saved"&&S.db?`<div><button class="btn ghost" data-unsave="${esc(e._id)}">Remove from library</button></div>`:""}
     </div></aside>`;
   $("#overlay .d-close").focus();

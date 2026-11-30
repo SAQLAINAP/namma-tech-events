@@ -3,7 +3,7 @@
 The app source is written for the claude.ai artifact viewer, which supplies the
 document shell. This wraps it in a full HTML document and copies the icons.
 """
-import json, os, re, shutil
+import hashlib, json, os, re, shutil
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,6 +61,12 @@ os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
     f.write(head + head_extra + "\n</head>\n<body>\n" + body.strip() + "\n</body>\n</html>\n")
 
+# QR encoder for the app's share-as-image card (bundled so it works offline); only present after `npm install`
+_qr = os.path.join(ROOT, "node_modules", "qrcode-generator", "qrcode.js")
+if os.path.exists(_qr):
+    os.makedirs(os.path.join(OUT, "vendor"), exist_ok=True)
+    shutil.copy(_qr, os.path.join(OUT, "vendor", "qrcode.js"))
+
 for name in ["favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png"]:
     shutil.copy(os.path.join(ASSETS, name), os.path.join(OUT, name))
 
@@ -79,6 +85,44 @@ json.dump({
 sources = json.loads(re.search(r"/\*SOURCES\*/(.*?)/\*ENDSOURCES\*/", src, re.S).group(1).replace("<\\/", "</"))
 json.dump({"updated": date.today().isoformat(), "events": events, "sources": sources},
           open(os.path.join(OUT, "events.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+# subscribable calendar of every upcoming event (Asia/Kolkata times, all-day when no time is listed)
+from datetime import datetime, timedelta, timezone
+IST = timezone(timedelta(hours=5, minutes=30))
+def _start(e):
+    t = str(e.get("time") or "")
+    m = re.search(r"(\d{1,2})(?:[:.](\d{2}))?\s*([ap])\.?m", t, re.I)
+    if m: h, mi = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "p" else 0), int(m.group(2) or 0)
+    else:
+        m = re.search(r"\b([01]?\d|2[0-3])[:.]([0-5]\d)\b", t)
+        if not m: return None
+        h, mi = int(m.group(1)), int(m.group(2))
+    return datetime.fromisoformat(e["date"]).replace(hour=h, minute=mi, tzinfo=IST)
+def _esc(x): return str(x or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+def _fold(line):  # RFC 5545: 75-octet lines
+    out, b = [], line.encode("utf-8")
+    while len(b) > 75:
+        cut = 75
+        while (b[cut] & 0xC0) == 0x80: cut -= 1
+        out.append(b[:cut].decode("utf-8")); b = b" " + b[cut:]
+    out.append(b.decode("utf-8")); return "\r\n".join(out)
+stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Namma Tech Events//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+       "X-WR-CALNAME:Bengaluru tech events", "X-WR-TIMEZONE:Asia/Kolkata", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
+for e in events:
+    if (e.get("endDate") or e["date"]) < date.today().isoformat(): continue
+    st = _start(e)
+    cal += ["BEGIN:VEVENT", f"UID:{hashlib.md5(((e.get('url') or '') + e['title']).encode()).hexdigest()[:16]}-{e['date']}@nammatechevents", f"DTSTAMP:{stamp}"]
+    if st: cal += [f"DTSTART:{st.astimezone(timezone.utc):%Y%m%dT%H%M%SZ}", f"DTEND:{(st + timedelta(hours=2)).astimezone(timezone.utc):%Y%m%dT%H%M%SZ}"]
+    else:
+        end = datetime.fromisoformat(e.get("endDate") or e["date"]) + timedelta(days=1)
+        cal += [f"DTSTART;VALUE=DATE:{e['date'].replace('-', '')}", f"DTEND;VALUE=DATE:{end:%Y%m%d}"]
+    cal += [f"SUMMARY:{_esc(e['title'])}", f"LOCATION:{_esc(', '.join(x for x in [e.get('venue'), e.get('area'), 'Bengaluru'] if x))}",
+            f"DESCRIPTION:{_esc(chr(10).join(x for x in [e.get('description'), e.get('url') and 'Register: ' + e['url']] if x))}"]
+    if e.get("url"): cal.append(f"URL:{e['url']}")
+    cal.append("END:VEVENT")
+cal.append("END:VCALENDAR")
+open(os.path.join(OUT, "events.ics"), "w", encoding="utf-8", newline="").write("\r\n".join(_fold(l) for l in cal) + "\r\n")
 
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 open(os.path.join(OUT, "sitemap.xml"), "w").write(

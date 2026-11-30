@@ -78,6 +78,17 @@ What the app adds:
   - **Bring your own AI key:** Gemini, Groq, OpenRouter, NVIDIA NIM, Cerebras, Mistral, OpenAI, Anthropic, DeepSeek or any OpenAI-compatible endpoint. There are primary, backup and last-resort slots; a key that hits its quota or is rejected is set aside for a few minutes and the next one takes over.
   - **Fetch** re-reads only the sources due for their daily or weekly update. **Deep fetch** re-reads every source. The app downloads each event page itself and asks your model to pull out the events. A link the model gives that isn't on the page is replaced by the page's own link. New events are kept on the phone and merged with every data refresh.
   - **Find** with a key: it reads your pasted text, searches the web, reads the top pages and picks the matching listing.
+- **Planning tools:**
+  - **Calendar:** a calendar file per event or for all saved events, plus a self-updating subscribe link (`events.ics` on the website).
+  - **Leave-by alerts:** use the distance from your home area, or your usual travel time; tapping the alert opens directions.
+  - **Clash warnings:** shown for overlapping saved events, noting which one is closer.
+  - **"I went" log:** with a yearly recap.
+- **Nearby:** set a home area or use your location (it stays on the phone). Cards show distances, and there's a Nearest sort and a Near me filter. About 40 Bengaluru localities are mapped from each event's venue and area text.
+- **Quick filters:** Free entry, Food, Swag, Certificate, Weekend and Near me.
+- **For you:** a row ranked by the domains and tags of events you open, save and attend.
+- **Share as image:** a 1080×1350 card with a QR code to the registration page. The QR encoder is bundled so it works offline.
+- **Offline:** a text copy of each saved event's page is kept, and a banner shows when you're offline.
+- **Home-screen widget (Android):** shows your next four events, with saved ones first. It refreshes when the app updates its data and every 30 minutes.
   - Everything runs on the phone. Keys are stored only on the device and sent only to the chosen provider. Calls go through Capacitor's native HTTP, so browser cross-site (CORS) blocks don't apply.
 - **Status bar** colours that follow day and night mode.
 - **Icons and splash screens**, generated from `site-assets/make-app-assets.js`.
