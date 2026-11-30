@@ -535,7 +535,7 @@ const PLATFORMS = {
 const PREMIUM_ORG=/\b(google|microsoft|aws|amazon web services|nvidia|meta|openai|anthropic|snowflake|databricks|atlassian|salesforce|intel|ibm|oracle|sap|adobe|github|flipkart|razorpay|clickhouse|grafana|rubrik|browserstack|cockroach( labs)?|confluent|mongodb|elastic|cloudflare|stripe|sequoia|peak ?xv|accel|lightspeed|y combinator|elevation capital|nasscom|infosys|wipro|tcs)\b/i;
 const LUXE_VENUE=/\b(taj|itc|jw marriott|conrad|sheraton|hilton|leela|shangri-?la|ritz|four seasons|oberoi|hyatt|marriott)\b/i;
 const BIG_FORMAT=/\b(summit|conference|conclave|devfest|world tour|expo|forum|festival)\b/i;
-const BIG_PERK=/macbook|iphone|ipad|airpods|playstation|\bps5\b|trip to|flights?\b|internships?|\bppo\b|job offers?|full-time (role|offer)|credits worth|lakhs?\b/i;
+const BIG_PERK=/macbook|iphone|ipad|airpods|playstation|\bps5\b|trip to|flights?\b|internships?|\bppo\b|job offers?|full-time (role|offer)|credits worth|lakhs?\b|finisher jacket|prize money|qualif(y|ier|ying) (slot|spot)/i;
 const COMPANY_HOSTS=/(^|\.)(snowflake|clickhouse|microsoft|google|withgoogle|aws\.amazon|atlassian|grafana|cockroachlabs|github|browserstack|rubrik|sap|adobe|oracle|ibm|intel|nvidia|databricks|mongodb|confluent|elastic|cloudflare|infoblox|sonarsource|hackerrank)\./i;
 const CAMPUS=/student|\bsbg\b|club|college|university|campus|institute|\bdept\b|department|chapter|on campus/i;
 const ACADEMIC=/international conference on|\bieee\b|icetcs|icoeca|journal|call for papers|proceedings/i;
@@ -546,13 +546,14 @@ function premiumScore(e){
   if(ACADEMIC.test(e.title||"")) return 0;
   let n=0; const org=String(e.organizer||"");
   if(COMPANY_HOSTS.test(hostOf(e)+".")||(PREMIUM_ORG.test(org)&&!CAMPUS.test(org))) n+=3;
+  if(/tcs world 10k|procam|ironman|hyrox|spartan|devils? circuit|kaveri trail|tata steel|bengaluru marathon/i.test(`${e.title} ${org}`)) n+=3;
   if(LUXE_VENUE.test(e.venue||"")) n+=2;
   if(BIG_FORMAT.test(e.title||"")) n+=1; if(e.endDate&&e.endDate!==e.date) n+=1;
   return n;
 }
 const isPremium = e => premiumScore(e)>=3;
 const baseFlairCount = e => FLAIRS.filter(f=>!f.special&&(f.test?f.test(e):f.re.test([...(e.perks||[]),e.title,e.description,...(e.tags||[])].join(" ")))).length;
-const bigPerks = e => { const t=[...(e.perks||[]),e.description,e.price].join(" "); return BIG_PERK.test(t)||rupees(t)>=25000||dollars(t)>=500||baseFlairCount(e)>=4; };
+const bigPerks = e => { const t=[...(e.perks||[]),e.description,e.price].join(" "); return BIG_PERK.test(t)||rupees(t)>=25000||dollars(t)>=500||baseFlairCount(e)>=(MODE.id==="fitness"?6:4); };   // race kits are standard, so fitness needs more
 const FLAIRS = [
   {k:"Premium",test:isPremium,b:"#d4a72c",special:"prem"},
   {k:"Big perks",test:bigPerks,b:"#9b6be0",special:"loaded"},
@@ -763,7 +764,7 @@ if(MODE.id==="fitness"){
   };
   document.documentElement.dataset.mode="fitness";
   DOMAINS.splice(0,DOMAINS.length,...MODE.domains);
-  FLAIRS.splice(0,FLAIRS.length,...MODE.flairs);
+  FLAIRS.splice(0,FLAIRS.length,...FLAIRS.filter(f=>f.special),...MODE.flairs);   // Premium and Big perks work in both modes
   Object.assign(PLATFORMS,MODE.platforms);
   for(const [a,b] of [[AGGREGATORS,MODE.aggregators],[COMMUNITIES,MODE.communities],[VENDORS,MODE.vendors]]) a.splice(0,a.length,...b);
   EVENTS=FIT_EVENTS; SOURCES=FIT_SOURCES;
