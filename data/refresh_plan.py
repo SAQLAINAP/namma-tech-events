@@ -3,6 +3,8 @@
   python3 refresh_plan.py [--today YYYY-MM-DD] [--force]   list sources that are due, grouped by crawl slice
   python3 refresh_plan.py --mark SLICE [SLICE ...] [--today YYYY-MM-DD]
                                                          record that those slices were just crawled
+  --cadence daily|weekly|fortnightly   only list / mark sources with that cadence (the daily scheduled refresh uses daily)
+  --sources PATH                       a different registry, e.g. data/fitness/sources.json (fitness mode)
 
 A source is due when (today - lastFetched) >= its cadence (daily 1, weekly 7, fortnightly 14 days).
 Sources fetched within their window are skipped unless --force is given.
@@ -15,6 +17,8 @@ PATH = os.path.join(HERE, "sources.json")
 
 
 def load():
+    global PATH
+    if "--sources" in sys.argv: PATH = os.path.abspath(sys.argv[sys.argv.index("--sources") + 1])
     with open(PATH) as f:
         return json.load(f)
 
@@ -28,14 +32,17 @@ def main(argv):
     if "--today" in argv:
         today = date.fromisoformat(argv[argv.index("--today") + 1])
     reg = load()
-    days = reg["cadenceDays"]
+    days = reg.get("cadenceDays", {"daily": 1, "weekly": 7, "fortnightly": 14})
+    only = argv[argv.index("--cadence") + 1] if "--cadence" in argv else None
+    keep = lambda s: only is None or s["cadence"] == only
+    skip_vals = {today.isoformat(), only, PATH, argv[argv.index("--sources") + 1] if "--sources" in argv else None}
 
     if "--mark" in argv:
         i = argv.index("--mark") + 1
-        slices = [a for a in argv[i:] if not a.startswith("--") and a != today.isoformat()]
+        slices = [a for a in argv[i:] if not a.startswith("--") and a not in skip_vals]
         n = 0
         for s in reg["sources"]:
-            if s["slice"] in slices:
+            if s["slice"] in slices and keep(s):
                 s["lastFetched"] = today.isoformat()
                 n += 1
         with open(PATH, "w") as f:
@@ -45,7 +52,7 @@ def main(argv):
 
     force = "--force" in argv
     due, fresh = {}, []
-    for s in reg["sources"]:
+    for s in [s for s in reg["sources"] if keep(s)]:
         a = age(s, today)
         if force or a >= days[s["cadence"]]:
             due.setdefault(s["slice"], []).append((s, a))
