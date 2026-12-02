@@ -142,6 +142,20 @@ DESCRIPTION:Two-day hands-on bootcamp on AI\, ML\, cloud and cybersecurity
 URL:https://luma.com/pw2pbrd0
 END:VEVENT
 BEGIN:VEVENT
+UID:0f85afc298fde55e-2026-12-02@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T133000Z
+DTEND:20261202T153000Z
+SUMMARY:Level Up with Cloud
+LOCATION:Bengaluru
+DESCRIPTION:Intro to AWS Builder Center with live AWS Builder ID setup and 
+ student onboarding for free cloud learning resources.\nRegister: https://w
+ ww.meetup.com/aws-sbg-at-kammavari-sangha-institute-of-technology/events/3
+ 17649052/
+URL:https://www.meetup.com/aws-sbg-at-kammavari-sangha-institute-of-technol
+ ogy/events/317649052/
+END:VEVENT
+BEGIN:VEVENT
 UID:e02e23f3f3aae8e3-2026-12-03@nammatechevents
 DTSTAMP:20261202T000000Z
 DTSTART:20261203T120000Z
@@ -322,6 +336,69 @@ DESCRIPTION:12-hour college hackathon with tracks in AI/ML & generative AI\
  , sustainability & social impact\, and open innovation.\nRegister: https:/
  /udaya-2-o.devfolio.co/
 URL:https://udaya-2-o.devfolio.co/
+END:VEVENT
+BEGIN:VEVENT
+UID:b703965845e02906-2026-12-04@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T134500Z
+DTEND:20261204T154500Z
+SUMMARY:Design School S8: Taking your design process deeper with AI
+LOCATION:Bengaluru
+DESCRIPTION:Sudarshan Srinivas (Senior Product Designer\, Razorpay) walks t
+ hrough how he uses AI agents across the design process while keeping judge
+ ment in the loop. Registration currently sold out.\nRegister: https://luma
+ .com/zz3axu90
+URL:https://luma.com/zz3axu90
+END:VEVENT
+BEGIN:VEVENT
+UID:d8f30010d7d73a0a-2026-12-04@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T123000Z
+DTEND:20261204T143000Z
+SUMMARY:Who Speaks Next? Inside the Decision Layer of Voice AI
+LOCATION:Vaani HQ\, L-67\, 3rd Main Rd\, Sector 6\, HSR Layout\, HSR Layout
+ \, Bengaluru
+DESCRIPTION:Closed-door paper reading for ~15 people on how real-time full-
+ duplex voice systems decide when to speak\, listen\, interrupt or hold.\nR
+ egister: https://luma.com/dje7mi8d
+URL:https://luma.com/dje7mi8d
+END:VEVENT
+BEGIN:VEVENT
+UID:6db3adf9b19479ad-2026-12-04@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T130000Z
+DTEND:20261204T150000Z
+SUMMARY:Deep-Tech Fridays by Java Capital
+LOCATION:BHIVE Platinum\, 100ft Road\, Indiranagar\, Indiranagar\, Bengalur
+ u
+DESCRIPTION:Weekly informal Friday gathering hosted by the Java Capital tea
+ m for deep-tech founders\, builders\, investors and researchers.\nRegister
+ : https://luma.com/kh7cgk4u
+URL:https://luma.com/kh7cgk4u
+END:VEVENT
+BEGIN:VEVENT
+UID:e6a15551c2833130-2026-12-04@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T120000Z
+DTEND:20261204T140000Z
+SUMMARY:Bengaluru Meetup: AI in B2B Marketing & FIRE Goals for Founders
+LOCATION:J. P. Nagar\, Bengaluru
+DESCRIPTION:A 10-founder roundtable on using AI in B2B marketing alongside 
+ planning personal financial independence.\nRegister: https://luma.com/hfha
+ dvy1
+URL:https://luma.com/hfhadvy1
+END:VEVENT
+BEGIN:VEVENT
+UID:23cd7a1457458df4-2026-12-04@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Fintech India Innovation Summit 2026
+LOCATION:Vivanta Bengaluru\, Residency Road\, Residency Road\, Bengaluru
+DESCRIPTION:One-day fintech innovation summit with conference sessions and 
+ an exhibition in Bengaluru.\nRegister: https://www.fintechindiaexpo.com/in
+ novation-summit
+URL:https://www.fintechindiaexpo.com/innovation-summit
 END:VEVENT
 BEGIN:VEVENT
 UID:1da34866e27b28db-2026-12-05@nammatechevents
@@ -715,6 +792,31 @@ DESCRIPTION:Hackathon to build multi-agent systems that communicate and del
  egate tasks\, using sponsor platforms Lyzr\, AdaL\, Finch and Band.\nRegis
  ter: https://luma.com/pmntx4p4
 URL:https://luma.com/pmntx4p4
+END:VEVENT
+BEGIN:VEVENT
+UID:2e7009e77ed80550-2026-12-05@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T060000Z
+DTEND:20261205T080000Z
+SUMMARY:Design School S9: From tabooto to trust | Building the Happy Period
+ s App
+LOCATION:Bengaluru
+DESCRIPTION:Mansi Dave (Group Product Designer\, DP World) shares the 0-to-
+ 1 story of designing the Happy Periods app and workshops in a taboo space.
+  Registration currently sold out.\nRegister: https://luma.com/e7zukwru
+URL:https://luma.com/e7zukwru
+END:VEVENT
+BEGIN:VEVENT
+UID:758f1b0da932b4aa-2026-12-05@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T083000Z
+DTEND:20261205T103000Z
+SUMMARY:GTM Rewind 2.0
+LOCATION:Bengaluru
+DESCRIPTION:Experiential afternoon on the GTM bets for 2027: what built pip
+ eline\, what flopped and what's next\, with team games and discussions.\nR
+ egister: https://luma.com/aic-gtm-rewind-2
+URL:https://luma.com/aic-gtm-rewind-2
 END:VEVENT
 BEGIN:VEVENT
 UID:7c9776740aaed84f-2026-12-06@nammatechevents
@@ -1272,6 +1374,44 @@ DESCRIPTION:The 14th edition of ET Edge's GCC Summit\, themed 'GCCs Unbound
 URL:https://gcc-insights.et-edge.com/summit/2026-bengaluru-dec/
 END:VEVENT
 BEGIN:VEVENT
+UID:cf66f8c8fe0546e8-2026-12-10@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261210T043000Z
+DTEND:20261210T063000Z
+SUMMARY:Bangalore Hackathon: Beyond tool calling with MCP
+LOCATION:Quad AI School of Technology and Business\, 27th Main Rd\, Sector 
+ 1\, HSR Layout\, HSR Layout\, Bengaluru
+DESCRIPTION:Free one-day in-person hackathon to build MCP-powered AI agents
+  that take actions\; approval required and problem statements shared with 
+ shortlisted participants.\nRegister: https://luma.com/bangalore-hackathon
+URL:https://luma.com/bangalore-hackathon
+END:VEVENT
+BEGIN:VEVENT
+UID:a1f16afea5d38236-2026-12-10@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261210T120000Z
+DTEND:20261210T140000Z
+SUMMARY:AI Bias Hunt: Navigating Ethics\, Decisions and AI Accountability
+LOCATION:Swissnex in India\, 26 Rest House Crescent Road\, Ashok Nagar\, As
+ hok Nagar\, Bengaluru
+DESCRIPTION:Interactive simulation on AI ethics showing how bias gets entre
+ nched in AI systems and how to detect and mitigate it.\nRegister: https://
+ swissnex.org/event/bias-hunt/
+URL:https://swissnex.org/event/bias-hunt/
+END:VEVENT
+BEGIN:VEVENT
+UID:0d76bb8c4dc47d9e-2026-12-10@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261210T130000Z
+DTEND:20261210T150000Z
+SUMMARY:Hiring for the AI-first Startup - a Talent Mosaic HR Mixer
+LOCATION:80 Feet Rd\, 4th Block\, Koramangala\, Koramangala\, Bengaluru
+DESCRIPTION:Off-the-record evening for 30-40 HR and talent leaders on what 
+ AI-native talent looks like and how to hire for it.\nRegister: https://lum
+ a.com/05p5s9kv
+URL:https://luma.com/05p5s9kv
+END:VEVENT
+BEGIN:VEVENT
 UID:ef7e6792e2be4180-2026-12-11@nammatechevents
 DTSTAMP:20261202T000000Z
 DTSTART:20261211T123000Z
@@ -1427,6 +1567,19 @@ DESCRIPTION:Closed-door evening roundtable by IDC and Oracle on how Indian
  ome address at 7:00 PM.\nRegister: https://event.idc.com/event/idcoraclebg
  rt/
 URL:https://event.idc.com/event/idcoraclebgrt/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ab85c682c0f3ba4-2026-12-11@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261211T123000Z
+DTEND:20261211T143000Z
+SUMMARY:Demo Nights: AI\, SaaS & Deeptech Only
+LOCATION:Enzyme HSR 17\, 19th Cross Rd\, Sector 2\, HSR Layout\, HSR Layout
+ \, Bengaluru
+DESCRIPTION:Evening where AI\, SaaS and deeptech founders and independent b
+ uilders demo what they're building and how they built it.\nRegister: https
+ ://luma.com/9nrhouhc
+URL:https://luma.com/9nrhouhc
 END:VEVENT
 BEGIN:VEVENT
 UID:80f58171d8664a99-2026-12-12@nammatechevents
@@ -1759,6 +1912,80 @@ DESCRIPTION:A follow-on Saturday session of Rootconf 2026 with talks on Tra
 URL:https://hasgeek.com/rootconf/2026/schedule
 END:VEVENT
 BEGIN:VEVENT
+UID:89fb071b5371c6d9-2026-12-12@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261212T113000Z
+DTEND:20261212T133000Z
+SUMMARY:CyberSwaraj: They Warned Us
+LOCATION:Bengaluru
+DESCRIPTION:Watch party of a film about the internet and tracking\, followe
+ d by an open discussion on privacy and surveillance.\nRegister: https://lu
+ ma.com/b0vusjr0
+URL:https://luma.com/b0vusjr0
+END:VEVENT
+BEGIN:VEVENT
+UID:cbea1e18d0d5ee4b-2026-12-12@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261212T093000Z
+DTEND:20261212T113000Z
+SUMMARY:Bio+AI Bengaluru Salon #1
+LOCATION:Bitshala Bitspace\, 365 Spaces\, 17th B Cross\, Sector 6\, HSR Lay
+ out\, HSR Layout\, Bengaluru
+DESCRIPTION:Inaugural salon on using AI agents and local compute for biolog
+ y and personal health data\, with live show-and-tell instead of talks.\nRe
+ gister: https://luma.com/cp9wl9rr
+URL:https://luma.com/cp9wl9rr
+END:VEVENT
+BEGIN:VEVENT
+UID:ba6efc36ea6f68b4-2026-12-12@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261212T043000Z
+DTEND:20261212T063000Z
+SUMMARY:Practical AI for Non-Tech People
+LOCATION:Koramangala\, Bengaluru
+DESCRIPTION:Hands-on 3-hour no-code workshop on using AI tools for everyday
+  work on your own laptop or phone.\nRegister: https://luma.com/o44smdbe
+URL:https://luma.com/o44smdbe
+END:VEVENT
+BEGIN:VEVENT
+UID:70c17c5f1a9d7804-2026-12-12@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261212T130000Z
+DTEND:20261212T150000Z
+SUMMARY:WIP India Year-end Party
+LOCATION:HSR Layout\, Bengaluru
+DESCRIPTION:Invite-only year-end social for founders\, operators and innova
+ tion leaders around leadership\, AI and scaling.\nRegister: https://luma.c
+ om/2mw9athi
+URL:https://luma.com/2mw9athi
+END:VEVENT
+BEGIN:VEVENT
+UID:47e7a84c74010490-2026-12-12@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261212T093000Z
+DTEND:20261212T113000Z
+SUMMARY:Monthly Meetup - December 2026: AI\, Business & E-Commerce
+LOCATION:CodeTrappers\, 2nd Floor\, Sony World Signal\, SJR Koramangala\, 1
+ 00 Feet Rd\, Koramangala\, Bengaluru
+DESCRIPTION:Monthly WordPress Bengaluru meetup focused on AI\, business and
+  e-commerce.\nRegister: https://www.meetup.com/bengaluruwordpress/events/3
+ 17606744/
+URL:https://www.meetup.com/bengaluruwordpress/events/317606744/
+END:VEVENT
+BEGIN:VEVENT
+UID:667a5181a3504842-2026-12-12@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261212T050000Z
+DTEND:20261212T070000Z
+SUMMARY:WFC | Entrepreneurs Meet Bengaluru 2026
+LOCATION:2gethr @ORR\, Outer Ring Road\, Outer Ring Road\, Bengaluru
+DESCRIPTION:Entrepreneurs networking meet in Bengaluru.\nRegister: https://
+ www.eventbrite.com/e/wfc-entrepreneurs-meet-bengaluru-2026-tickets-2005367
+ 124051
+URL:https://www.eventbrite.com/e/wfc-entrepreneurs-meet-bengaluru-2026-tick
+ ets-2005367124051
+END:VEVENT
+BEGIN:VEVENT
 UID:96ea447342f5585b-2026-12-13@nammatechevents
 DTSTAMP:20261202T000000Z
 DTSTART:20261213T043000Z
@@ -1951,6 +2178,18 @@ DESCRIPTION:Invite-only evening with two short talks and a fireside on gove
  rning AI without rebuilding compliance from scratch.\nRegister: https://lu
  ma.com/sprinto-neenopal-cxo-compliance-supper
 URL:https://luma.com/sprinto-neenopal-cxo-compliance-supper
+END:VEVENT
+BEGIN:VEVENT
+UID:ff71f0c48ed6697a-2026-12-17@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261217T113000Z
+DTEND:20261217T133000Z
+SUMMARY:Brand Builders + Founders Mixer\, Bangalore by SuperStuff
+LOCATION:Indiranagar\, Bengaluru
+DESCRIPTION:Second edition of SuperStuff's Bangalore mixer bringing founder
+ s and marketing leaders together over drinks in Indiranagar.\nRegister: ht
+ tps://luma.com/jqbvqqvu
+URL:https://luma.com/jqbvqqvu
 END:VEVENT
 BEGIN:VEVENT
 UID:d0e1b6e927d19b09-2026-12-18@nammatechevents
@@ -2192,6 +2431,54 @@ DESCRIPTION:Playful speculative design-fiction workshop imagining futures s
 URL:https://luma.com/l2mtrsg5
 END:VEVENT
 BEGIN:VEVENT
+UID:a8ad10139e6b236d-2026-12-19@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261219T103000Z
+DTEND:20261219T123000Z
+SUMMARY:Caffeinated Hours | Security Circle
+LOCATION:HSR Layout\, Bengaluru
+DESCRIPTION:Informal cafe meetup for security folks with no talks or agenda
+ \, just conversations.\nRegister: https://luma.com/tpvbpmjx
+URL:https://luma.com/tpvbpmjx
+END:VEVENT
+BEGIN:VEVENT
+UID:6584151555a61c01-2026-12-19@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261219T043000Z
+DTEND:20261219T063000Z
+SUMMARY:[Bangalore] Enterprise AI Meetup (December Edition)
+LOCATION:Bellandur\, Bengaluru
+DESCRIPTION:AICamp Enterprise AI showcase with tech talks on GenAI\, LLMs a
+ nd agents plus networking\; speakers TBA.\nRegister: https://luma.com/kjj2
+ efjt
+URL:https://luma.com/kjj2efjt
+END:VEVENT
+BEGIN:VEVENT
+UID:81d4b7c030d94177-2026-12-19@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261219T123000Z
+DTEND:20261219T143000Z
+SUMMARY:Year End Celebration with Neon
+LOCATION:Amicii Bar & Kitchen\, 100 Feet Rd\, Indiranagar 1st Stage\, Indir
+ anagar\, Bengaluru
+DESCRIPTION:Neon Fund's year-end get-together for its founders\, investors 
+ and friends.\nRegister: https://luma.com/07seg8bl
+URL:https://luma.com/07seg8bl
+END:VEVENT
+BEGIN:VEVENT
+UID:07c4d19173071362-2026-12-19@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261219T113000Z
+DTEND:20261219T133000Z
+SUMMARY:Startup Mixer (Bengaluru)
+LOCATION:Koramangala 6th Block\, Bengaluru
+DESCRIPTION:Curated\, limited-attendee networking mixer for founders\, CXOs
+ \, investors and industry veterans.\nRegister: https://www.eventbrite.com/
+ e/startup-mixer-bengaluru-tickets-2004495343532
+URL:https://www.eventbrite.com/e/startup-mixer-bengaluru-tickets-2004495343
+ 532
+END:VEVENT
+BEGIN:VEVENT
 UID:355d0605c543ffeb-2026-12-20@nammatechevents
 DTSTAMP:20261202T000000Z
 DTSTART:20261220T123000Z
@@ -2203,6 +2490,18 @@ DESCRIPTION:Closed-door dinner on how AI agents are changing engineering wo
  rk and what institutions should do about it.\nRegister: https://luma.com/a
  i-rjbs
 URL:https://luma.com/ai-rjbs
+END:VEVENT
+BEGIN:VEVENT
+UID:667fd1101eb4b422-2026-12-20@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261220T063000Z
+DTEND:20261220T083000Z
+SUMMARY:CyberSwaraj: Privacy for Small Business Owners
+LOCATION:Muneswara Nagar\, Bengaluru
+DESCRIPTION:Hands-on workshop on GDPR/CCPA/DPDP basics\, privacy-friendly t
+ ools and transparent data policies for small businesses.\nRegister: https:
+ //luma.com/kas19tvr
+URL:https://luma.com/kas19tvr
 END:VEVENT
 BEGIN:VEVENT
 UID:52602eebb8975f2c-2026-12-21@nammatechevents
@@ -2276,6 +2575,30 @@ URL:https://www.meetup.com/startups-entrepreneurs-network-senex-by-cedat/ev
  ents/317617325/
 END:VEVENT
 BEGIN:VEVENT
+UID:017406e1b7ee74b4-2026-12-26@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261226T063000Z
+DTEND:20261226T083000Z
+SUMMARY:Hackyard House: Cohort 01
+LOCATION:BTM Layout\, Bengaluru
+DESCRIPTION:Four-week live-in residency for 20 AI/deep-tech founders buildi
+ ng for global customers\, ending with an investor Demo Day on 23 Jan\; sel
+ ection by interview.\nRegister: https://luma.com/uvr96v48
+URL:https://luma.com/uvr96v48
+END:VEVENT
+BEGIN:VEVENT
+UID:eb6f4efcd7079517-2026-12-27@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261227T053000Z
+DTEND:20261227T073000Z
+SUMMARY:Open Source Contribution Social | Bengaluru
+LOCATION:Bengaluru
+DESCRIPTION:Free in-person social for developers and first-time contributor
+ s to meet and learn about contributing to open source.\nRegister: https://
+ luma.com/13x30mvk
+URL:https://luma.com/13x30mvk
+END:VEVENT
+BEGIN:VEVENT
 UID:a01a138111b9a2b1-2026-12-29@nammatechevents
 DTSTAMP:20261202T000000Z
 DTSTART;VALUE=DATE:20261229
@@ -2325,6 +2648,19 @@ LOCATION:Bengaluru (HSR Layout) – exact address shown to registered guest
 DESCRIPTION:Building something? Before you write more code\, talk to real u
  sers who don’t owe you politeness.\nRegister: https://luma.com/d48b5i34
 URL:https://luma.com/d48b5i34
+END:VEVENT
+BEGIN:VEVENT
+UID:97d5f27b95755a02-2027-01-04@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270118
+SUMMARY:BNEW 2027: Bangalore Neuromorphic Engineering Workshop
+LOCATION:Indian Institute of Science (IISc)\, IISc / Malleshwaram\, Bengalu
+ ru
+DESCRIPTION:Two-week training workshop in neuromorphic engineering\, a sist
+ er workshop to Telluride\, held at IISc Bangalore.\nRegister: https://bnew
+ workshop.com/
+URL:https://bnewworkshop.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:81cfc96ccae13ffb-2027-01-05@nammatechevents
@@ -2954,6 +3290,18 @@ DESCRIPTION:Academic conference on AI\, big data\, cloud computing\, sustai
 URL:https://icoeca.com/2027/
 END:VEVENT
 BEGIN:VEVENT
+UID:d4c6c8d06a1e0995-2027-03-13@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20270313T051500Z
+DTEND:20270313T071500Z
+SUMMARY:Quarterly Large Scale Production Engineering (LSPE) meet up
+LOCATION:Yahoo!\, Torrey Pines\, EGL Business Park\, Domlur\, Domlur\, Beng
+ aluru
+DESCRIPTION:Quarterly LSPE community meetup with keynote\, talks (TBA) and 
+ open forum.\nRegister: https://www.meetup.com/lspe-in/events/308930915/
+URL:https://www.meetup.com/lspe-in/events/308930915/
+END:VEVENT
+BEGIN:VEVENT
 UID:11176240f21b9569-2027-03-16@nammatechevents
 DTSTAMP:20261202T000000Z
 DTSTART:20270316T033000Z
@@ -2977,5 +3325,17 @@ DESCRIPTION:Two-day AI and deep-tech summit and awards by Entrepreneur Indi
  a\, with multiple stages\, an exhibition and startup programming.\nRegiste
  r: https://www.entrepreneurindia.com/techshow/packages.php
 URL:https://www.entrepreneurindia.com/techshow/packages.php
+END:VEVENT
+BEGIN:VEVENT
+UID:f7b53ec978ef3282-2027-03-20@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20270320T050000Z
+DTEND:20270320T070000Z
+SUMMARY:Python Meetup (BangPypers)
+LOCATION:To Be Announced\, Bengaluru
+DESCRIPTION:Monthly BangPypers Python meetup\; venue and agenda to be annou
+ nced\, RSVP opens three weeks before.\nRegister: https://www.meetup.com/ba
+ ngpypers/events/315439160/
+URL:https://www.meetup.com/bangpypers/events/315439160/
 END:VEVENT
 END:VCALENDAR

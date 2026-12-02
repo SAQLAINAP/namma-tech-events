@@ -8,6 +8,19 @@ X-WR-TIMEZONE:Asia/Kolkata
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:b93ad2d5bd8d7715-2026-12-05@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T004500Z
+DTEND:20261205T024500Z
+SUMMARY:Banashankari Cycling Club – Morning Ride to Lalbagh
+LOCATION:KTM Showroom\, Hosakerehalli\, Hosakerehalli\, Bengaluru
+DESCRIPTION:Morning group ride from Hosakerehalli to Lalbagh (6:15–8:30 A
+ M)\, repeating every Saturday and Sunday until 26 Dec 2026. Route details 
+ are to be shared closer to the ride.\nRegister: https://www.meetup.com/ban
+ ashankari-cycling/events/317623903/
+URL:https://www.meetup.com/banashankari-cycling/events/317623903/
+END:VEVENT
+BEGIN:VEVENT
 UID:aa1867cc26dfcccc-2026-12-05@nammatechevents
 DTSTAMP:20261202T000000Z
 DTSTART:20261205T013000Z
@@ -106,6 +119,19 @@ DESCRIPTION:Night race with marathon\, 31.6K\, half\, 10K and 5K starting f
 URL:https://bharatmidnightmarathon.run/bengaluru/
 END:VEVENT
 BEGIN:VEVENT
+UID:1c1ed3d3f098bd0c-2026-12-05@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T113000Z
+DTEND:20261205T133000Z
+SUMMARY:The Lock In – Winter Arc Workout (Stride Run Club)
+LOCATION:Concept 01\, Koramangala\, Koramangala\, Bengaluru
+DESCRIPTION:A four-phase cross-training workout by Stride Run Club\, held a
+ s part of the Winter Arc collection launch.\nRegister: https://www.endorfi
+ n.run/clubs/striderunclub/events/0e6516ee-797a-411d-9d23-cd19df2191cb
+URL:https://www.endorfin.run/clubs/striderunclub/events/0e6516ee-797a-411d-
+ 9d23-cd19df2191cb
+END:VEVENT
+BEGIN:VEVENT
 UID:89d7a7239dfd9922-2026-12-05@nammatechevents
 DTSTAMP:20261202T000000Z
 DTSTART:20261205T040000Z
@@ -198,6 +224,19 @@ DESCRIPTION:Box cricket tournament with 6-over matches in a league + knocko
  xperience-details/densparq-sixer-sunday-bengaluru-2026-12-06
 URL:https://playo.co/experience-details/densparq-sixer-sunday-bengaluru-202
  6-12-06
+END:VEVENT
+BEGIN:VEVENT
+UID:1a464c11bac65623-2026-12-06@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART:20261206T013000Z
+DTEND:20261206T033000Z
+SUMMARY:Easy Sunday Walk & Conversation at Sankey Tank
+LOCATION:Sankey Tank\, Kodandarampura\, Malleshwaram\, Malleshwaram\, Benga
+ luru
+DESCRIPTION:Relaxed social walk around Sankey Tank with no set pace or dist
+ ance (7:00–8:30 AM). Repeats every Sunday until 12 Mar 2027.\nRegister: 
+ https://www.meetup.com/bangalore-40-social-circle/events/317638071/
+URL:https://www.meetup.com/bangalore-40-social-circle/events/317638071/
 END:VEVENT
 BEGIN:VEVENT
 UID:0eceed69f9f932f5-2026-12-06@nammatechevents
@@ -762,6 +801,20 @@ DESCRIPTION:New Year Sunday-morning community run around Sankey Lake with m
  ganiser's social media.\nRegister: https://happeningnext.com/event/namma-s
  ankey-ota-eid3a0e7qhlx5
 URL:https://happeningnext.com/event/namma-sankey-ota-eid3a0e7qhlx5
+END:VEVENT
+BEGIN:VEVENT
+UID:884ef0c56aa1c2b7-2027-01-09@nammatechevents
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:ADRI Hybrid Fitness Challenge
+LOCATION:Lakshyan Sports Academy\, Bengaluru
+DESCRIPTION:A hybrid fitness challenge testing strength and endurance acros
+ s multiple categories\, listed by Stride Run Club.\nRegister: https://www.
+ endorfin.run/clubs/striderunclub/events/783a6847-2859-4cba-ba49-b9819e63d2
+ e6
+URL:https://www.endorfin.run/clubs/striderunclub/events/783a6847-2859-4cba-
+ ba49-b9819e63d2e6
 END:VEVENT
 BEGIN:VEVENT
 UID:c4cccd933efd80ad-2027-01-09@nammatechevents
