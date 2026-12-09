@@ -164,6 +164,20 @@ URL:https://www.playmatches.com/bengaluru/tournaments/golden-masters-badmin
  ton-tournament/97d31f0b-b9db-4f65-83a7-436ed79a7217
 END:VEVENT
 BEGIN:VEVENT
+UID:1b2905b90795cf4a-2026-12-12@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261212T103000Z
+DTEND:20261212T123000Z
+SUMMARY:Hyrox Simulation at The Fit Ground
+LOCATION:The Fit Ground\, 4th floor\, 147/I\, 8th Main Rd\, 3rd Block\, Kor
+ amangala\, Bengaluru 560034\, Koramangala\, Bengaluru
+DESCRIPTION:HYROX technique masterclass (SkiErg\, sleds\, burpee broad jump
+ s\, rowing\, carries\, lunges\, wall balls) followed by a 60-minute race s
+ imulation and cool-down.\nRegister: https://www.district.in/events/hyrox-s
+ imulation-aug9-2025-buy-tickets
+URL:https://www.district.in/events/hyrox-simulation-aug9-2025-buy-tickets
+END:VEVENT
+BEGIN:VEVENT
 UID:5683422d34d41114-2026-12-12@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261212T023000Z
@@ -178,23 +192,6 @@ DESCRIPTION:Knockout badminton championship with open men's/women's and jun
  026/b647bb2f-ecb8-4ffa-990d-7fc722913647
 URL:https://www.playmatches.com/bengaluru/tournaments/kempapura-indoor-stad
  ium-badminton-championship-2026/b647bb2f-ecb8-4ffa-990d-7fc722913647
-END:VEVENT
-BEGIN:VEVENT
-UID:e07a07fa51771c4f-2026-12-12@nammatechevents
-DTSTAMP:20261209T000000Z
-DTSTART:20261212T040000Z
-DTEND:20261212T060000Z
-SUMMARY:Krida Station Mixed Corporate Table Tennis Tournament 2026
-LOCATION:PaanchaJanya Table Tennis Academy (PYTTA)\, Ranka Colony Rd\, BTM 
- Layout 2nd Stage\, Bengaluru 560076\, BTM Layout\, Bengaluru
-DESCRIPTION:Two-day corporate table tennis event with team events on 12 Dec
-  and singles/doubles on 13 Dec\, with prize money up to ₹10\,000.\nRegis
- ter: https://www.playmatches.com/bengaluru/tournaments/krida-station-in-as
- sociation-with-paanchajanya-table-tennis-academy-pytta-presents-mixed-corp
- orate-table-tennis-tournament/a1b49a5e-214b-4260-8dd0-80cdf43dbc0a
-URL:https://www.playmatches.com/bengaluru/tournaments/krida-station-in-asso
- ciation-with-paanchajanya-table-tennis-academy-pytta-presents-mixed-corpor
- ate-table-tennis-tournament/a1b49a5e-214b-4260-8dd0-80cdf43dbc0a
 END:VEVENT
 BEGIN:VEVENT
 UID:f559a82e090a8095-2026-12-12@nammatechevents
@@ -373,6 +370,53 @@ URL:https://www.playmatches.com/bengaluru/tournaments/free-style-smashers-b
  adminton-tournament/be0b8e8e-a9e3-4e7e-a28b-c8cd2acc3f00
 END:VEVENT
 BEGIN:VEVENT
+UID:7625c0e1927f31dd-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T113000Z
+DTEND:20261213T133000Z
+SUMMARY:Hndrd Shuttleverse – Gamified Badminton
+LOCATION:Feather Touch Sports Arena\, 22/1A\, 24th Main Rd\, BOB Colony\, J
+ P Nagar 7th Phase\, Bengaluru\, JP Nagar\, Bengaluru
+DESCRIPTION:Gamified badminton evening with music where each court runs a d
+ ifferent game format\, from fun activities to competitive matches\; player
+ s collect stamps on a Shuttleverse passport to redeem for merch.\nRegister
+ : https://www.district.in/events/hndrd-shuttleverse-dec13-2026-buy-tickets
+URL:https://www.district.in/events/hndrd-shuttleverse-dec13-2026-buy-ticket
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:c9cc709ba18727be-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T003000Z
+DTEND:20261213T023000Z
+SUMMARY:Kiprun Community Run with Decathlon Anubhava
+LOCATION:Decathlon Anubhava\, Survey No-78/10\, A2 - Chikkajala Village\, B
+ ellary Road\, Bangalore 562157\, Chikkajala / Bellary Road\, Bengaluru
+DESCRIPTION:First of Kiprun by Decathlon's new twice-monthly community runs
+ \, starting from Decathlon Anubhava on Bellary Road\; roads stay open\, so
+  runners follow pedestrian rules.\nRegister: https://playo.co/experience-d
+ etails/kiprun-community-run-with-decathlon-anubhava-bengaluru-2026-12-13
+URL:https://playo.co/experience-details/kiprun-community-run-with-decathlon
+ -anubhava-bengaluru-2026-12-13
+END:VEVENT
+BEGIN:VEVENT
+UID:e07a07fa51771c4f-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T040000Z
+DTEND:20261213T060000Z
+SUMMARY:Krida Station Mixed Corporate Table Tennis Tournament 2026
+LOCATION:PaanchaJanya Table Tennis Academy (PYTTA)\, Ranka Colony Rd\, BTM 
+ Layout 2nd Stage\, Bengaluru 560076\, BTM Layout\, Bengaluru
+DESCRIPTION:Two-day corporate table tennis event with team events on 12 Dec
+  and singles/doubles on 13 Dec\, with prize money up to ₹10\,000.\nRegis
+ ter: https://www.playmatches.com/bengaluru/tournaments/krida-station-in-as
+ sociation-with-paanchajanya-table-tennis-academy-pytta-presents-mixed-corp
+ orate-table-tennis-tournament/a1b49a5e-214b-4260-8dd0-80cdf43dbc0a
+URL:https://www.playmatches.com/bengaluru/tournaments/krida-station-in-asso
+ ciation-with-paanchajanya-table-tennis-academy-pytta-presents-mixed-corpor
+ ate-table-tennis-tournament/a1b49a5e-214b-4260-8dd0-80cdf43dbc0a
+END:VEVENT
+BEGIN:VEVENT
 UID:4842e216a72186ab-2026-12-13@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261213
@@ -509,6 +553,20 @@ DESCRIPTION:Club's Endorfin page states 'We run on Saturday 6:30AM'\; meeti
 URL:https://www.endorfin.run/clubs/hsrrunsportsclub
 END:VEVENT
 BEGIN:VEVENT
+UID:1b2905b90795cf4a-2026-12-19@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261219T103000Z
+DTEND:20261219T123000Z
+SUMMARY:Hyrox Simulation at The Fit Ground
+LOCATION:The Fit Ground\, 4th floor\, 147/I\, 8th Main Rd\, 3rd Block\, Kor
+ amangala\, Bengaluru 560034\, Koramangala\, Bengaluru
+DESCRIPTION:HYROX technique masterclass (SkiErg\, sleds\, burpee broad jump
+ s\, rowing\, carries\, lunges\, wall balls) followed by a 60-minute race s
+ imulation and cool-down.\nRegister: https://www.district.in/events/hyrox-s
+ imulation-aug9-2025-buy-tickets
+URL:https://www.district.in/events/hyrox-simulation-aug9-2025-buy-tickets
+END:VEVENT
+BEGIN:VEVENT
 UID:f391de41ab68beb5-2026-12-19@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261219
@@ -537,6 +595,23 @@ DESCRIPTION:Four-hour men's and women's intermediate doubles badminton tour
 URL:https://www.playmatches.com/bengaluru/tournaments/krida-station-present
  s-open-intermediate-doubles-tournament/a110ffcd-4edc-4f41-82a7-1b6df8f6544
  4
+END:VEVENT
+BEGIN:VEVENT
+UID:08d3213346a01715-2026-12-19@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261219T023000Z
+DTEND:20261219T043000Z
+SUMMARY:Racket Rush T. Dasarahalli Badminton Premier League – Season 4
+LOCATION:Zeal Badminton & Sports Elite (ZEAL BASE)\, Navy Layout\, Chikkaba
+ navara\, Bengaluru\, Chikkabanavara / T. Dasarahalli\, Bengaluru
+DESCRIPTION:Two-day badminton premier league (Season 4) run by Racket Rush 
+ Badminton Academy\, with open and age-group player categories for men and 
+ women.\nRegister: https://www.playmatches.com/bengaluru/tournaments/racket
+ -rush-badminton-academy-presents-t-dasarahalli-badminton-premier-league-se
+ ason-4-2026/00a070de-32d7-4615-9199-bc4b618ce469
+URL:https://www.playmatches.com/bengaluru/tournaments/racket-rush-badminton
+ -academy-presents-t-dasarahalli-badminton-premier-league-season-4-2026/00a
+ 070de-32d7-4615-9199-bc4b618ce469
 END:VEVENT
 BEGIN:VEVENT
 UID:0c16dfa3b5baafe9-2026-12-19@nammatechevents
@@ -591,6 +666,20 @@ DESCRIPTION:One-day badminton tournament with 11 skill-based singles and do
  uttles-badminton-tournament/ea81649f-f728-4b2a-a634-c0611fa71a06
 URL:https://www.playmatches.com/bengaluru/tournaments/battle-of-shuttles-ba
  dminton-tournament/ea81649f-f728-4b2a-a634-c0611fa71a06
+END:VEVENT
+BEGIN:VEVENT
+UID:44db91395bc643f3-2026-12-20@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261220T083000Z
+DTEND:20261220T103000Z
+SUMMARY:Core X Santa Run for Kids
+LOCATION:Decathlon Bannerghatta\, Bannerghatta Road\, Bengaluru
+DESCRIPTION:Festive kids' 6-station mini obstacle circuit (ladder jump\, po
+ wer push\, target throw\, hurdle hops\, sack run\, balloon burst with pare
+ nts) at Decathlon Bannerghatta.\nRegister: https://playo.co/experience-det
+ ails/core-x-presents-santa-run-for-kids-bengaluru-2026-12-20
+URL:https://playo.co/experience-details/core-x-presents-santa-run-for-kids-
+ bengaluru-2026-12-20
 END:VEVENT
 BEGIN:VEVENT
 UID:592efc629dce5e79-2026-12-20@nammatechevents
@@ -730,6 +819,20 @@ DESCRIPTION:Club's Endorfin page states 'We run on Saturday 6:30AM'\; meeti
  ion Run that day).\nRegister: https://www.endorfin.run/clubs/hsrrunsportsc
  lub
 URL:https://www.endorfin.run/clubs/hsrrunsportsclub
+END:VEVENT
+BEGIN:VEVENT
+UID:1b2905b90795cf4a-2026-12-26@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261226T103000Z
+DTEND:20261226T123000Z
+SUMMARY:Hyrox Simulation at The Fit Ground
+LOCATION:The Fit Ground\, 4th floor\, 147/I\, 8th Main Rd\, 3rd Block\, Kor
+ amangala\, Bengaluru 560034\, Koramangala\, Bengaluru
+DESCRIPTION:HYROX technique masterclass (SkiErg\, sleds\, burpee broad jump
+ s\, rowing\, carries\, lunges\, wall balls) followed by a 60-minute race s
+ imulation and cool-down.\nRegister: https://www.district.in/events/hyrox-s
+ imulation-aug9-2025-buy-tickets
+URL:https://www.district.in/events/hyrox-simulation-aug9-2025-buy-tickets
 END:VEVENT
 BEGIN:VEVENT
 UID:0c16dfa3b5baafe9-2026-12-26@nammatechevents
@@ -974,6 +1077,20 @@ DESCRIPTION:Morning run at Cubbon Park (6–11 AM) listing medal\, T-shirt\
  egister: https://happeningnext.com/event/burn-x-fit-marathon-2027-eid1u7v9
  hhoxjf
 URL:https://happeningnext.com/event/burn-x-fit-marathon-2027-eid1u7v9hhoxjf
+END:VEVENT
+BEGIN:VEVENT
+UID:cba5360788a21034-2027-01-10@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:E-City Run 2027
+LOCATION:Infosys Grounds\, adjacent to ELCIA Complex\, Electronics City\, B
+ engaluru
+DESCRIPTION:Community and corporate run in Electronics City with 10K and 5K
+  timed runs and a 3K fun run. Proceeds support the ELCIA Trust Mid-Day Mea
+ l initiative for 5\,500+ government-school children.\nRegister: https://ww
+ w.novarace.in/events/e-city-run-2027/
+URL:https://www.novarace.in/events/e-city-run-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:77b7d25441aaa0b7-2027-01-10@nammatechevents

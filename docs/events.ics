@@ -198,6 +198,22 @@ DESCRIPTION:Evening graduation and networking meet celebrating 15 HealthTec
 URL:https://luma.com/n9rg4h0n
 END:VEVENT
 BEGIN:VEVENT
+UID:09cde90dfda7c42f-2026-12-09@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261209T130000Z
+DTEND:20261209T150000Z
+SUMMARY:The AI-Ready GCC: From Business Ambition to Technology Readiness - 
+ Bengaluru
+LOCATION:The Leela Palace\, 23 HAL Old Airport Rd\, Kodihalli\, Bengaluru 5
+ 60008\, HAL Old Airport Road\, Bengaluru
+DESCRIPTION:Invitation-based evening for GCC leaders on moving from AI ambi
+ tion to everyday adoption\, with expert sessions\, a live demo and a panel
+  on secure AI-ready devices (Windows 11 Pro\, Copilot\, Intel Core Ultra A
+ I PCs).\nRegister: https://ismg.events/custom-events/gcc-business-ambition
+ -bengaluru/
+URL:https://ismg.events/custom-events/gcc-business-ambition-bengaluru/
+END:VEVENT
+BEGIN:VEVENT
 UID:7da1593115391492-2026-12-09@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261209T113000Z
@@ -349,20 +365,6 @@ DESCRIPTION:Free hands-on workshop led by Microsoft engineers on building c
  d shared context.\nRegister: https://developer.microsoft.com/en-us/reactor
  /events/27841/
 URL:https://developer.microsoft.com/en-us/reactor/events/27841/
-END:VEVENT
-BEGIN:VEVENT
-UID:236147b6732d099e-2026-12-10@nammatechevents
-DTSTAMP:20261209T000000Z
-DTSTART:20261210T053000Z
-DTEND:20261210T073000Z
-SUMMARY:Gitar Workshop Bangalore: Avoid engineering burnout with AI code re
- view
-LOCATION:To be determined (Bengaluru)\, Bengaluru
-DESCRIPTION:Hands-on Sonar workshop on AI-driven development challenges and
-  agentic workflows\, showing how Gitar reviews PRs\, auto-fixes issues and
-  runs custom policies and workflows. Bring a laptop and GitHub account.\nR
- egister: https://www.sonarsource.com/events/gitar-workshop-bangalore/
-URL:https://www.sonarsource.com/events/gitar-workshop-bangalore/
 END:VEVENT
 BEGIN:VEVENT
 UID:8b3c949d0bfa2ebd-2026-12-10@nammatechevents
@@ -544,6 +546,22 @@ DESCRIPTION:Evening session with a technical demo on taking AI agents from
  ieval\, latency\, cost and observability.\nRegister: https://cio.economict
  imes.indiatimes.com/production-ready-ai-agents
 URL:https://cio.economictimes.indiatimes.com/production-ready-ai-agents
+END:VEVENT
+BEGIN:VEVENT
+UID:ecfbb024047cfdf4-2026-12-10@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261210T130000Z
+DTEND:20261210T150000Z
+SUMMARY:The Intelligent Enterprise: Times Group Think Tank with Brio Techno
+ logies and Google Cloud (Bengaluru)
+LOCATION:Bengaluru
+DESCRIPTION:Invitation-only executive think tank on unified data foundation
+ s\, specialised AI agents and governance for scaling enterprise AI\, with 
+ Brio Technologies and Google Cloud keynotes followed by a roundtable and d
+ inner. The Bengaluru edition is on 10 December\; the page does not name th
+ e venue.\nRegister: https://et-edge.com/roundtable/the-intelligent-enterpr
+ ise/
+URL:https://et-edge.com/roundtable/the-intelligent-enterprise/
 END:VEVENT
 BEGIN:VEVENT
 UID:aed82d81f9d48798-2026-12-10@nammatechevents
@@ -796,6 +814,22 @@ DESCRIPTION:Small invite-style evening hosted by Saturn Labs for people bui
  \, compute\, evals and sim-to-real\, with no panels or pitch decks.\nRegis
  ter: https://luma.com/xh4r6mll
 URL:https://luma.com/xh4r6mll
+END:VEVENT
+BEGIN:VEVENT
+UID:73a5dd8c25a661b0-2026-12-11@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261211T130000Z
+DTEND:20261211T150000Z
+SUMMARY:Cyber Resilience in the AI Era: Board Confidence vs. Operational Re
+ ality
+LOCATION:Conrad Bengaluru\, 25/3 Kensington Rd\, Halasuru\, Bengaluru 56000
+ 8\, Halasuru\, Bengaluru
+DESCRIPTION:ISMG executive discussion with Cohesity speakers (incl. Sanjay 
+ Poonen) on the gap between board-level assurances and operational security
+  reality as AI expands attack surfaces\, covering resilience metrics and A
+ I-era incident recovery.\nRegister: https://ismg.events/custom-events/cybe
+ r-resilience-in-the-ai-era/
+URL:https://ismg.events/custom-events/cyber-resilience-in-the-ai-era/
 END:VEVENT
 BEGIN:VEVENT
 UID:25e64b805062dd56-2026-12-11@nammatechevents
@@ -1567,6 +1601,21 @@ DESCRIPTION:Casual monthly house meetup near Indiranagar for people buildin
 URL:https://luma.com/ktg0m4ai
 END:VEVENT
 BEGIN:VEVENT
+UID:f4f25b7c1712327a-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T050000Z
+DTEND:20261213T070000Z
+SUMMARY:Indocrypt 2026 (27th International Conference on Cryptology in Indi
+ a)
+LOCATION:The Chancery Pavilion\, 135 Residency Road\, Residency Road\, Beng
+ aluru
+DESCRIPTION:Four-day annual international cryptology conference with tutori
+ als\, invited talks and paper sessions on post-quantum crypto\, cryptanaly
+ sis and quantum security. Early-bird closed on 4 Dec\; late registration f
+ ees apply.\nRegister: https://indocrypt2026.cdacb.in/
+URL:https://indocrypt2026.cdacb.in/
+END:VEVENT
+BEGIN:VEVENT
 UID:97adf70e56c2898e-2026-12-13@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261213T043000Z
@@ -1768,6 +1817,21 @@ URL:https://www.meetup.com/startups-entrepreneurs-network-senex-by-cedat/ev
  ents/317407461/
 END:VEVENT
 BEGIN:VEVENT
+UID:236147b6732d099e-2026-12-17@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261217T053000Z
+DTEND:20261217T073000Z
+SUMMARY:Gitar Workshop Bangalore: Avoid engineering burnout with AI code re
+ view
+LOCATION:Conçu Indiranagar\, 1089/A\, 12th Main Rd\, Indiranagar\, Bengalu
+ ru 560008\, Bengaluru
+DESCRIPTION:Hands-on Sonar workshop on AI-driven development challenges and
+  agentic workflows\, showing how Gitar reviews PRs\, auto-fixes issues and
+  runs custom policies and workflows. Bring a laptop and GitHub account.\nR
+ egister: https://www.sonarsource.com/events/gitar-workshop-bangalore/
+URL:https://www.sonarsource.com/events/gitar-workshop-bangalore/
+END:VEVENT
+BEGIN:VEVENT
 UID:792e6aac7c207727-2026-12-17@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261217T133000Z
@@ -1815,6 +1879,20 @@ DESCRIPTION:Second edition of SuperStuff's Bangalore mixer bringing founder
  s and marketing leaders together over drinks in Indiranagar.\nRegister: ht
  tps://luma.com/jqbvqqvu
 URL:https://luma.com/jqbvqqvu
+END:VEVENT
+BEGIN:VEVENT
+UID:fa30036647371c93-2026-12-17@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261220
+SUMMARY:ICEdge 2026: 2nd International Conference on Intelligent Computing 
+ and Systems at the Edge
+LOCATION:New Chemical Science Building\, Indian Institute of Science (IISc)
+ \, Malleswaram\, Bengaluru
+DESCRIPTION:Three-day international conference at IISc on AIoT and intellig
+ ent systems at the edge\, with paper and poster sessions\, speakers\, an R
+ &D showcase and student forum.\nRegister: https://icedge.org/
+URL:https://icedge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:d0e1b6e927d19b09-2026-12-18@nammatechevents
@@ -2594,6 +2672,22 @@ DESCRIPTION:Interactive futures-thinking workshop tracing 15 years of music
  -industry disruption and exploring where AI may take it.\nRegister: https:
  //luma.com/swbxwwr3
 URL:https://luma.com/swbxwwr3
+END:VEVENT
+BEGIN:VEVENT
+UID:bffbafb36f1c9fbb-2027-01-09@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270109T050000Z
+DTEND:20270109T070000Z
+SUMMARY:MuleSoft Bangalore Meetup: 10 Years of Meetups
+LOCATION:91Springboard\, 21 ITPL Main Road\, Mahadevapura\, Bengaluru 56004
+ 8\, Whitefield\, Bengaluru
+DESCRIPTION:In-person MuleSoft Bangalore community meetup marking 10 years 
+ of the group\, with two technical sessions\, a quiz and networking over fo
+ od\; session topics are still 'to be updated'.\nRegister: https://meetups.
+ mulesoft.com/events/details/mulesoft-bangalore-presents-10-years-of-meetup
+ s-placeholderinteresting-topics-under-discussion/
+URL:https://meetups.mulesoft.com/events/details/mulesoft-bangalore-presents
+ -10-years-of-meetups-placeholderinteresting-topics-under-discussion/
 END:VEVENT
 BEGIN:VEVENT
 UID:56cf8885c7bf708a-2027-01-11@nammatechevents
