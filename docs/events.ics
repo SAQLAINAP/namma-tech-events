@@ -516,6 +516,20 @@ DESCRIPTION:Weekly hybrid paper-reading session on robotics\, physical AI a
 URL:https://luma.com/yzjov3lh
 END:VEVENT
 BEGIN:VEVENT
+UID:aed82d81f9d48798-2026-12-10@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261210T123000Z
+DTEND:20261210T143000Z
+SUMMARY:From Data to Intelligence. From Intelligence to Action. (CXO roundt
+ able with MongoDB and Google Cloud)
+LOCATION:Artezia\, Bengaluru\, Bengaluru
+DESCRIPTION:Evening roundtable on taking AI apps from pilot to production: 
+ breaking data silos\, RAG and vector search at scale\, stateful multi-agen
+ t workflows and real-time personalisation.\nRegister: https://www.strategi
+ nk.com/events/2026/roundtable/data-to-action
+URL:https://www.strategink.com/events/2026/roundtable/data-to-action
+END:VEVENT
+BEGIN:VEVENT
 UID:442f81724762646c-2026-12-10@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261210T040000Z
@@ -1658,6 +1672,19 @@ DESCRIPTION:Founder roundtable with NVIDIA and SenseAI Ventures on AI appli
 URL:https://luma.com/jyuex7jw
 END:VEVENT
 BEGIN:VEVENT
+UID:c28fed4ab3f7e655-2026-12-16@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261216T030000Z
+DTEND:20261216T050000Z
+SUMMARY:.conf26 Unpacked Bengaluru
+LOCATION:JW Marriott Hotel Bengaluru\, Vittal Mallya Road\, Bengaluru
+DESCRIPTION:Half-day briefing bringing the main announcements and product n
+ ews from Splunk .conf26 to Bengaluru\, with a demo zone and networking lun
+ ch. The agenda on the page is still a placeholder.\nRegister: https://disc
+ over.splunk.com/Bangalore_conf_unpacked.html
+URL:https://discover.splunk.com/Bangalore_conf_unpacked.html
+END:VEVENT
+BEGIN:VEVENT
 UID:7c5c26e62d3122a0-2026-12-16@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261216T120000Z
@@ -2113,6 +2140,21 @@ DESCRIPTION:Hands-on buildathon led by Google Developer Experts: an intro t
  mpt Golf challenge and project showcases.\nRegister: https://luma.com/78lc
  tti2
 URL:https://luma.com/78lctti2
+END:VEVENT
+BEGIN:VEVENT
+UID:ded92215c417f625-2026-12-19@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261219T033000Z
+DTEND:20261219T053000Z
+SUMMARY:Vision Hack: AI Hiring Hackathon at Lenskart (powered by GrowthX)
+LOCATION:Lenskart office\, Halasuru (exact address shared on confirmation)\
+ , Halasuru\, Bengaluru
+DESCRIPTION:8-hour build sprint on Lenskart's real engineering problem trac
+ ks at their Bengaluru office. Top teams pitch to Peyush Bansal and Lenskar
+ t's investment team\; every participant gets a route to interview\, win or
+  not.\nRegister: https://growthx.club/events/ai-hiring-hackathon-at-lenska
+ rt-59cab3
+URL:https://growthx.club/events/ai-hiring-hackathon-at-lenskart-59cab3
 END:VEVENT
 BEGIN:VEVENT
 UID:bfe3a0a0d4853716-2026-12-19@nammatechevents

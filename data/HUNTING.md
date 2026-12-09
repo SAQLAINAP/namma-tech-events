@@ -174,6 +174,24 @@ The vendor crawl found seven weaknesses in `hunt.py`, all now fixed:
 
 Guessing URLs works too. Atlassian's events page listed "Team for Builders: Bengaluru" without a link, and `events.atlassian.com/teamforbuilders-bengaluru` turned out to exist.
 
+### Misses found by hand (9 Dec 2026)
+
+Four Bengaluru events were missed. None of their pages was in `data/sources.json`, so no refresh ever looked at them:
+
+| Event | Where it lived | Why it was missed | Trace that finds it |
+|---|---|---|---|
+| PegaFest Bangalore (8 Dec) | `pega.com/events/pegafest/bangalore` | Pega wasn't a source. Found a day late. | Programme name "PegaFest" plus a city path; the `/events` index lists every stop. |
+| Splunk .conf26 Unpacked Bengaluru (16 Dec) | `discover.splunk.com/Bangalore_conf_unpacked.html` | Not linked from any index. The series page lists only EMEA cities. Only the Splunk user-group page was a source. | Siblings: London and Paris pages are `{City}_conf_unpacked.html`, so `Bangalore_` and `Mumbai_` exist too. "Bengaluru" in the name is a soft 404. Probe both spellings. |
+| Lenskart Vision Hack (19 Dec) | `growthx.club/events/…` | GrowthX wasn't a source. The event was mostly posted on LinkedIn. | GrowthX's events index lists date and city as plain text. |
+| StrategINK "From Data to Intelligence" roundtable (10 Dec) | `strategink.com/events/2026/roundtable/data-to-action` | StrategINK wasn't a source. The title doesn't mention its sponsors, MongoDB and Google Cloud. | StrategINK's `upcoming-events.php` lists title, date and city in one block. The slug has `/roundtable/`. |
+
+Lessons:
+
+- **Event agencies run vendor events.** StrategINK, and companies like it, run roundtables and summits for IBM, AWS, MongoDB, Google Cloud and others. The vendor's own site often never lists them. Track the agency's calendar, not just the vendor.
+- **Communities run company hackathons.** GrowthX hosts hiring hackathons for other companies. The company's own site has no page.
+- **Probe city spellings.** Splunk uses `Bangalore` in the URL and `Bengaluru` in the title. Always probe both.
+- **A soft 404 is a miss.** `discover.splunk.com` redirects unknown pages to "page no longer found" with status 200. Check the page title, not just the status code.
+
 ## What doesn't work, and how to handle it
 
 - **Pages that need a real browser.** Some sites, like rubrik.com, block scripted requests. Read them in a browser, then score the event links with `hunt.py page`. Don't disguise the script as a browser.

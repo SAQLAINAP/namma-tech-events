@@ -900,6 +900,38 @@
    "group": "Company event pages",
    "slice": "vendors",
    "lastFetched": "2026-11-30"
+  },
+  {
+   "name": "StrategINK upcoming events",
+   "url": "https://www.strategink.com/upcoming-events.php",
+   "cadence": "weekly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "GrowthX events",
+   "url": "https://growthx.club/events",
+   "cadence": "weekly",
+   "group": "Communities",
+   "slice": "communities",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Pega events (PegaFest)",
+   "url": "https://www.pega.com/events",
+   "cadence": "fortnightly",
+   "group": "Company event pages",
+   "slice": "vendors",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Splunk .conf Unpacked (Bangalore page)",
+   "url": "https://discover.splunk.com/Bangalore_conf_unpacked.html",
+   "cadence": "fortnightly",
+   "group": "Company event pages",
+   "slice": "vendors",
+   "lastFetched": "2026-12-09"
   }
  ]
 }
