@@ -265,7 +265,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cgroups{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 14px;align-items:start}
 .cgroups .glbl{padding-top:6px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
 .chip .cn{font-family:var(--f-mono);font-size:10.5px;font-weight:500;opacity:.7;margin-left:1px}
-.chip.zero:not([aria-pressed="true"]){opacity:.5}
+.cmore{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;margin-top:2px}
+.cmore .chev{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cmore[aria-expanded="true"] .chev{transform:translateY(1px) rotate(-135deg)}
 .cal-head{flex-wrap:wrap;gap:10px}
 .ch-l{display:flex;flex-direction:column;gap:2px;min-width:0}.ch-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .calsum{font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
@@ -2204,10 +2206,15 @@ function viewCalendar(){
   const mStart=iso(new Date(y,mo,1)), mEnd=iso(new Date(y,mo+1,0));
   const inMonth=e=>e.date&&e.date<=mEnd&&(e.endDate||e.date)>=mStart;
   const forDoms=allEvents().filter(e=>inMonth(e)&&passes(e,{when:true,domain:true}));
-  const chip=d=>{const n=forDoms.filter(e=>e.domain===d.k).length;return `<button class="chip sm ${n?"":"zero"}" data-toggle-domain="${esc(d.k)}" aria-pressed="${S.domains.has(d.k)}" aria-label="${esc(d.k)}, ${n} this month">${dMark(d)}${esc(d.k)}<span class="cn">${n}</span></button>`;};
+  const cnt=d=>forDoms.filter(e=>e.domain===d.k).length;
+  // categories with nothing this month stay out of the way behind "more", unless one is selected
+  const shown=d=>S.calMore||cnt(d)>0||S.domains.has(d.k);
+  const hiddenN=DOMAINS.filter(d=>!shown(d)).length, emptyN=DOMAINS.filter(d=>!cnt(d)&&!S.domains.has(d.k)).length;
+  const chip=d=>{const n=cnt(d);return `<button class="chip sm" data-toggle-domain="${esc(d.k)}" aria-pressed="${S.domains.has(d.k)}" aria-label="${esc(d.k)}, ${n} this month">${dMark(d)}${esc(d.k)}<span class="cn">${n}</span></button>`;};
   const grouped=new Set((MODE.groups||[]).flatMap(g=>g[1]));
   const groups=[...(MODE.groups||[]).map(([l,ks])=>[l,ks.map(k=>DOMAINS.find(d=>d.k===k)).filter(Boolean)]),["More",DOMAINS.filter(d=>!grouped.has(d.k))]].filter(g=>g[1].length);
-  const domChips=`<div class="cgroups">${groups.map(([l,ds])=>`<span class="glbl">${esc(l)}</span><div class="chips scroll">${ds.map(chip).join("")}</div>`).join("")}</div>`;
+  const more=emptyN?`<button class="linkbtn cmore" data-cal-more aria-expanded="${!!S.calMore}">${S.calMore?"Show fewer":`+ ${hiddenN} more ${hiddenN===1?MODE.dom.toLowerCase():MODE.doms}`}<span class="chev" aria-hidden="true"></span></button>`:"";
+  const domChips=`<div class="cgroups">${groups.map(([l,ds])=>[l,ds.filter(shown)]).filter(([,ds])=>ds.length).map(([l,ds])=>`<span class="glbl">${esc(l)}</span><div class="chips scroll">${ds.map(chip).join("")}</div>`).join("")}</div>${more}`;
   const forPrice=allEvents().filter(e=>inMonth(e)&&passes(e,{when:true,price:true}));
   const nFree=forPrice.filter(e=>priceKind(e)==="free").length, nPaid=forPrice.filter(e=>priceKind(e)==="paid").length, nShown=forPrice.filter(e=>S.price==="any"||priceKind(e)===S.price).length;
   const tools=`<div class="calsum" aria-live="polite"><b>${nShown}</b> ${MODE.noun}${nShown===1?"":"s"} in ${MONTHS_FULL[mo]}${S.domains.size?` · ${S.domains.size} ${S.domains.size===1?MODE.dom.toLowerCase():MODE.doms}`:""}<span class="sep">/</span>${nFree} free<span class="sep">/</span>${nPaid} paid${forPrice.length-nFree-nPaid?`<span class="sep">/</span>${forPrice.length-nFree-nPaid} price not listed`:""}</div>`;
@@ -2236,7 +2243,7 @@ function viewSaved(){
 document.addEventListener("click",ev=>{
   const t=ev.target;
   const th=t.closest("[data-theme-set]"); if(th){applyTheme(th.dataset.themeSet);return;}
-  const b=t.closest("[data-view],[data-open],[data-sub],[data-layout],[data-when],[data-flair-t],[data-more-doms],[data-fresh],[data-unset],[data-clear],[data-more-plats],[data-pick-domain],[data-pick-flair],[data-pick-when],[data-day],[data-cal],[data-toggle-domain],[data-clear-domains],[data-price],[data-close-sheet],#fbtn");
+  const b=t.closest("[data-view],[data-open],[data-sub],[data-layout],[data-when],[data-flair-t],[data-more-doms],[data-fresh],[data-unset],[data-clear],[data-more-plats],[data-pick-domain],[data-pick-flair],[data-pick-when],[data-day],[data-cal],[data-toggle-domain],[data-clear-domains],[data-cal-more],[data-price],[data-close-sheet],#fbtn");
   if(!b) return;
   const d=b.dataset;
   if(d.view){ if("reset" in d) resetFilters(); S.view=d.view; S.sheet=false; go(); }
@@ -2255,6 +2262,7 @@ document.addEventListener("click",ev=>{
   else if(d.pickWhen){ S.when=d.pickWhen; refreshDisc(); window.scrollTo(0,0); }
   else if(d.day){ S.calDay=d.day; const x=parseISO(d.day); if(x.getMonth()!==S.calMonth.getMonth()) S.calMonth=new Date(x.getFullYear(),x.getMonth(),1); render(); }
   else if(d.cal!==undefined){ const n=+d.cal; if(n===0){S.calMonth=new Date(today.getFullYear(),today.getMonth(),1);S.calDay=iso(today);} else S.calMonth=new Date(S.calMonth.getFullYear(),S.calMonth.getMonth()+n,1); render(); }
+  else if("calMore" in d){ S.calMore=!S.calMore; render(); }
   else if(d.price){ S.price=d.price; S.view==="calendar"?render():refreshDisc(); }
   else if(d.toggleDomain){ S.domains.has(d.toggleDomain)?S.domains.delete(d.toggleDomain):S.domains.add(d.toggleDomain); render(); }
   else if("clearDomains" in d){ S.domains.clear(); render(); }
