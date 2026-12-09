@@ -2,7 +2,7 @@
 <title>Namma Tech Events</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&family=IBM+Plex+Mono:wght@500&display=swap">
+
 <style>
 /* Layout: minimal Swiss app — sticky top bar (brand · sections · theme), Discover = filter panel + results stage, Calendar = month grid + day list; phones get a bottom tab bar and a slide-up filter sheet. */
 :root{
@@ -10,8 +10,8 @@
   --accent:#cc3f22; --accent-ink:#ffffff; --accent-soft:#fbe6e1;
   --ok:#17744f; --warn:#8a5600;
   --tint:14%; --shadow:0 1px 2px rgba(20,20,18,.05),0 6px 20px rgba(20,20,18,.07);
-  --f-sans:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --r:10px; --r-s:6px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -228,7 +228,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .day[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
 .day .dots{display:flex;flex-wrap:wrap;gap:3px}
 .day .dots i{width:7px;height:7px;border-radius:50%}
-.daypanel{position:sticky;top:calc(var(--th,61px) + 20px);display:flex;flex-direction:column;gap:14px}
+.calmain{position:sticky;top:calc(var(--th,61px) + 20px);display:flex;flex-direction:column;gap:16px;min-width:0}
+.daypanel{position:sticky;top:calc(var(--th,61px) + 20px);display:flex;flex-direction:column;gap:14px;max-height:calc(100dvh - var(--th,61px) - 40px);min-height:0}
+.daypanel>.list{overflow-y:auto;min-height:0;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-gutter:stable}
 
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(10,10,10,.42);z-index:20;animation:fade .15s ease}
@@ -283,6 +285,8 @@ details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)
 @media (max-width:1100px){
   .disc{grid-template-columns:216px minmax(0,1fr);gap:24px}
   .ds,.calwrap{grid-template-columns:minmax(0,1fr)}
+  .calmain,.daypanel{position:static;max-height:none}
+  .daypanel>.list{overflow:visible;padding-right:0}
   .ds-in,.daypanel{position:static}
 }
 @media (max-width:860px){
@@ -1499,16 +1503,18 @@ EVENT = {"title","date":"YYYY-MM-DD","endDate","time","venue","organizer","platf
   }finally{ $("#dsGo").disabled=false; $("#dsStop").hidden=true; }
 }
 /* ---------- look: style, accent, tone, font ---------- */
-MINE.ui = Object.assign({skin:"classic",accent:"#e04a2f",tone:"neutral",font:"archivo"},MINE.ui||{});
+MINE.ui = Object.assign({skin:"classic",accent:"#e04a2f",tone:"neutral",font:"system"},MINE.ui||{});
+// v2: San Francisco became the default. Move people who were on the old default (Archivo) across once.
+if((MINE.ui.fontV||1)<2){ if(MINE.ui.font==="archivo") MINE.ui.font="system"; MINE.ui.fontV=2; }
 const SKINS = [["classic","Classic","Cards, shelves and a filter panel"],["library","Library","Big posters in rows, like a streaming app"],["minimal","Minimal","A quiet day-by-day list"]];
 const ACCENTS = [["#e04a2f","Tomato"],["#4f5bd5","Indigo"],["#1c7ed6","Sky"],["#138a8a","Teal"],["#2f9e44","Green"],["#d48806","Amber"],["#d6336c","Pink"],["#7c4dff","Violet"]];
 const TONES = {neutral:["Neutral"],warm:["Warm paper",{bg:"#f6f2ea",sheet:"#fffdf8",sunk:"#efe9df",line:"#e6dfd3",line2:"#d5ccbd"},{bg:"#14110e",sheet:"#1c1814",sunk:"#171310",line:"#2e2822",line2:"#3d362e"}],
   cool:["Cool slate",{bg:"#f1f4f8",sheet:"#ffffff",sunk:"#e9eef4",line:"#dde3ea",line2:"#c9d1db"},{bg:"#0e1116",sheet:"#161b22",sunk:"#12161c",line:"#262d36",line2:"#343c47"}],
   black:["Pure black (night)",null,{bg:"#000000",sheet:"#0c0c0c",sunk:"#060606",line:"#1f1f1f",line2:"#2c2c2c"}]};
-const FONTS = {archivo:["Archivo",null],inter:["Inter","Inter:wght@400..800"],grotesk:["Space Grotesk","Space+Grotesk:wght@400..700"],jakarta:["Plus Jakarta Sans","Plus+Jakarta+Sans:wght@400..800"],plex:["IBM Plex Sans","IBM+Plex+Sans:wght@400..700"],serif:["Source Serif 4","Source+Serif+4:opsz,wght@8..60,400..800"],system:["System",null]};
+const FONTS = {system:["San Francisco",null],archivo:["Archivo","Archivo:wdth,wght@75..110,400..800"],inter:["Inter","Inter:wght@400..800"],grotesk:["Space Grotesk","Space+Grotesk:wght@400..700"],jakarta:["Plus Jakarta Sans","Plus+Jakarta+Sans:wght@400..800"],plex:["IBM Plex Sans","IBM+Plex+Sans:wght@400..700"],serif:["Source Serif 4","Source+Serif+4:opsz,wght@8..60,400..800"]};
 const SKIN = () => APP?MINE.ui.skin:"classic";
 const TEMPLATES = [
-  ["namma","Namma",{skin:"classic",accent:"#e04a2f",tone:"neutral",font:"archivo"},null],
+  ["namma","Namma",{skin:"classic",accent:"#e04a2f",tone:"neutral",font:"system"},null],
   ["midnight","Midnight",{skin:"library",accent:"#7c4dff",tone:"black",font:"inter"},"dark"],
   ["paper","Paper",{skin:"minimal",accent:"#d48806",tone:"warm",font:"serif"},"light"],
   ["ocean","Ocean",{skin:"classic",accent:"#1c7ed6",tone:"cool",font:"jakarta"},null],
@@ -1524,12 +1530,12 @@ function applyLook(){
   const a=/^#[0-9a-f]{6}$/i.test(U.accent)?U.accent:"#e04a2f", T=TONES[U.tone]||TONES.neutral;
   const vars=t=>t?`--bg:${t.bg};--sheet:${t.sheet};--sunk:${t.sunk};--line:${t.line};--line-2:${t.line2};`:"";
   const dark=`--accent:color-mix(in srgb,${a} 80%,#fff);--accent-ink:#111;--accent-soft:color-mix(in srgb,${a} 24%,var(--sheet));${vars(T[2])}`;
-  const f=FONTS[U.font]||FONTS.archivo;
+  const f=FONTS[U.font]||FONTS.system;
   const [aDay,aInk]=readable(a);
   let css=`:root{--accent:${aDay};--accent-ink:${aInk};--accent-soft:color-mix(in srgb,${a} 14%,var(--sheet));${vars(T[1])}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${dark}}}
 :root[data-theme="dark"]{${dark}}`;
-  if(U.font!=="archivo") css+=`:root{--f-sans:${U.font==="system"?'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif':`"${f[0]}",system-ui,sans-serif`}}`;
+  if(U.font!=="system") css+=`:root{--f-sans:"${f[0]}",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}`;
   let st=$("#lookCss"); if(!st){ st=document.createElement("style"); st.id="lookCss"; document.head.append(st); } st.textContent=css;
   let ln=$("#fontLink");
   if(f[1]){ if(!ln){ ln=document.createElement("link"); ln.id="fontLink"; ln.rel="stylesheet"; document.head.append(ln); } ln.href=`https://fonts.googleapis.com/css2?family=${f[1]}&display=swap`; }
@@ -2128,7 +2134,7 @@ function viewCalendar(){
   const grid=cells.slice(0,rows).map(d=>{const s=iso(d), l=dayEvents(s); return `<button class="day ${d.getMonth()!==mo?"out":""} ${s===iso(today)?"today":""}" data-day="${s}" aria-pressed="${s===S.calDay}" aria-label="${d.getDate()} ${MON[d.getMonth()]}, ${l.length} events"><span class="d"><span>${d.getDate()}</span>${l.length?`<span class="c">${l.length}</span>`:""}</span><span class="dots">${l.slice(0,8).map(e=>`<i style="background:${domOf(e.domain).c}"></i>`).join("")}</span></button>`}).join("");
   const domChips=DOMAINS.map(d=>`<button class="chip" data-toggle-domain="${esc(d.k)}" aria-pressed="${S.domains.has(d.k)}">${dMark(d)}${esc(d.k)}</button>`).join("");
   return `<div class="calwrap">
-    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+    <div class="calmain">
       <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">Plan ahead</span><h1>Calendar</h1></div>
       <div class="chips scroll">${domChips}${S.domains.size?`<button class="linkbtn" data-clear-domains>Clear</button>`:""}</div>
       <div class="cal"><div class="cal-head"><h2>${MONTHS_FULL[mo]} ${y}</h2><div class="seg"><button data-cal="-1" aria-label="Previous month">‹</button><button data-cal="0">Today</button><button data-cal="1" aria-label="Next month">›</button></div></div>
