@@ -100,7 +100,8 @@ Each company names its event series, and the name is the key to search on:
 | Hands-on | "Immersion Day", "Workshop", "Bootcamp", "Hands-on Lab", "Build Day", "Jam" |
 | Executive | "Executive Roundtable", "CXO Dinner", "CISO Forum", "Leadership Breakfast", "Data for Breakfast" |
 | Partners | "Partner Day", "Partner Summit" |
-| Known names | ClickHouse "Open House" · Rubrik "Huddle for Resilience" · Snowflake "Data for Breakfast", "World Tour" · Databricks "Data + AI World Tour" · AWS "Community Day", "Immersion Day" · Google "Cloud Summit", "DevFest" · Salesforce "World Tour", "Agentforce World Tour" · Freshworks "Partner Day" · Miro "AI Workspace Roadshow" · MongoDB ".local" · Elastic "ElasticON" · Confluent "Data in Motion Tour" · Microsoft "AI Tour" |
+| Briefings and festivals | "Unpacked", "… Fest", "… Live", "Executive Assembly", "Hiring Hackathon", "Build Sprint" |
+| Known names | ClickHouse "Open House" · Rubrik "Huddle for Resilience" · Snowflake "Data for Breakfast", "World Tour" · Databricks "Data + AI World Tour" · AWS "Community Day", "Immersion Day" · Google "Cloud Summit", "DevFest" · Salesforce "World Tour", "Agentforce World Tour" · Freshworks "Partner Day" · Pega "PegaFest" · Splunk ".conf Unpacked" · StrategINK "Agenticon", "AI Next" · Miro "AI Workspace Roadshow" · MongoDB ".local" · Elastic "ElasticON" · Confluent "Data in Motion Tour" · Microsoft "AI Tour" |
 
 The search pattern is:
 
@@ -185,12 +186,21 @@ Four Bengaluru events were missed. None of their pages was in `data/sources.json
 | Lenskart Vision Hack (19 Dec) | `growthx.club/events/…` | GrowthX wasn't a source. The event was mostly posted on LinkedIn. | GrowthX's events index lists date and city as plain text. |
 | StrategINK "From Data to Intelligence" roundtable (10 Dec) | `strategink.com/events/2026/roundtable/data-to-action` | StrategINK wasn't a source. The title doesn't mention its sponsors, MongoDB and Google Cloud. | StrategINK's `upcoming-events.php` lists title, date and city in one block. The slug has `/roundtable/`. |
 
-Lessons:
+Lessons (now built into `hunt.py`):
 
 - **Event agencies run vendor events.** StrategINK, and companies like it, run roundtables and summits for IBM, AWS, MongoDB, Google Cloud and others. The vendor's own site often never lists them. Track the agency's calendar, not just the vendor.
 - **Communities run company hackathons.** GrowthX hosts hiring hackathons for other companies. The company's own site has no page.
 - **Probe city spellings.** Splunk uses `Bangalore` in the URL and `Bengaluru` in the title. Always probe both.
 - **A soft 404 is a miss.** `discover.splunk.com` redirects unknown pages to "page no longer found" with status 200. Check the page title, not just the status code.
+- **A "coming soon" page is an early signal.** `strategink.com/agenticon/2nd-edition/bengaluru/` exists as a coming-soon image while the Delhi stop is live. Check it again on the next run.
+
+What changed in `hunt.py`:
+
+- `siblings` reports `soft404` (judged by where the redirect landed and the page title) and `SOON` (placeholder pages), and always tries both Bengaluru and Bangalore.
+- `series` runs `siblings` on every seed in `data/series.json`: other-city pages of series that tour India. Add a seed whenever a new city series appears.
+- `listing <url>` reads calendars that list title, date and city as plain text, which is how agencies and communities publish. It prints each upcoming Bengaluru block with its link.
+- URL patterns now include `unpacked` and `…fest`, and `_` as a separator (`Bangalore_conf_unpacked`).
+- `dorks` adds agency and community queries: "in association with" roundtables, "powered by" hackathons, hiring hackathons, LinkedIn posts.
 
 ## What doesn't work, and how to handle it
 
@@ -201,7 +211,8 @@ Lessons:
 
 ## Routine
 
-1. **Fortnightly:** run `hunt.py sitemap` across the company list (`data/sources.json`, the vendor slice), plus `hunt.py hub` for companies without a sitemap.
-2. **Monthly:** run `hunt.py dorks` with the current month through web search, and add any new company or programme name to the tables above.
-3. **When a new event series appears anywhere in APAC:** run `hunt.py siblings` on it.
-4. **Every hit:** add the company's events page to `data/sources.json` so the regular refresh covers it.
+1. **Fortnightly:** run `hunt.py sitemap` across the company list (`data/sources.json`, the vendor slice), plus `hunt.py hub` for companies without a sitemap. Run `hunt.py series` for the city series.
+2. **Weekly:** run `hunt.py listing` on the agency and community calendars (StrategINK, GrowthX and the others in `data/sources.json`).
+3. **Monthly:** run `hunt.py dorks` with the current month through web search, and add any new company or programme name to the tables above.
+4. **When a new event series appears anywhere in APAC:** run `hunt.py siblings` on it and add it to `data/series.json`.
+5. **Every hit:** add the company's events page to `data/sources.json` so the regular refresh covers it.

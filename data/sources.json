@@ -75,7 +75,7 @@
    "cadence": "weekly",
    "group": "Listing sites",
    "slice": "aggregators",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "GDG Cloud Bengaluru",
@@ -83,7 +83,7 @@
    "cadence": "weekly",
    "group": "Listing sites",
    "slice": "aggregators",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "B2Bangalore",
@@ -91,7 +91,7 @@
    "cadence": "weekly",
    "group": "Listing sites",
    "slice": "aggregators",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "dev.events",
@@ -99,7 +99,7 @@
    "cadence": "weekly",
    "group": "Listing sites",
    "slice": "aggregators",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "blr.today",
@@ -107,7 +107,7 @@
    "cadence": "weekly",
    "group": "Listing sites",
    "slice": "aggregators",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "AllEvents Bangalore",
@@ -131,7 +131,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "ticketing",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "Eventbrite Bengaluru",
@@ -139,7 +139,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "ticketing",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "HasGeek",
@@ -147,7 +147,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "ticketing",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "Devfolio",
@@ -155,7 +155,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "ticketing",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "Commudle",
@@ -163,7 +163,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "ticketing",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "Google Developer Groups",
@@ -171,7 +171,7 @@
    "cadence": "weekly",
    "group": "Communities",
    "slice": "ticketing",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "GDSC",
@@ -179,7 +179,7 @@
    "cadence": "weekly",
    "group": "Communities",
    "slice": "communities",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "FOSS United",
@@ -187,7 +187,7 @@
    "cadence": "weekly",
    "group": "Communities",
    "slice": "communities",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "CNCF Community",
@@ -195,7 +195,7 @@
    "cadence": "weekly",
    "group": "Communities",
    "slice": "communities",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "null Community",
@@ -203,7 +203,7 @@
    "cadence": "weekly",
    "group": "Communities",
    "slice": "communities",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "OWASP Bangalore",
@@ -219,7 +219,7 @@
    "cadence": "weekly",
    "group": "Communities",
    "slice": "communities",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "AI & ML Events",
@@ -227,7 +227,7 @@
    "cadence": "weekly",
    "group": "Listing sites",
    "slice": "communities",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "bi0s",
@@ -283,7 +283,7 @@
    "cadence": "weekly",
    "group": "Communities",
    "slice": "communities",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "Zoho User Group BLR",
@@ -299,7 +299,7 @@
    "cadence": "weekly",
    "group": "Listing sites",
    "slice": "communities",
-   "lastFetched": "2026-11-30"
+   "lastFetched": "2026-12-09"
   },
   {
    "name": "eventyay",
@@ -931,6 +931,94 @@
    "cadence": "fortnightly",
    "group": "Company event pages",
    "slice": "vendors",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Quantic India - upcoming events",
+   "url": "https://quanticindia.com/upcoming-events/",
+   "cadence": "fortnightly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "ETCIO events (Economic Times B2B)",
+   "url": "https://cio.economictimes.indiatimes.com/events",
+   "cadence": "weekly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "ETCISO events (Economic Times B2B)",
+   "url": "https://ciso.economictimes.indiatimes.com/events",
+   "cadence": "weekly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Elets Technomedia events",
+   "url": "https://events.eletsonline.com/",
+   "cadence": "fortnightly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "IAMAI events",
+   "url": "https://www.iamai.in/events",
+   "cadence": "fortnightly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Express Computer events",
+   "url": "https://www.expresscomputer.in/events/",
+   "cadence": "fortnightly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Trescon events",
+   "url": "https://tresconglobal.com/events/",
+   "cadence": "fortnightly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Foundry global events calendar",
+   "url": "https://foundryco.com/our-solutions/events/global-events-calendar/",
+   "cadence": "fortnightly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Inventicon Business Intelligence - upcoming events",
+   "url": "https://inventiconasia.com/Upcoming-Events.aspx",
+   "cadence": "fortnightly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "nasscom events",
+   "url": "https://nasscom.in/events",
+   "cadence": "fortnightly",
+   "group": "Communities",
+   "slice": "communities",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "NSRCEL (IIM Bangalore) events",
+   "url": "https://nsrcel.org/events/",
+   "cadence": "fortnightly",
+   "group": "Communities",
+   "slice": "communities",
    "lastFetched": "2026-12-09"
   }
  ]
