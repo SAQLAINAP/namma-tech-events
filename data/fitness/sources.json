@@ -542,7 +542,7 @@
    "cadence": "weekly",
    "group": "Race calendars",
    "slice": "road",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Bengaluru race hub with upcoming races by distance, in plain HTML (26 upcoming when added)."
   },
   {
@@ -551,7 +551,7 @@
    "cadence": "weekly",
    "group": "Race calendars",
    "slice": "road",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Bengaluru race directory with prices and event links (also /running-events/10k-in/bengaluru and /half-marathon-in/bengaluru)."
   },
   {
@@ -560,7 +560,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "road",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Race management and registration platform for charity and corporate runs. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
   },
   {
@@ -569,7 +569,7 @@
    "cadence": "fortnightly",
    "group": "Race calendars",
    "slice": "road",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "International endurance calendar; also https://www.ahotu.com/calendar/india/karnataka. Blocks automated readers (403)."
   },
   {
@@ -578,7 +578,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "road",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Local ticketing for 5Ks, 10Ks and half marathons (e.g. Thump). Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
   },
   {
@@ -587,7 +587,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "road",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "National registration and chip-timing portal; filter for Bengaluru. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
   },
   {
@@ -596,7 +596,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "road",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Ticketing for marathons and walkathons (Thump, MAHETHON, Feed India Run, Bengaluru Runners community runs). Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
   },
   {
@@ -605,7 +605,7 @@
    "cadence": "weekly",
    "group": "Registration platforms",
    "slice": "road",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Race timing and ticketing listing 1000+ Indian races; filter for Bengaluru. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
   },
   {
@@ -614,7 +614,7 @@
    "cadence": "weekly",
    "group": "Run clubs",
    "slice": "clubs",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Community calendar of free runs, long runs with pacers and time trials. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
   },
   {
@@ -623,7 +623,7 @@
    "cadence": "fortnightly",
    "group": "Run clubs",
    "slice": "clubs",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Directory of Bengaluru running clubs with schedules and locations. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
   },
   {
@@ -632,7 +632,7 @@
    "cadence": "weekly",
    "group": "Run clubs",
    "slice": "clubs",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Zero-fee RSVP platform; weekly clubs (Cubbon Run, PaceX, Stride, Cadance, Frontrunners, BEL Bullets, JP Nagar RC, Daud RC)."
   },
   {
@@ -641,7 +641,7 @@
    "cadence": "fortnightly",
    "group": "Run clubs",
    "slice": "clubs",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Run-club directory; few Bengaluru entries so far (JP Nagar Run Club, Sundays 6 am)."
   },
   {
@@ -650,7 +650,7 @@
    "cadence": "fortnightly",
    "group": "Run clubs",
    "slice": "clubs",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Free beginner-friendly community runs; dates are mostly announced on Instagram (@odonabanni)."
   },
   {
@@ -659,7 +659,7 @@
    "cadence": "fortnightly",
    "group": "Run clubs",
    "slice": "clubs",
-   "lastFetched": "2000-01-01",
+   "lastFetched": "2026-12-09",
    "note": "Volunteer group around Rajarajeshwari Nagar: free monthly 3K/5K runs plus paid events (Ultra 6.0, 25 Dec)."
   }
  ]

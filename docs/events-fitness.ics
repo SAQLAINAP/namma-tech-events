@@ -106,6 +106,18 @@ URL:https://www.playmatches.com/bengaluru/tournaments/corporate-smash-cup-2
  026/d2fa4c03-c720-4a08-a8cf-939ea02f0505
 END:VEVENT
 BEGIN:VEVENT
+UID:f1e0e987d494cf21-2026-12-12@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261212T010000Z
+DTEND:20261212T030000Z
+SUMMARY:Cult Bellandur & Sarjapur Run Club – Saturday Run
+LOCATION:Saul Kere East Entrance\, Bellandur\, Bellandur\, Bengaluru
+DESCRIPTION:Cult Bellandur & Sarjapur Run Club's free Saturday group run fr
+ om the Saul Kere east entrance in Bellandur.\nRegister: https://bengalurur
+ unners.in/clubs/cult-bellandur-sarjapur-run-club
+URL:https://bengalururunners.in/clubs/cult-bellandur-sarjapur-run-club
+END:VEVENT
+BEGIN:VEVENT
 UID:0010679711eec51e-2026-12-12@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261212T013000Z
@@ -176,6 +188,29 @@ DESCRIPTION:HYROX technique masterclass (SkiErg\, sleds\, burpee broad jump
  imulation and cool-down.\nRegister: https://www.district.in/events/hyrox-s
  imulation-aug9-2025-buy-tickets
 URL:https://www.district.in/events/hyrox-simulation-aug9-2025-buy-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:f792d762fcfe7a5f-2026-12-12@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261212T013000Z
+DTEND:20261212T033000Z
+SUMMARY:Jakkur Lake Runners – Saturday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:692b80c3ab9b5d1e-2026-12-12@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261212T003000Z
+DTEND:20261212T023000Z
+SUMMARY:Jayamahal Runners Club – Saturday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
 END:VEVENT
 BEGIN:VEVENT
 UID:5683422d34d41114-2026-12-12@nammatechevents
@@ -249,6 +284,18 @@ DESCRIPTION:A relaxed\, non-competitive 5 km group run through Cubbon Park\
 URL:https://www.meetup.com/real-free-market/events/317539773/
 END:VEVENT
 BEGIN:VEVENT
+UID:210cfbf38983bd10-2026-12-12@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261212T000000Z
+DTEND:20261212T020000Z
+SUMMARY:Runners Bengaluru – Saturday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
+END:VEVENT
+BEGIN:VEVENT
 UID:724412bcf76480b2-2026-12-12@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261212T043000Z
@@ -293,6 +340,18 @@ DESCRIPTION:Morning group ride from Hosakerehalli to Lalbagh (6:15–8:30 A
   12 Dec instance.\nRegister: https://www.meetup.com/banashankari-cycling/e
  vents/317719601/
 URL:https://www.meetup.com/banashankari-cycling/events/317719601/
+END:VEVENT
+BEGIN:VEVENT
+UID:1861a504b5655cc7-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T020000Z
+DTEND:20261213T040000Z
+SUMMARY:Bengaluru Frontrunners – Sunday Run
+LOCATION:Cubbon Park\, Cubbon Park\, Bengaluru
+DESCRIPTION:Bengaluru Frontrunners' weekly Sunday group run in Cubbon Park\
+ , according to Event Flo's run-club listing.\nRegister: https://www.instag
+ ram.com/bengalurufrontrunners/
+URL:https://www.instagram.com/bengalurufrontrunners/
 END:VEVENT
 BEGIN:VEVENT
 UID:f3905e7e93a3177f-2026-12-13@nammatechevents
@@ -385,6 +444,41 @@ URL:https://www.district.in/events/hndrd-shuttleverse-dec13-2026-buy-ticket
  s
 END:VEVENT
 BEGIN:VEVENT
+UID:8f182f0bfdbbf86f-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:JP Nagar Run Club – Sunday Run
+LOCATION:JP Nagar (meeting point on jprc.in)\, JP Nagar\, Bengaluru
+DESCRIPTION:JP Nagar Run Club's free weekly Sunday 5K community run\, gathe
+ ring at Clarence Public School in JP Nagar.\nRegister: https://www.jprc.in
+ /
+URL:https://www.jprc.in/
+END:VEVENT
+BEGIN:VEVENT
+UID:0dd2e19923437ab3-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T013000Z
+DTEND:20261213T033000Z
+SUMMARY:Jakkur Lake Runners – Sunday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:d4ac76a69d1afff2-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T003000Z
+DTEND:20261213T023000Z
+SUMMARY:Jayamahal Runners Club – Sunday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
+END:VEVENT
+BEGIN:VEVENT
 UID:c9cc709ba18727be-2026-12-13@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261213T003000Z
@@ -415,6 +509,19 @@ DESCRIPTION:Two-day corporate table tennis event with team events on 12 Dec
 URL:https://www.playmatches.com/bengaluru/tournaments/krida-station-in-asso
  ciation-with-paanchajanya-table-tennis-academy-pytta-presents-mixed-corpor
  ate-table-tennis-tournament/a1b49a5e-214b-4260-8dd0-80cdf43dbc0a
+END:VEVENT
+BEGIN:VEVENT
+UID:48f8bc9eb2a61530-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T020000Z
+SUMMARY:Namma Bengaluru Runners Club – Sunday Run
+LOCATION:Atal Bihari Vajpayee Basketball & Stadium\, Arekere\, BTM 4th Stag
+ e (off Bannerghatta Road)\, Arekere / Bannerghatta Road\, Bengaluru
+DESCRIPTION:Namma Bengaluru Runners Club's free Sunday group run from the A
+ tal Bihari Vajpayee Stadium in Arekere.\nRegister: https://bengalururunner
+ s.in/clubs/namma-bengaluru-runners-club
+URL:https://bengalururunners.in/clubs/namma-bengaluru-runners-club
 END:VEVENT
 BEGIN:VEVENT
 UID:4842e216a72186ab-2026-12-13@nammatechevents
@@ -471,6 +578,32 @@ URL:https://www.indiarunning.com/events/community_run_and_rave_at_playblue_
  61243
 END:VEVENT
 BEGIN:VEVENT
+UID:474904f65dabb3e3-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T000000Z
+DTEND:20261213T020000Z
+SUMMARY:Runners Bengaluru – Sunday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
+END:VEVENT
+BEGIN:VEVENT
+UID:b0299f8527c29906-2026-12-13@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261213T020000Z
+DTEND:20261213T040000Z
+SUMMARY:Slay Run Club: Run + Vision Board Workshop (Women-only)
+LOCATION:Cubbon Park (check-in at Bal Bhavan parking)\; workshop at Pixi\, 
+ Church Street\, Cubbon Park / Church Street\, Bengaluru
+DESCRIPTION:A beginner 3 km run/walk in Cubbon Park followed by a vision-bo
+ ard workshop with a DIY kit\, coffee and a snack at Pixi on Church Street.
+ \nRegister: https://www.strideclub.in/events/run-vision-board-workshop-wom
+ en-only
+URL:https://www.strideclub.in/events/run-vision-board-workshop-women-only
+END:VEVENT
+BEGIN:VEVENT
 UID:c6fcf03b2ce766d9-2026-12-13@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261213
@@ -525,6 +658,18 @@ DESCRIPTION:Morning group ride from Hosakerehalli to Lalbagh (6:15–8:30 A
 URL:https://www.meetup.com/banashankari-cycling/events/317719601/
 END:VEVENT
 BEGIN:VEVENT
+UID:f1e0e987d494cf21-2026-12-19@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T030000Z
+SUMMARY:Cult Bellandur & Sarjapur Run Club – Saturday Run
+LOCATION:Saul Kere East Entrance\, Bellandur\, Bellandur\, Bengaluru
+DESCRIPTION:Cult Bellandur & Sarjapur Run Club's free Saturday group run fr
+ om the Saul Kere east entrance in Bellandur.\nRegister: https://bengalurur
+ unners.in/clubs/cult-bellandur-sarjapur-run-club
+URL:https://bengalururunners.in/clubs/cult-bellandur-sarjapur-run-club
+END:VEVENT
+BEGIN:VEVENT
 UID:3bdea729fc1a541a-2026-12-19@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261219T013000Z
@@ -565,6 +710,29 @@ DESCRIPTION:HYROX technique masterclass (SkiErg\, sleds\, burpee broad jump
  imulation and cool-down.\nRegister: https://www.district.in/events/hyrox-s
  imulation-aug9-2025-buy-tickets
 URL:https://www.district.in/events/hyrox-simulation-aug9-2025-buy-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:f792d762fcfe7a5f-2026-12-19@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261219T013000Z
+DTEND:20261219T033000Z
+SUMMARY:Jakkur Lake Runners – Saturday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:692b80c3ab9b5d1e-2026-12-19@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261219T003000Z
+DTEND:20261219T023000Z
+SUMMARY:Jayamahal Runners Club – Saturday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
 END:VEVENT
 BEGIN:VEVENT
 UID:f391de41ab68beb5-2026-12-19@nammatechevents
@@ -626,6 +794,18 @@ DESCRIPTION:Coached group sessions run at Cubbon Park at 5:30 AM on Tuesday
 URL:https://mytribe.in/roadtotrailclub
 END:VEVENT
 BEGIN:VEVENT
+UID:210cfbf38983bd10-2026-12-19@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261219T000000Z
+DTEND:20261219T020000Z
+SUMMARY:Runners Bengaluru – Saturday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
+END:VEVENT
+BEGIN:VEVENT
 UID:6c63e2a139809574-2026-12-19@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261219
@@ -668,6 +848,18 @@ URL:https://www.playmatches.com/bengaluru/tournaments/battle-of-shuttles-ba
  dminton-tournament/ea81649f-f728-4b2a-a634-c0611fa71a06
 END:VEVENT
 BEGIN:VEVENT
+UID:1861a504b5655cc7-2026-12-20@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261220T020000Z
+DTEND:20261220T040000Z
+SUMMARY:Bengaluru Frontrunners – Sunday Run
+LOCATION:Cubbon Park\, Cubbon Park\, Bengaluru
+DESCRIPTION:Bengaluru Frontrunners' weekly Sunday group run in Cubbon Park\
+ , according to Event Flo's run-club listing.\nRegister: https://www.instag
+ ram.com/bengalurufrontrunners/
+URL:https://www.instagram.com/bengalurufrontrunners/
+END:VEVENT
+BEGIN:VEVENT
 UID:44db91395bc643f3-2026-12-20@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261220T083000Z
@@ -708,6 +900,41 @@ DESCRIPTION:Free volunteer-run 5K held every Sunday at 8:00 AM in Cubbon Pa
 URL:https://cubbon.run/
 END:VEVENT
 BEGIN:VEVENT
+UID:8f182f0bfdbbf86f-2026-12-20@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:JP Nagar Run Club – Sunday Run
+LOCATION:JP Nagar (meeting point on jprc.in)\, JP Nagar\, Bengaluru
+DESCRIPTION:JP Nagar Run Club's free weekly Sunday 5K community run\, gathe
+ ring at Clarence Public School in JP Nagar.\nRegister: https://www.jprc.in
+ /
+URL:https://www.jprc.in/
+END:VEVENT
+BEGIN:VEVENT
+UID:0dd2e19923437ab3-2026-12-20@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261220T013000Z
+DTEND:20261220T033000Z
+SUMMARY:Jakkur Lake Runners – Sunday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:d4ac76a69d1afff2-2026-12-20@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261220T003000Z
+DTEND:20261220T023000Z
+SUMMARY:Jayamahal Runners Club – Sunday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
+END:VEVENT
+BEGIN:VEVENT
 UID:470bf4b24dc0d2ea-2026-12-20@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261220T020000Z
@@ -723,6 +950,19 @@ URL:https://www.playmatches.com/bengaluru/tournaments/maverick-s-badminton-
  tournament/a84fbfe1-4424-44c8-8b2b-69c1e1d4d341
 END:VEVENT
 BEGIN:VEVENT
+UID:48f8bc9eb2a61530-2026-12-20@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T020000Z
+SUMMARY:Namma Bengaluru Runners Club – Sunday Run
+LOCATION:Atal Bihari Vajpayee Basketball & Stadium\, Arekere\, BTM 4th Stag
+ e (off Bannerghatta Road)\, Arekere / Bannerghatta Road\, Bengaluru
+DESCRIPTION:Namma Bengaluru Runners Club's free Sunday group run from the A
+ tal Bihari Vajpayee Stadium in Arekere.\nRegister: https://bengalururunner
+ s.in/clubs/namma-bengaluru-runners-club
+URL:https://bengalururunners.in/clubs/namma-bengaluru-runners-club
+END:VEVENT
+BEGIN:VEVENT
 UID:c4f8a440d455c7f7-2026-12-20@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261220T013000Z
@@ -734,6 +974,18 @@ DESCRIPTION:Weekly Sunday instance of the Run For Change series\, which the
   Meetup page says repeats weekly until 30 December 2026.\nRegister: https:
  //www.meetup.com/dazflo/events/317731156/
 URL:https://www.meetup.com/dazflo/events/317731156/
+END:VEVENT
+BEGIN:VEVENT
+UID:474904f65dabb3e3-2026-12-20@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T020000Z
+SUMMARY:Runners Bengaluru – Sunday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
 END:VEVENT
 BEGIN:VEVENT
 UID:a6ad05a98a71e681-2026-12-20@nammatechevents
@@ -779,6 +1031,20 @@ URL:https://www.district.in/events/times-internet-half-marathon--bangalore-
  buy-tickets
 END:VEVENT
 BEGIN:VEVENT
+UID:64a15a138f31a67a-2026-12-25@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261224T233000Z
+DTEND:20261225T013000Z
+SUMMARY:Runaddicts Ultra 6.0 – ABHYUDAYA
+LOCATION:Rajarajeshwari Temple\, Rajarajeshwari Nagar\, Bengaluru\, Rajaraj
+ eshwari Nagar\, Bengaluru
+DESCRIPTION:RunAddicts' sixth ultra offers 33-mile and 50-mile races on 25 
+ Dec and a two-day 100-mile race on 25–26 Dec\, starting from Rajarajeshw
+ ari Temple in RR Nagar.\nRegister: https://www.runaddicts.in/events/ultra-
+ 6
+URL:https://www.runaddicts.in/events/ultra-6
+END:VEVENT
+BEGIN:VEVENT
 UID:760b02f9f6cb9cc0-2026-12-26@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261226T004500Z
@@ -791,6 +1057,18 @@ DESCRIPTION:Morning group ride from Hosakerehalli to Lalbagh (6:15–8:30 A
   12 Dec instance.\nRegister: https://www.meetup.com/banashankari-cycling/e
  vents/317719601/
 URL:https://www.meetup.com/banashankari-cycling/events/317719601/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1e0e987d494cf21-2026-12-26@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261226T010000Z
+DTEND:20261226T030000Z
+SUMMARY:Cult Bellandur & Sarjapur Run Club – Saturday Run
+LOCATION:Saul Kere East Entrance\, Bellandur\, Bellandur\, Bengaluru
+DESCRIPTION:Cult Bellandur & Sarjapur Run Club's free Saturday group run fr
+ om the Saul Kere east entrance in Bellandur.\nRegister: https://bengalurur
+ unners.in/clubs/cult-bellandur-sarjapur-run-club
+URL:https://bengalururunners.in/clubs/cult-bellandur-sarjapur-run-club
 END:VEVENT
 BEGIN:VEVENT
 UID:80ebc34eace067a5-2026-12-26@nammatechevents
@@ -835,6 +1113,29 @@ DESCRIPTION:HYROX technique masterclass (SkiErg\, sleds\, burpee broad jump
 URL:https://www.district.in/events/hyrox-simulation-aug9-2025-buy-tickets
 END:VEVENT
 BEGIN:VEVENT
+UID:f792d762fcfe7a5f-2026-12-26@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261226T013000Z
+DTEND:20261226T033000Z
+SUMMARY:Jakkur Lake Runners – Saturday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:692b80c3ab9b5d1e-2026-12-26@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261226T003000Z
+DTEND:20261226T023000Z
+SUMMARY:Jayamahal Runners Club – Saturday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
+END:VEVENT
+BEGIN:VEVENT
 UID:0c16dfa3b5baafe9-2026-12-26@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261226T000000Z
@@ -845,6 +1146,18 @@ DESCRIPTION:Coached group sessions run at Cubbon Park at 5:30 AM on Tuesday
  s\, Thursdays and Saturdays per the club page (Saturdays listed here).\nRe
  gister: https://mytribe.in/roadtotrailclub
 URL:https://mytribe.in/roadtotrailclub
+END:VEVENT
+BEGIN:VEVENT
+UID:210cfbf38983bd10-2026-12-26@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261226T000000Z
+DTEND:20261226T020000Z
+SUMMARY:Runners Bengaluru – Saturday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
 END:VEVENT
 BEGIN:VEVENT
 UID:531f77ddcc64ceb3-2026-12-27@nammatechevents
@@ -862,6 +1175,30 @@ URL:https://allevents.in/bangalore/bangalore-5k-challenge-2026/390003097819
  5259
 END:VEVENT
 BEGIN:VEVENT
+UID:1861a504b5655cc7-2026-12-27@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261227T020000Z
+DTEND:20261227T040000Z
+SUMMARY:Bengaluru Frontrunners – Sunday Run
+LOCATION:Cubbon Park\, Cubbon Park\, Bengaluru
+DESCRIPTION:Bengaluru Frontrunners' weekly Sunday group run in Cubbon Park\
+ , according to Event Flo's run-club listing.\nRegister: https://www.instag
+ ram.com/bengalurufrontrunners/
+URL:https://www.instagram.com/bengalurufrontrunners/
+END:VEVENT
+BEGIN:VEVENT
+UID:496a4e18015f340e-2026-12-27@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Bengaluru Runners Community Run (Year-end)
+LOCATION:Bengaluru (venue not announced)\, Bengaluru\, Bengaluru
+DESCRIPTION:Bengaluru Runners' free year-end community run with 5K and 10K 
+ options\; the venue and start time are not yet published.\nRegister: https
+ ://bengalururunners.com/events
+URL:https://bengalururunners.com/events
+END:VEVENT
+BEGIN:VEVENT
 UID:ca59a73d9a394f32-2026-12-27@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20261227T023000Z
@@ -872,6 +1209,54 @@ LOCATION:Cubbon Park (exact start point not stated)\, Cubbon Park\, Bengalu
 DESCRIPTION:Free volunteer-run 5K held every Sunday at 8:00 AM in Cubbon Pa
  rk\, per the schedule on cubbon.run.\nRegister: https://cubbon.run/
 URL:https://cubbon.run/
+END:VEVENT
+BEGIN:VEVENT
+UID:8f182f0bfdbbf86f-2026-12-27@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:JP Nagar Run Club – Sunday Run
+LOCATION:JP Nagar (meeting point on jprc.in)\, JP Nagar\, Bengaluru
+DESCRIPTION:JP Nagar Run Club's free weekly Sunday 5K community run\, gathe
+ ring at Clarence Public School in JP Nagar.\nRegister: https://www.jprc.in
+ /
+URL:https://www.jprc.in/
+END:VEVENT
+BEGIN:VEVENT
+UID:0dd2e19923437ab3-2026-12-27@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261227T013000Z
+DTEND:20261227T033000Z
+SUMMARY:Jakkur Lake Runners – Sunday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:d4ac76a69d1afff2-2026-12-27@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261227T003000Z
+DTEND:20261227T023000Z
+SUMMARY:Jayamahal Runners Club – Sunday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
+END:VEVENT
+BEGIN:VEVENT
+UID:48f8bc9eb2a61530-2026-12-27@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261227T000000Z
+DTEND:20261227T020000Z
+SUMMARY:Namma Bengaluru Runners Club – Sunday Run
+LOCATION:Atal Bihari Vajpayee Basketball & Stadium\, Arekere\, BTM 4th Stag
+ e (off Bannerghatta Road)\, Arekere / Bannerghatta Road\, Bengaluru
+DESCRIPTION:Namma Bengaluru Runners Club's free Sunday group run from the A
+ tal Bihari Vajpayee Stadium in Arekere.\nRegister: https://bengalururunner
+ s.in/clubs/namma-bengaluru-runners-club
+URL:https://bengalururunners.in/clubs/namma-bengaluru-runners-club
 END:VEVENT
 BEGIN:VEVENT
 UID:c4f8a440d455c7f7-2026-12-27@nammatechevents
@@ -885,6 +1270,30 @@ DESCRIPTION:Weekly Sunday instance of the Run For Change series\, which the
   Meetup page says repeats weekly until 30 December 2026.\nRegister: https:
  //www.meetup.com/dazflo/events/317731156/
 URL:https://www.meetup.com/dazflo/events/317731156/
+END:VEVENT
+BEGIN:VEVENT
+UID:474904f65dabb3e3-2026-12-27@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20261227T000000Z
+DTEND:20261227T020000Z
+SUMMARY:Runners Bengaluru – Sunday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
+END:VEVENT
+BEGIN:VEVENT
+UID:f1e0e987d494cf21-2027-01-02@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270102T010000Z
+DTEND:20270102T030000Z
+SUMMARY:Cult Bellandur & Sarjapur Run Club – Saturday Run
+LOCATION:Saul Kere East Entrance\, Bellandur\, Bellandur\, Bengaluru
+DESCRIPTION:Cult Bellandur & Sarjapur Run Club's free Saturday group run fr
+ om the Saul Kere east entrance in Bellandur.\nRegister: https://bengalurur
+ unners.in/clubs/cult-bellandur-sarjapur-run-club
+URL:https://bengalururunners.in/clubs/cult-bellandur-sarjapur-run-club
 END:VEVENT
 BEGIN:VEVENT
 UID:683ecf96ed6e3bc9-2027-01-02@nammatechevents
@@ -914,6 +1323,29 @@ DESCRIPTION:Club's Endorfin page states 'We run on Saturday 6:30AM'\; meeti
 URL:https://www.endorfin.run/clubs/hsrrunsportsclub
 END:VEVENT
 BEGIN:VEVENT
+UID:f792d762fcfe7a5f-2027-01-02@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270102T013000Z
+DTEND:20270102T033000Z
+SUMMARY:Jakkur Lake Runners – Saturday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:692b80c3ab9b5d1e-2027-01-02@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270102T003000Z
+DTEND:20270102T023000Z
+SUMMARY:Jayamahal Runners Club – Saturday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
+END:VEVENT
+BEGIN:VEVENT
 UID:0c16dfa3b5baafe9-2027-01-02@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20270102T000000Z
@@ -924,6 +1356,42 @@ DESCRIPTION:Coached group sessions run at Cubbon Park at 5:30 AM on Tuesday
  s\, Thursdays and Saturdays per the club page (Saturdays listed here).\nRe
  gister: https://mytribe.in/roadtotrailclub
 URL:https://mytribe.in/roadtotrailclub
+END:VEVENT
+BEGIN:VEVENT
+UID:210cfbf38983bd10-2027-01-02@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270102T000000Z
+DTEND:20270102T020000Z
+SUMMARY:Runners Bengaluru – Saturday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
+END:VEVENT
+BEGIN:VEVENT
+UID:1861a504b5655cc7-2027-01-03@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270103T020000Z
+DTEND:20270103T040000Z
+SUMMARY:Bengaluru Frontrunners – Sunday Run
+LOCATION:Cubbon Park\, Cubbon Park\, Bengaluru
+DESCRIPTION:Bengaluru Frontrunners' weekly Sunday group run in Cubbon Park\
+ , according to Event Flo's run-club listing.\nRegister: https://www.instag
+ ram.com/bengalurufrontrunners/
+URL:https://www.instagram.com/bengalurufrontrunners/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8bcb00a6c863447-2027-01-03@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Bengaluru Runners Long Run with Pacers
+LOCATION:Bengaluru (venue not announced)\, Bengaluru\, Bengaluru
+DESCRIPTION:A free 21K/30K structured long run with pacers from 5:30 to 7:3
+ 0 min/km\, pitched as Mumbai Marathon prep\; the venue and start time are 
+ not yet published.\nRegister: https://bengalururunners.com/events
+URL:https://bengalururunners.com/events
 END:VEVENT
 BEGIN:VEVENT
 UID:ca59a73d9a394f32-2027-01-03@nammatechevents
@@ -938,6 +1406,54 @@ DESCRIPTION:Free volunteer-run 5K held every Sunday at 8:00 AM in Cubbon Pa
 URL:https://cubbon.run/
 END:VEVENT
 BEGIN:VEVENT
+UID:8f182f0bfdbbf86f-2027-01-03@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:JP Nagar Run Club – Sunday Run
+LOCATION:JP Nagar (meeting point on jprc.in)\, JP Nagar\, Bengaluru
+DESCRIPTION:JP Nagar Run Club's free weekly Sunday 5K community run\, gathe
+ ring at Clarence Public School in JP Nagar.\nRegister: https://www.jprc.in
+ /
+URL:https://www.jprc.in/
+END:VEVENT
+BEGIN:VEVENT
+UID:0dd2e19923437ab3-2027-01-03@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270103T013000Z
+DTEND:20270103T033000Z
+SUMMARY:Jakkur Lake Runners – Sunday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:d4ac76a69d1afff2-2027-01-03@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270103T003000Z
+DTEND:20270103T023000Z
+SUMMARY:Jayamahal Runners Club – Sunday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
+END:VEVENT
+BEGIN:VEVENT
+UID:48f8bc9eb2a61530-2027-01-03@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T020000Z
+SUMMARY:Namma Bengaluru Runners Club – Sunday Run
+LOCATION:Atal Bihari Vajpayee Basketball & Stadium\, Arekere\, BTM 4th Stag
+ e (off Bannerghatta Road)\, Arekere / Bannerghatta Road\, Bengaluru
+DESCRIPTION:Namma Bengaluru Runners Club's free Sunday group run from the A
+ tal Bihari Vajpayee Stadium in Arekere.\nRegister: https://bengalururunner
+ s.in/clubs/namma-bengaluru-runners-club
+URL:https://bengalururunners.in/clubs/namma-bengaluru-runners-club
+END:VEVENT
+BEGIN:VEVENT
 UID:9649ca64688d634f-2027-01-03@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20270103T003000Z
@@ -950,6 +1466,18 @@ DESCRIPTION:New Year Sunday-morning community run around Sankey Lake with m
  ganiser's social media.\nRegister: https://happeningnext.com/event/namma-s
  ankey-ota-eid3a0e7qhlx5
 URL:https://happeningnext.com/event/namma-sankey-ota-eid3a0e7qhlx5
+END:VEVENT
+BEGIN:VEVENT
+UID:474904f65dabb3e3-2027-01-03@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T020000Z
+SUMMARY:Runners Bengaluru – Sunday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
 END:VEVENT
 BEGIN:VEVENT
 UID:884ef0c56aa1c2b7-2027-01-09@nammatechevents
@@ -978,6 +1506,18 @@ DESCRIPTION:ACP-sanctioned 200 km brevet (BRM) run by Bangalore Randonneurs
 URL:https://www.audaxindia.in/event-e-10782
 END:VEVENT
 BEGIN:VEVENT
+UID:f1e0e987d494cf21-2027-01-09@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270109T010000Z
+DTEND:20270109T030000Z
+SUMMARY:Cult Bellandur & Sarjapur Run Club – Saturday Run
+LOCATION:Saul Kere East Entrance\, Bellandur\, Bellandur\, Bengaluru
+DESCRIPTION:Cult Bellandur & Sarjapur Run Club's free Saturday group run fr
+ om the Saul Kere east entrance in Bellandur.\nRegister: https://bengalurur
+ unners.in/clubs/cult-bellandur-sarjapur-run-club
+URL:https://bengalururunners.in/clubs/cult-bellandur-sarjapur-run-club
+END:VEVENT
+BEGIN:VEVENT
 UID:98331a0b790ee0fd-2027-01-09@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270109
@@ -990,6 +1530,29 @@ DESCRIPTION:Saturday 3K and 5K run\, jog or walk at Cubbon Park where each
  g.com/events/green_heartfulness_run_bengaluru__4th_editio_36558
 URL:https://www.indiarunning.com/events/green_heartfulness_run_bengaluru__4
  th_editio_36558
+END:VEVENT
+BEGIN:VEVENT
+UID:f792d762fcfe7a5f-2027-01-09@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270109T013000Z
+DTEND:20270109T033000Z
+SUMMARY:Jakkur Lake Runners – Saturday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:692b80c3ab9b5d1e-2027-01-09@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270109T003000Z
+DTEND:20270109T023000Z
+SUMMARY:Jayamahal Runners Club – Saturday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
 END:VEVENT
 BEGIN:VEVENT
 UID:5e72cc9d8aa44971-2027-01-09@nammatechevents
@@ -1008,6 +1571,18 @@ DESCRIPTION:Two-day not-for-profit masters badminton tournament with age-gr
 URL:https://www.playmatches.com/bengaluru/tournaments/masters-wknd-badminto
  n-in-association-with-playmatches-krida-station-presentations-not-for-prof
  it-master-tournament/5dd7c8d3-024f-45c6-9a8f-1b8350d05432
+END:VEVENT
+BEGIN:VEVENT
+UID:210cfbf38983bd10-2027-01-09@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270109T000000Z
+DTEND:20270109T020000Z
+SUMMARY:Runners Bengaluru – Saturday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
 END:VEVENT
 BEGIN:VEVENT
 UID:b80d07aaee5af2b8-2027-01-10@nammatechevents
@@ -1053,6 +1628,18 @@ URL:https://allevents.in/bangalore/bengaluru-corporate-wellness-run-2027-ti
  ckets/80001337443417
 END:VEVENT
 BEGIN:VEVENT
+UID:1861a504b5655cc7-2027-01-10@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T040000Z
+SUMMARY:Bengaluru Frontrunners – Sunday Run
+LOCATION:Cubbon Park\, Cubbon Park\, Bengaluru
+DESCRIPTION:Bengaluru Frontrunners' weekly Sunday group run in Cubbon Park\
+ , according to Event Flo's run-club listing.\nRegister: https://www.instag
+ ram.com/bengalurufrontrunners/
+URL:https://www.instagram.com/bengalurufrontrunners/
+END:VEVENT
+BEGIN:VEVENT
 UID:68e383637382a6ef-2027-01-10@nammatechevents
 DTSTAMP:20261209T000000Z
 DTSTART:20270110T000000Z
@@ -1091,6 +1678,66 @@ DESCRIPTION:Community and corporate run in Electronics City with 10K and 5K
  l initiative for 5\,500+ government-school children.\nRegister: https://ww
  w.novarace.in/events/e-city-run-2027/
 URL:https://www.novarace.in/events/e-city-run-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:8f182f0bfdbbf86f-2027-01-10@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:JP Nagar Run Club – Sunday Run
+LOCATION:JP Nagar (meeting point on jprc.in)\, JP Nagar\, Bengaluru
+DESCRIPTION:JP Nagar Run Club's free weekly Sunday 5K community run\, gathe
+ ring at Clarence Public School in JP Nagar.\nRegister: https://www.jprc.in
+ /
+URL:https://www.jprc.in/
+END:VEVENT
+BEGIN:VEVENT
+UID:0dd2e19923437ab3-2027-01-10@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270110T013000Z
+DTEND:20270110T033000Z
+SUMMARY:Jakkur Lake Runners – Sunday Run
+LOCATION:Jakkur Lake\, Jakkur\, Bengaluru
+DESCRIPTION:Jakkur Lake Runners' free weekend group run at Jakkur Lake for 
+ beginners and experienced runners alike.\nRegister: https://bengalururunne
+ rs.in/clubs/jakkur-lake-runners
+URL:https://bengalururunners.in/clubs/jakkur-lake-runners
+END:VEVENT
+BEGIN:VEVENT
+UID:d4ac76a69d1afff2-2027-01-10@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270110T003000Z
+DTEND:20270110T023000Z
+SUMMARY:Jayamahal Runners Club – Sunday Run
+LOCATION:Jayamahal Park\, Jayamahal\, Bengaluru
+DESCRIPTION:Jayamahal Runners Club's free weekend group run from Jayamahal 
+ Park.\nRegister: https://bengalururunners.in/clubs/jayamahal-runners-club
+URL:https://bengalururunners.in/clubs/jayamahal-runners-club
+END:VEVENT
+BEGIN:VEVENT
+UID:48f8bc9eb2a61530-2027-01-10@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T020000Z
+SUMMARY:Namma Bengaluru Runners Club – Sunday Run
+LOCATION:Atal Bihari Vajpayee Basketball & Stadium\, Arekere\, BTM 4th Stag
+ e (off Bannerghatta Road)\, Arekere / Bannerghatta Road\, Bengaluru
+DESCRIPTION:Namma Bengaluru Runners Club's free Sunday group run from the A
+ tal Bihari Vajpayee Stadium in Arekere.\nRegister: https://bengalururunner
+ s.in/clubs/namma-bengaluru-runners-club
+URL:https://bengalururunners.in/clubs/namma-bengaluru-runners-club
+END:VEVENT
+BEGIN:VEVENT
+UID:474904f65dabb3e3-2027-01-10@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T020000Z
+SUMMARY:Runners Bengaluru – Sunday Run
+LOCATION:R.M.V Club\, Dollars Colony\, Dollars Colony / RMV\, Bengaluru
+DESCRIPTION:Runners Bengaluru's free weekend community run from the R.M.V C
+ lub in Dollars Colony.\nRegister: https://bengalururunners.in/clubs/runner
+ s-bengaluru
+URL:https://bengalururunners.in/clubs/runners-bengaluru
 END:VEVENT
 BEGIN:VEVENT
 UID:77b7d25441aaa0b7-2027-01-10@nammatechevents
@@ -1202,6 +1849,20 @@ DESCRIPTION:One-day corporate 6-a-side football tournament (8 AM–10 PM) w
  tball-tournament-2027-season-2-bengaluru-2027-01-24
 URL:https://playo.co/experience-details/republic-day-corporate-football-tou
  rnament-2027-season-2-bengaluru-2027-01-24
+END:VEVENT
+BEGIN:VEVENT
+UID:bc2d8ec3511a7a46-2027-01-24@nammatechevents
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Zydus Pinkathon Bengaluru 2027 – 9th Edition
+LOCATION:Sree Kanteerava Stadium\, Kasturba Road\, Kasturba Road\, Bengalur
+ u
+DESCRIPTION:Women's run with 3K\, 5K and 10K at ₹800 each (optional timin
+ g chip +₹200) plus qualifier-only 50K/75K/100K ultras (₹2\,500–₹4\
+ ,500) and a ₹4\,000 100K team relay\; registration closes 15 Jan 2027.\n
+ Register: https://pinkathon.eventsignuphub.com/bengaluru-2027
+URL:https://pinkathon.eventsignuphub.com/bengaluru-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:a54969eb57649e0d-2027-01-26@nammatechevents
