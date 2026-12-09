@@ -181,12 +181,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .li:first-child{border-top:0}
 .li:hover{background:var(--sunk)}
 .li .bar{align-self:stretch;background:var(--dc);margin-block:-12px}
-.li-date{text-align:center;line-height:1}
+.li-date{text-align:center;line-height:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.li-date .rp{margin-top:5px;padding:0;font-size:12px}
+.rp.free{font-family:var(--f-mono);font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ok)}
+.c-date .rp{margin-left:6px;align-self:flex-end;padding:0 0 1px}
+.fl-more{font-size:11px;color:var(--ink-3);align-self:center;padding-left:1px}
 .li-date b{font-weight:700;font-stretch:80%;font-size:26px;display:block}
 .li-date span{font-family:var(--f-mono);font-size:10px;text-transform:uppercase;color:var(--ink-3)}
 .li-main{min-width:0;display:flex;flex-direction:column;gap:4px}
-.li-main b{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.li-main span{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-main b{font-weight:650;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li-main .li-l{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-main .li-l.t2{font-size:12px;color:var(--ink-3);margin-top:-2px}
+.li-main .flairs{margin-top:2px}
 .li-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 
 /* hero */
@@ -707,8 +713,11 @@ const priceTier = e => { if(priceKind(e)!=="paid") return null;
   if(!n.length) return {mark:"₹?",tip:"Paid entry, amount not listed",t:0};
   const lo=Math.min(...n); return {mark:lo<=1000?"₹":"₹₹",tip:`Paid entry, from ₹${lo.toLocaleString("en-IN")}`,t:lo<=1000?1:2}; };
 const priceMark = e => { const p=priceTier(e); return p?`<span class="rp t${p.t}" title="${p.tip}" aria-label="${p.tip}">${p.mark}</span>`:""; };
+// what goes under the date in list rows and cards: Free, ₹, ₹₹ or ₹?
+const priceUnder = e => priceKind(e)==="free" ? `<span class="rp free" title="Free entry">Free</span>` : priceMark(e);
+const realOrg = o => o && !/^(not stated|not listed|tbc|unknown)/i.test(o) ? o : "";
 const flairRow = (e,max) => { const f=flairsOf(e).length?flairHTML(e,max):"", m=priceMark(e); return f||m?`<div class="flairs">${f}${m}</div>`:""; };
-const flairHTML = (e,max=4) => flairsOf(e).slice(0,max).map(f=>`<span class="fl ${f.special||(f.listed?"":"inf")}${f.e?" emo":""}" style="--fb:${f.b}" title="${f.listed?"Stated in the listing":"Mentioned in the description"}">${f.e?`<span aria-hidden="true">${f.e}</span>`:""}${esc(f.k)}</span>`).join("");
+const flairHTML = (e,max=4,skip) => flairsOf(e).filter(f=>f.k!==skip).slice(0,max).map(f=>`<span class="fl ${f.special||(f.listed?"":"inf")}${f.e?" emo":""}" style="--fb:${f.b}" title="${f.listed?"Stated in the listing":"Mentioned in the description"}">${f.e?`<span aria-hidden="true">${f.e}</span>`:""}${esc(f.k)}</span>`).join("");
 function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2400)}
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast("Link copied")}catch{const el=btn?.closest(".reg,.m-body")?.querySelector(".url");if(el){const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);toast("Selected. Press Ctrl/Cmd+C")}}}
 function gcal(e){
@@ -2039,17 +2048,20 @@ function card(e){
   return `<button class="card ${isPast(e)?"past":""} ${isPremium(e)?"prem":""}" style="${dv(e)}" data-open="${esc(k)}" aria-label="${esc(e.title)}, ${esc(fmtDate(e))}, registration on ${esc(e.platform)}">
     <div class="c-art"><span class="wm">${dom.code}</span>
       <div class="c-row"><span class="c-dom">${dMark(dom)}${esc(dom.k)}</span>${whenHTML(e)}</div>
-      <div class="c-date"><b>${d?d.getDate():"TBC"}</b><span>${d?MON[d.getMonth()]+" · "+DOW[d.getDay()]:""}${e2&&e.endDate!==e.date?` → ${e2.getDate()} ${MON[e2.getMonth()]}`:""}</span></div></div>
+      <div class="c-date"><b>${d?d.getDate():"TBC"}</b><span>${d?MON[d.getMonth()]+" · "+DOW[d.getDay()]:""}${e2&&e.endDate!==e.date?` → ${e2.getDate()} ${MON[e2.getMonth()]}`:""}</span>${priceKind(e)==="paid"?priceMark(e):""}</div></div>
     <div class="c-body"><div class="c-title">${esc(e.title)}</div>
       <div class="c-meta"><span>${esc(e.venue||"Venue TBC")}${distLabel(e)?` · ${distLabel(e)}`:""}</span><span>${esc(e.time||e.organizer||"")}</span></div>
-      ${flairRow(e,3)}</div>
+      ${flairsOf(e).length?`<div class="flairs">${flairHTML(e,3)}</div>`:""}</div>
     <div class="c-foot"><span class="plat">${platIcon(e)}${esc(platLabel(e))}</span><span class="ver ${e.confidence==="high"?"hi":"md"}">${e.confidence==="high"?"✓ Verified":"To confirm"}</span></div>
   </button>`;
 }
 function li(e){
-  const k=keyOf(e); REG.set(k,e); const d=parseISO(e.date);
-  return `<button class="li ${isPast(e)?"past":""}" style="${dv(e)}" data-open="${esc(k)}"><span class="bar"></span><div class="li-date"><b>${d?d.getDate():"–"}</b><span>${d?MON[d.getMonth()]:""}</span></div>
-    <div class="li-main"><b>${esc(e.title)}</b><span>${esc([distLabel(e),e.time,e.venue,e.organizer].filter(Boolean).join(" · "))}</span>${flairRow(e,4)}</div>
+  const k=keyOf(e); REG.set(k,e); const d=parseISO(e.date), e2=parseISO(e.endDate);
+  const fl=flairsOf(e).filter(f=>f.k!=="Free"), more=fl.length>3?`<span class="fl-more">+${fl.length-3}</span>`:"";
+  const when=[e.time, e2&&e.endDate!==e.date?`until ${e2.getDate()} ${MON[e2.getMonth()]}`:"", distLabel(e)].filter(Boolean).join(" · ");
+  const where=[e.venue, realOrg(e.organizer)].filter(Boolean).join(" · ");
+  return `<button class="li ${isPast(e)?"past":""}" style="${dv(e)}" data-open="${esc(k)}"><span class="bar"></span><div class="li-date"><b>${d?d.getDate():"–"}</b><span>${d?MON[d.getMonth()]:""}</span>${priceUnder(e)}</div>
+    <div class="li-main"><b>${esc(e.title)}</b>${when?`<span class="li-l t1">${esc(when)}</span>`:""}${where?`<span class="li-l t2">${esc(where)}</span>`:""}${fl.length?`<div class="flairs">${flairHTML(e,3,"Free")}${more}</div>`:""}</div>
     <div class="li-side"><span class="plat">${platIcon(e)}${esc(platLabel(e))}</span><span class="ver ${e.confidence==="high"?"hi":"md"}">${e.confidence==="high"?"✓ Verified":"To confirm"}</span></div></button>`;
 }
 const secHead = (title,color,more,count) => `<div class="sec-head"><div class="left">${color?`<span class="dot" style="--dc:${color};width:10px;height:10px"></span>`:""}<h2>${esc(title)}</h2>${count!=null?`<span class="n">${count}</span>`:""}</div>${more?`<button ${more}>See all</button>`:""}</div>`;
