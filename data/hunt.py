@@ -22,7 +22,10 @@ from datetime import date
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
 
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh) namma-tech-events hunter"}
+# An honest, self-identifying agent: never pose as a browser or another tool to get past a block.
+# events.sap.com answers 403 to scripts (only real browsers/curl get through): use SAP's India finder feed
+# (sap.com/bin/sapdx/solrsearch) or the browser for it instead.
+UA = {"User-Agent": "namma-tech-events-hunter/1.1 (+https://saqlainap.github.io/namma-tech-events/)"}
 TODAY = date.today()
 
 # --- 1. URL fingerprints ---------------------------------------------------
@@ -161,7 +164,9 @@ def soft_404(raw, asked, final):
     a, f = urlsplit(asked), urlsplit(final)
     if f.path.rstrip("/").lower() != a.path.rstrip("/").lower() and (f.path in ("", "/") or RX_NOTFOUND.search(f.path)):
         return True
-    return bool(RX_NOTFOUND.search(_title(raw) or ""))
+    # cloud.google.com answers 200 and puts "404. Page Not Found" in a later <title>: check every title and the h1
+    heads = re.findall(r"(?is)<title[^>]*>(.*?)</title>", raw) + re.findall(r"(?is)<h1[^>]*>(.*?)</h1>", raw)[:1]
+    return any(RX_NOTFOUND.search(html.unescape(re.sub(r"<[^>]+>", " ", h))) for h in heads)
 
 
 # --- 2. Sitemaps -------------------------------------------------------------

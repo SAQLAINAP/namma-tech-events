@@ -1020,6 +1020,70 @@
    "group": "Communities",
    "slice": "communities",
    "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "ETGCCWorld events (ET B2B)",
+   "url": "https://gcc.economictimes.indiatimes.com/events",
+   "cadence": "weekly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "ET EnterpriseAI events (ET B2B)",
+   "url": "https://enterpriseai.economictimes.indiatimes.com/events",
+   "cadence": "weekly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "ManageEngine events (JSON feed behind manageengine.com/in/events.html)",
+   "url": "https://cmevents-60024792816.catalystserverless.in/server/webpages/api/sites/events/getupcomingevents",
+   "cadence": "fortnightly",
+   "group": "Company event pages",
+   "slice": "vendors",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Altera Innovators Day series",
+   "url": "https://go.altera.com/innovators-day-event-series",
+   "cadence": "fortnightly",
+   "group": "Company event pages",
+   "slice": "vendors",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "Zscaler Zenith Live Encore (city tour)",
+   "url": "https://www.zscaler.com/events/zenith-live-encore",
+   "cadence": "fortnightly",
+   "group": "Company event pages",
+   "slice": "vendors",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "HPE Networking Days (browser only: blocks scripts)",
+   "url": "https://www.hpe.com/int/en/events/hpe-networking-days.html",
+   "cadence": "fortnightly",
+   "group": "Company event pages",
+   "slice": "vendors",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "SAP India event finder (browser only; feed at sap.com/bin/sapdx/solrsearch)",
+   "url": "https://www.sap.com/india/events/finder.html",
+   "cadence": "fortnightly",
+   "group": "Company event pages",
+   "slice": "vendors",
+   "lastFetched": "2026-12-09"
+  },
+  {
+   "name": "NürnbergMesse India calendar (embedded world India and other trade shows)",
+   "url": "https://www.nm-india.com/events-calendar",
+   "cadence": "fortnightly",
+   "group": "Conference & industry",
+   "slice": "conferences",
+   "lastFetched": "2026-12-09"
   }
  ]
 }

@@ -202,6 +202,32 @@ What changed in `hunt.py`:
 - URL patterns now include `unpacked` and `…fest`, and `_` as a separator (`Bangalore_conf_unpacked`).
 - `dorks` adds agency and community queries: "in association with" roundtables, "powered by" hackathons, hiring hackathons, LinkedIn posts.
 
+### Recall check against a November list (9 Dec 2026)
+
+A hand-made list of 16 Bengaluru events from November was checked against every crawl file. We had 6: Elevate Bengaluru, Agent Builders Community Day, Build with IBM Bob, the Valkey meetup, Atlassian Team on Tour, and a GCC summit. The 10 misses:
+
+| Event | Where it lived | Why missed | Now covered by |
+|---|---|---|---|
+| ET GCC Annual Conclave (25 Nov, Sheraton Whitefield) | `gcc.economictimes.indiatimes.com` | Only the ETCIO and ETCISO portals were sources | ETGCCWorld and ET EnterpriseAI calendars. ET's vertical portals share one template with an embedded JSON listing. |
+| SAP Integration Day (24 Nov, SAP Labs Devanahalli) | `events.sap.com/in-…-bangalore/…` | events.sap.com refuses scripts. B2Bangalore had it, but our crawl of B2Bangalore didn't pick it up. | SAP India finder (browser only; its feed `sap.com/bin/sapdx/solrsearch` reads with a plain fetch) |
+| Altera Innovators Day (17 Nov) | `go.altera.com/innovators-day-bangalore-registration` | Altera wasn't a source (only Intel was) | Series page plus a series seed |
+| embedded world India (17–19 Nov, BIEC) | `embedded-world-india.com` | A trade show; the organiser's calendar wasn't a source | NürnbergMesse India calendar |
+| ManageEngine GSI Enablement Day (11 Nov) | Partner-only, LinkedIn | Not public | ManageEngine's JSON feed catches the public days (Full-Stack Observability Day, Bengaluru, 12 Nov) |
+| AlloyDB AI & Agentic Orchestrations Day (2 Nov, Google Ananta) | Google DevRel LinkedIn posts; B2Bangalore members-only | No public page | Google Cloud events (already a source, needs JavaScript) |
+| HPE Networking Day (20 Nov) | `rsvp.hpe.com/hpenetworkingday{city}` (Splash) | hpe.com and rsvp.hpe.com refuse scripts | HPE Networking Days page (browser only) |
+| Zenith Live Encore (27 Nov) | Earlier Bengaluru editions at `info.zscaler.com/zenith-live-encore-bengaluru…` | Zscaler wasn't a source | Zenith Live Encore city hub plus a series seed. India stops have been in January. |
+| "The AI-Powered Enterprise" (25 Nov, Marriott Whitefield) | Not found | Likely an invite-only vendor roundtable | — |
+| "Bridging Web-to-App Friction…" (25 Nov, Leela Palace) | Not found; closest is the e4m × Apptrove roundtable series | Marketing-tech roundtable, invite-only | — |
+
+Lessons:
+
+- **Media groups run one calendar per vertical.** If ETCIO lists events, ETGCC, ETCISO and ET EnterpriseAI do too. Add the whole family.
+- **"Needs JavaScript" usually means "has a JSON feed".** ManageEngine's events page loads `…catalystserverless.in/…/getupcomingevents`, and SAP's finder loads `solrsearch`. Open the browser's network tab once and save the feed URL as the source.
+- **Trade shows belong to their organisers.** NürnbergMesse, Messe Frankfurt, Informa and similar companies keep calendars of every show they run in India.
+- **Some sites refuse scripts outright** (events.sap.com, hpe.com, rsvp.hpe.com). Keep the honest user agent and read them in the browser. Never pose as a browser or as curl.
+- **Partner-only and invite-only events can't be found from public pages.** About a quarter of the list was like this. Accept the gap.
+- **A soft 404 can hide in a later `<title>`.** cloud.google.com puts "404. Page Not Found" there. `hunt.py` now checks every title and the first heading.
+
 ## What doesn't work, and how to handle it
 
 - **Pages that need a real browser.** Some sites, like rubrik.com, block scripted requests. Read them in a browser, then score the event links with `hunt.py page`. Don't disguise the script as a browser.
