@@ -171,6 +171,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fl{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px 2px 6px;border-radius:999px;background:color-mix(in srgb,var(--fb) 18%,transparent);color:var(--ink);white-space:nowrap}
 .fl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--fb)}
 .fl.emo::before{display:none}.fl.emo{padding-left:7px}.emo{font-size:1.05em;line-height:1}
+.rp{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;padding:1px 3px;cursor:default;line-height:1.2}
+.rp.t2{color:var(--ink)}.rp.t0{font-weight:600;color:var(--ink-3)}
 .fl.inf{background:transparent;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink-2)}
 
 /* list rows */
@@ -696,6 +698,14 @@ function flairsOf(e){
     return null;
   }).filter(Boolean);
 }
+// Price tier: ₹ = entry from ₹1,000 or less, ₹₹ = more than that (cheapest listed ticket), ₹? = paid but no amount
+// listed. Free events already carry the "Free" flair, so they get no mark. Deliberately quiet: plain text, no pill.
+const priceTier = e => { if(priceKind(e)!=="paid") return null;
+  const n=[...(e.price||"").matchAll(/(?:₹|\brs\.?|\binr)\s*([\d,]+)/gi)].map(m=>+m[1].replace(/,/g,"")).filter(x=>x>0);
+  if(!n.length) return {mark:"₹?",tip:"Paid entry, amount not listed",t:0};
+  const lo=Math.min(...n); return {mark:lo<=1000?"₹":"₹₹",tip:`Paid entry, from ₹${lo.toLocaleString("en-IN")}`,t:lo<=1000?1:2}; };
+const priceMark = e => { const p=priceTier(e); return p?`<span class="rp t${p.t}" title="${p.tip}" aria-label="${p.tip}">${p.mark}</span>`:""; };
+const flairRow = (e,max) => { const f=flairsOf(e).length?flairHTML(e,max):"", m=priceMark(e); return f||m?`<div class="flairs">${f}${m}</div>`:""; };
 const flairHTML = (e,max=4) => flairsOf(e).slice(0,max).map(f=>`<span class="fl ${f.special||(f.listed?"":"inf")}${f.e?" emo":""}" style="--fb:${f.b}" title="${f.listed?"Stated in the listing":"Mentioned in the description"}">${f.e?`<span aria-hidden="true">${f.e}</span>`:""}${esc(f.k)}</span>`).join("");
 function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2400)}
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast("Link copied")}catch{const el=btn?.closest(".reg,.m-body")?.querySelector(".url");if(el){const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);toast("Selected. Press Ctrl/Cmd+C")}}}
@@ -2030,14 +2040,14 @@ function card(e){
       <div class="c-date"><b>${d?d.getDate():"TBC"}</b><span>${d?MON[d.getMonth()]+" · "+DOW[d.getDay()]:""}${e2&&e.endDate!==e.date?` → ${e2.getDate()} ${MON[e2.getMonth()]}`:""}</span></div></div>
     <div class="c-body"><div class="c-title">${esc(e.title)}</div>
       <div class="c-meta"><span>${esc(e.venue||"Venue TBC")}${distLabel(e)?` · ${distLabel(e)}`:""}</span><span>${esc(e.time||e.organizer||"")}</span></div>
-      ${flairsOf(e).length?`<div class="flairs">${flairHTML(e,3)}</div>`:""}</div>
+      ${flairRow(e,3)}</div>
     <div class="c-foot"><span class="plat">${platIcon(e)}${esc(platLabel(e))}</span><span class="ver ${e.confidence==="high"?"hi":"md"}">${e.confidence==="high"?"✓ Verified":"To confirm"}</span></div>
   </button>`;
 }
 function li(e){
   const k=keyOf(e); REG.set(k,e); const d=parseISO(e.date);
   return `<button class="li ${isPast(e)?"past":""}" style="${dv(e)}" data-open="${esc(k)}"><span class="bar"></span><div class="li-date"><b>${d?d.getDate():"–"}</b><span>${d?MON[d.getMonth()]:""}</span></div>
-    <div class="li-main"><b>${esc(e.title)}</b><span>${esc([distLabel(e),e.time,e.venue,e.organizer].filter(Boolean).join(" · "))}</span>${flairsOf(e).length?`<div class="flairs">${flairHTML(e,4)}</div>`:""}</div>
+    <div class="li-main"><b>${esc(e.title)}</b><span>${esc([distLabel(e),e.time,e.venue,e.organizer].filter(Boolean).join(" · "))}</span>${flairRow(e,4)}</div>
     <div class="li-side"><span class="plat">${platIcon(e)}${esc(platLabel(e))}</span><span class="ver ${e.confidence==="high"?"hi":"md"}">${e.confidence==="high"?"✓ Verified":"To confirm"}</span></div></button>`;
 }
 const secHead = (title,color,more,count) => `<div class="sec-head"><div class="left">${color?`<span class="dot" style="--dc:${color};width:10px;height:10px"></span>`:""}<h2>${esc(title)}</h2>${count!=null?`<span class="n">${count}</span>`:""}</div>${more?`<button ${more}>See all</button>`:""}</div>`;
@@ -2138,7 +2148,7 @@ function homeStage(){
   <article class="hero" style="${dv(next)}"><div class="hero-l"><span class="wm">${dom.code}</span><div class="c-row"><span class="c-dom">${dMark(dom)}Up next · ${esc(dom.k)}</span>${whenHTML(next)}</div><div style="position:relative"><b>${nd?nd.getDate():""}</b><div class="lbl" style="margin-top:6px;color:var(--ink-2)">${nd?MONTHS_FULL[nd.getMonth()]+" · "+DOW[nd.getDay()]:""}</div></div></div>
     <div class="hero-r"><h2>${esc(next.title)}</h2>${next.description?`<p class="sub" style="font-size:14.5px">${esc(next.description)}</p>`:""}
       <div class="facts"><div><span class="lbl">When</span><span>${esc(fmtDate(next))}${next.time?` · ${esc(next.time)}`:""}</span></div><div><span class="lbl">Where</span><span>${esc(next.venue||"TBC")}</span></div><div><span class="lbl">Register on</span><span class="plat">${platIcon(next)}${esc(platLabel(next))}</span></div></div>
-      ${flairsOf(next).length?`<div class="flairs">${flairHTML(next,6)}</div>`:""}
+      ${flairRow(next,6)}
       <div class="actions">${safeUrl(next.url)?regBtn(next,"Register"):""}<button class="btn ghost" data-open="${esc(k)}">Details</button></div></div></article>`;
   h+=`<section>${secHead("Browse by "+MODE.dom.toLowerCase())}<div class="chips scroll">${DOMAINS.map(d=>{const n=list.filter(e=>e.domain===d.k).length;return n?`<button class="chip" data-pick-domain="${esc(d.k)}">${dMark(d)}${esc(d.k)} <span class="mono" style="color:var(--ink-2);font-size:11px">${n}</span></button>`:""}).join("")}</div></section>`;
   if(APP){ const sv=Object.entries(MINE.saved).map(([k,v])=>EVENTS.find(e=>mk(e)===k)||v).filter(e=>!isPast(e)).sort(byDate); if(sv.length) h+=shelf("Your saved events",sv,`data-view="mine"`); }
@@ -2260,7 +2270,7 @@ function openDetail(k){
     <div class="d-body">
       <div class="actions"><span class="plat">${platIcon(e)}Registration on ${esc(platLabel(e))}</span><span class="ver ${e.confidence==="high"?"hi":"md"}">${e.confidence==="high"?"✓ Verified listing":"Details to confirm"}</span>${e._src==="saved"?`<span class="ver">★ Saved</span>`:""}</div>
       <h2>${esc(e.title)}</h2>
-      ${flairsOf(e).length?`<div class="flairs">${flairHTML(e,8)}</div>`:""}
+      ${flairRow(e,8)}
       ${e.description?`<p class="sub" style="font-size:14.5px">${esc(e.description)}</p>`:""}
       <dl class="kv"><dt>When</dt><dd>${esc(fmtDate(e))}${e.time?` · ${esc(e.time)}`:""}</dd>
         <dt>Where</dt><dd>${esc(e.venue||"TBC")}${e.area?`, ${esc(e.area)}`:""}${maps?` · <a href="${esc(maps)}" target="_blank" rel="noopener">Map ↗</a>`:""}</dd>
@@ -2465,7 +2475,7 @@ function resultCard(e,verdict){
     <div class="m-body"><h3>${esc(e.title)}</h3>
       <div class="c-meta"><span>${esc(fmtDate(e))}${e.time?` · ${esc(e.time)}`:""}</span>${e.venue?`<span>${esc(e.venue)}</span>`:""}</div>
       <div class="actions"><span class="plat">${platIcon(e)}${esc(platLabel(e))}</span>${e.organizer?`<span class="tag">${esc(e.organizer)}</span>`:""}</div>
-      ${flairsOf(e).length?`<div class="flairs">${flairHTML(e,6)}</div>`:""}
+      ${flairRow(e,6)}
       ${e.why?`<p class="why">${esc(e.why)}</p>`:""}
       ${e.url?`<span class="url">${esc(e.url)}</span>`:""}
       <div class="actions">${e.url?`${regBtn(e,"Register")}<button class="ibtn" data-copy="${esc(e.url)}" aria-label="Copy link" title="Copy link">${I.copy}</button>`:""}<button class="btn ghost" data-open="${esc(e._id)}">Details</button>${S.db?`<button class="btn ghost" data-save="${esc(e._id)}">Save to library</button>`:""}</div>
