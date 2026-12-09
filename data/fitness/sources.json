@@ -535,6 +535,132 @@
    "slice": "tournaments",
    "lastFetched": "2026-12-09",
    "note": "Pickleball circuit; Dec 2026 playoffs and next stops lack dates/venues."
+  },
+  {
+   "name": "MarathonMitra – Bengaluru",
+   "url": "https://www.marathonmitra.com/city/bengaluru",
+   "cadence": "weekly",
+   "group": "Race calendars",
+   "slice": "road",
+   "lastFetched": "2000-01-01",
+   "note": "Bengaluru race hub with upcoming races by distance, in plain HTML (26 upcoming when added)."
+  },
+  {
+   "name": "Endorfin – Bengaluru running events",
+   "url": "https://www.endorfin.run/running-events/in/bengaluru",
+   "cadence": "weekly",
+   "group": "Race calendars",
+   "slice": "road",
+   "lastFetched": "2000-01-01",
+   "note": "Bengaluru race directory with prices and event links (also /running-events/10k-in/bengaluru and /half-marathon-in/bengaluru)."
+  },
+  {
+   "name": "Races Registrations (YouTooCanRun) – Bengaluru",
+   "url": "https://www.racesregistrations.com/in/bengaluru",
+   "cadence": "weekly",
+   "group": "Registration platforms",
+   "slice": "road",
+   "lastFetched": "2000-01-01",
+   "note": "Race management and registration platform for charity and corporate runs. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
+  },
+  {
+   "name": "Ahotu – Bengaluru running",
+   "url": "https://www.ahotu.com/calendar/running/bengaluru-ka-ind",
+   "cadence": "fortnightly",
+   "group": "Race calendars",
+   "slice": "road",
+   "lastFetched": "2000-01-01",
+   "note": "International endurance calendar; also https://www.ahotu.com/calendar/india/karnataka. Blocks automated readers (403)."
+  },
+  {
+   "name": "CityWoofer – Bengaluru events",
+   "url": "https://www.citywoofer.com/bengaluru/events",
+   "cadence": "weekly",
+   "group": "Registration platforms",
+   "slice": "road",
+   "lastFetched": "2000-01-01",
+   "note": "Local ticketing for 5Ks, 10Ks and half marathons (e.g. Thump). Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
+  },
+  {
+   "name": "iFinish – event calendar",
+   "url": "https://ifinish.in/eventcalendar",
+   "cadence": "weekly",
+   "group": "Registration platforms",
+   "slice": "road",
+   "lastFetched": "2000-01-01",
+   "note": "National registration and chip-timing portal; filter for Bengaluru. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
+  },
+  {
+   "name": "Eventzalley – running",
+   "url": "https://www.eventzalley.com/more-events?event_category=RUNNING",
+   "cadence": "weekly",
+   "group": "Registration platforms",
+   "slice": "road",
+   "lastFetched": "2000-01-01",
+   "note": "Ticketing for marathons and walkathons (Thump, MAHETHON, Feed India Run, Bengaluru Runners community runs). Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
+  },
+  {
+   "name": "Bhaago India – events",
+   "url": "https://www.bhaagoindia.com/events/",
+   "cadence": "weekly",
+   "group": "Registration platforms",
+   "slice": "road",
+   "lastFetched": "2000-01-01",
+   "note": "Race timing and ticketing listing 1000+ Indian races; filter for Bengaluru. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
+  },
+  {
+   "name": "Bengaluru Runners – events",
+   "url": "https://bengalururunners.com/events",
+   "cadence": "weekly",
+   "group": "Run clubs",
+   "slice": "clubs",
+   "lastFetched": "2000-01-01",
+   "note": "Community calendar of free runs, long runs with pacers and time trials. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
+  },
+  {
+   "name": "Bengaluru Runners – clubs directory",
+   "url": "https://bengalururunners.in/clubs",
+   "cadence": "fortnightly",
+   "group": "Run clubs",
+   "slice": "clubs",
+   "lastFetched": "2000-01-01",
+   "note": "Directory of Bengaluru running clubs with schedules and locations. Listings load with JavaScript, so a plain page read may come back empty; use a browser or Deep fetch."
+  },
+  {
+   "name": "Event Flo – Bangalore run clubs",
+   "url": "https://www.event-flo.com/run-clubs/bangalore",
+   "cadence": "weekly",
+   "group": "Run clubs",
+   "slice": "clubs",
+   "lastFetched": "2000-01-01",
+   "note": "Zero-fee RSVP platform; weekly clubs (Cubbon Run, PaceX, Stride, Cadance, Frontrunners, BEL Bullets, JP Nagar RC, Daud RC)."
+  },
+  {
+   "name": "SoleMiles – Bengaluru clubs",
+   "url": "https://www.solemiles.com/clubs/cities/bengaluru",
+   "cadence": "fortnightly",
+   "group": "Run clubs",
+   "slice": "clubs",
+   "lastFetched": "2000-01-01",
+   "note": "Run-club directory; few Bengaluru entries so far (JP Nagar Run Club, Sundays 6 am)."
+  },
+  {
+   "name": "Bengaluru Sports Foundation – Odona Banni",
+   "url": "https://blrsports.org/odona-banni/",
+   "cadence": "fortnightly",
+   "group": "Run clubs",
+   "slice": "clubs",
+   "lastFetched": "2000-01-01",
+   "note": "Free beginner-friendly community runs; dates are mostly announced on Instagram (@odonabanni)."
+  },
+  {
+   "name": "RunAddicts – events",
+   "url": "https://runaddicts.in/events",
+   "cadence": "fortnightly",
+   "group": "Run clubs",
+   "slice": "clubs",
+   "lastFetched": "2000-01-01",
+   "note": "Volunteer group around Rajarajeshwari Nagar: free monthly 3K/5K runs plus paid events (Ultra 6.0, 25 Dec)."
   }
  ]
 }
