@@ -1587,6 +1587,22 @@ DESCRIPTION:Three-day international conference at IISc on AIoT and intellig
 URL:https://icedge.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:2a636dbc1e7a2863-2026-12-17@nammatechevents
+DTSTAMP:20261211T000000Z
+DTSTART:20261217T130000Z
+DTEND:20261217T150000Z
+SUMMARY:Securing AI at Scale: Is Enterprise Security Keeping Pace (Executiv
+ e Roundtable)
+LOCATION:The Ritz-Carlton\, Bengaluru\, 99 Residency Rd\, Shanthala Nagar\,
+  Ashok Nagar\, Residency Road\, Bengaluru
+DESCRIPTION:A closed-door ISMG executive roundtable at The Ritz-Carlton Ben
+ galuru on combining cloud-native security with AI-specific protections so 
+ enterprises can adopt AI safely.\nRegister: https://ismg.events/roundtable
+ -event/securing-ai-at-scale-is-enterprise-security-keeping-pace-2/
+URL:https://ismg.events/roundtable-event/securing-ai-at-scale-is-enterprise
+ -security-keeping-pace-2/
+END:VEVENT
+BEGIN:VEVENT
 UID:d0e1b6e927d19b09-2026-12-18@nammatechevents
 DTSTAMP:20261211T000000Z
 DTSTART:20261218T080000Z
@@ -3074,6 +3090,19 @@ DESCRIPTION:Edition on investigating data\, testing assumptions and turning
 URL:https://hasgeek.com/fifthelephant/winter-2027/
 END:VEVENT
 BEGIN:VEVENT
+UID:0b211725e701530c-2027-01-22@nammatechevents
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270124
+SUMMARY:APAC Marketing Summit 2027: Advanced Agentic Systems in Marketing
+LOCATION:Slohh by Roach Bengaluru\, a Curio Collection by Hilton\, 100/6 Va
+ rthur Main Road\, Siddapura\, Whitefield\, Whitefield\, Bengaluru
+DESCRIPTION:Two-day summit and exhibition on building\, evaluating and gove
+ rning AI agents for marketing teams\, with Gold\, VIP and CXO pass tiers.\
+ nRegister: https://apacmarketingsummit.com/
+URL:https://apacmarketingsummit.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:f93cc035efc7eb94-2027-01-23@nammatechevents
 DTSTAMP:20261211T000000Z
 DTSTART:20270123T033000Z
@@ -3192,6 +3221,21 @@ DESCRIPTION:Founder pitches\, investor connections and networking hosted by
 URL:https://luma.com/f1ru037d
 END:VEVENT
 BEGIN:VEVENT
+UID:3762ce70ed17d327-2027-02-03@nammatechevents
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:DiCyFor & AI Security Summit - Bangalore 2027
+LOCATION:Hilton Garden Inn Bengaluru Embassy Manyata Business Park\, Block 
+ A\, Hotel Building-2\, Outer Ring Road\, Nagawara\, Manyata Tech Park / Na
+ gawara\, Bengaluru
+DESCRIPTION:A one-day summit on AI and cybersecurity strategy\, threat dete
+ ction and securing AI systems\, sponsored by Abnormal Security\, BigID\, M
+ anageEngine\, Netscout\, Netskope\, OffSec and Rapid7.\nRegister: https://
+ www.dicyfor.com/bangalore-2027
+URL:https://www.dicyfor.com/bangalore-2027
+END:VEVENT
+BEGIN:VEVENT
 UID:5197df872b20d3b5-2027-02-05@nammatechevents
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270205
@@ -3254,6 +3298,18 @@ DESCRIPTION:Incident response colloquium themed 'Incident Response in an AI
  -Enabled and Connected World'\; training day Feb 8\, conference Feb 9-10.\
  nRegister: https://www.first.org/events/colloquia/bangalore2027/
 URL:https://www.first.org/events/colloquia/bangalore2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:7f0bc569dce585d2-2027-02-08@nammatechevents
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270213
+SUMMARY:Aero India 2027 (16th edition)
+LOCATION:Air Force Station Yelahanka\, Yelahanka\, Bengaluru
+DESCRIPTION:India's biennial aerospace and defence exhibition and air show\
+ , returning to Air Force Station Yelahanka for its 16th edition.\nRegister
+ : https://aeroindia.gov.in/
+URL:https://aeroindia.gov.in/
 END:VEVENT
 BEGIN:VEVENT
 UID:dadcfd242cb3743a-2027-02-10@nammatechevents
@@ -3596,6 +3652,19 @@ DESCRIPTION:Annual PostgreSQL conference for India\, covering internals\, p
 URL:https://pgconf.in/
 END:VEVENT
 BEGIN:VEVENT
+UID:b2b97e7bfd9ef342-2027-03-03@nammatechevents
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270305
+SUMMARY:HFS India Summit 2027
+LOCATION:ITC Gardenia\, a Luxury Collection Hotel\, Residency Road\, Reside
+ ncy Road\, Bengaluru
+DESCRIPTION:HFS Research's two-day India Summit\, listed for March 3-4\, 20
+ 27 at ITC Gardenia\, Bengaluru.\nRegister: https://www.hfsevents.com/india
+ -summit-2027/
+URL:https://www.hfsevents.com/india-summit-2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:9dd841bede1cfb58-2027-03-04@nammatechevents
 DTSTAMP:20261211T000000Z
 DTSTART:20270304T023000Z
@@ -3764,6 +3833,21 @@ DESCRIPTION:Three-day trade expo for the automation and robotics sector at
  tion-robotics-expo.html
 URL:https://www.tradeindia.com/tradeshows/155852/india-automation-robotics-
  expo.html
+END:VEVENT
+BEGIN:VEVENT
+UID:aeae137c60a4e6c5-2027-04-10@nammatechevents
+DTSTAMP:20261211T000000Z
+DTSTART:20270410T030000Z
+DTEND:20270410T050000Z
+SUMMARY:Global Startup Summit 2027 - Bengaluru
+LOCATION:Holiday Inn Bengaluru Racecourse by IHG\, 16/1 Seshadri Road\, Gan
+ dhi Nagar\, Gandhi Nagar\, Bengaluru
+DESCRIPTION:One-day startup summit with talks\, networking and a Startup Ba
+ ttle pitch track bringing founders and investors together.\nRegister: http
+ s://www.globalstartups.club/event-details-registration/global-startup-summ
+ it-2027-bengaluru
+URL:https://www.globalstartups.club/event-details-registration/global-start
+ up-summit-2027-bengaluru
 END:VEVENT
 BEGIN:VEVENT
 UID:a27cdb9c8a04b377-2027-04-16@nammatechevents
