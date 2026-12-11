@@ -524,6 +524,18 @@ URL:https://www.playmatches.com/bengaluru/tournaments/krida-station-in-asso
  ate-table-tennis-tournament/a1b49a5e-214b-4260-8dd0-80cdf43dbc0a
 END:VEVENT
 BEGIN:VEVENT
+UID:8586c59582e18b81-2026-12-13@nammatechevents
+DTSTAMP:20261211T000000Z
+DTSTART:20261213T023000Z
+DTEND:20261213T043000Z
+SUMMARY:Lazy stroll @ Lalbagh (Family Catchup)
+LOCATION:Lalbagh Gardens\, Lalbagh Double Road\, Lalbagh\, Bengaluru
+DESCRIPTION:A relaxed family walk through Lalbagh Botanical Garden\, with a
+ n optional self-paid breakfast afterwards.\nRegister: https://www.meetup.c
+ om/bangaloreparents/events/317731681/
+URL:https://www.meetup.com/bangaloreparents/events/317731681/
+END:VEVENT
+BEGIN:VEVENT
 UID:48f8bc9eb2a61530-2026-12-13@nammatechevents
 DTSTAMP:20261211T000000Z
 DTSTART:20261213T000000Z
@@ -615,6 +627,19 @@ DESCRIPTION:A beginner 3 km run/walk in Cubbon Park followed by a vision-bo
  \nRegister: https://www.strideclub.in/events/run-vision-board-workshop-wom
  en-only
 URL:https://www.strideclub.in/events/run-vision-board-workshop-women-only
+END:VEVENT
+BEGIN:VEVENT
+UID:bf2b2799cc3adb3b-2026-12-13@nammatechevents
+DTSTAMP:20261211T000000Z
+DTSTART:20261213T010000Z
+DTEND:20261213T030000Z
+SUMMARY:Stride Finale Run
+LOCATION:Bal Bhavan entrance\, Cubbon Park\, Cubbon Park\, Bengaluru
+DESCRIPTION:Year-end long run on a ~5.3 km Cubbon Park loop where runners p
+ ick any distance up to 26 km\, with a series medal for 26 km finishers and
+  a community breakfast after.\nRegister: https://www.strideclub.in/events/
+ stride-finale-run
+URL:https://www.strideclub.in/events/stride-finale-run
 END:VEVENT
 BEGIN:VEVENT
 UID:c6fcf03b2ce766d9-2026-12-13@nammatechevents
