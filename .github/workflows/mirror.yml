@@ -1,0 +1,44 @@
+# Keeps saqlainap.github.io/namma-tech-events/ alive after the move to namma-events:
+# copies the data feeds from the new site, commits them when they change, and deploys site/ to Pages.
+name: Mirror feeds from namma-events
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy feeds from the new site
+        run: |
+          set -e
+          for f in events.json events-fitness.json events-live.json events.ics events-fitness.ics; do
+            curl -fsSL --retry 3 -A "namma-tech-events-mirror/1.0" -o "site/$f.new" "https://saqlainap.github.io/namma-events/$f?t=$(date +%s)"
+            mv "site/$f.new" "site/$f"
+          done
+      - name: Commit when the feeds changed
+        run: |
+          git add site
+          if ! git diff --cached --quiet; then
+            git -c user.name="namma-events mirror" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Mirror feeds from namma-events"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
